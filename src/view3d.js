@@ -267,7 +267,8 @@ function makeHorse(r,i){
   add(GG.cloth,new T.MeshStandardMaterial({map:numT,roughness:.8}),body);
   add(GG.box,M.saddle,body,.04,P.top+.03,0,.46,.05,.40);
   const gr=add(GG.girth,M.strap,body,.30,P.girth.y,0);gr.rotation.y=Math.PI/2;gr.scale.set(P.girth.rz*1.025,P.girth.rh*1.025,1.4);
-  const silk=new T.MeshStandardMaterial({map:texCanvas(64,64,(c)=>drawSilks(c,0,0,64,64,r)),roughness:.5}),c1m=new T.MeshStandardMaterial({color:r.sl||r.c1,roughness:.5}),c2m=new T.MeshStandardMaterial({color:r.cp||r.c2,roughness:.4}),armM=r.slp?new T.MeshStandardMaterial({map:sleeveTex(r),roughness:.5}):c1m,faM=r.slp==='twotone'?new T.MeshStandardMaterial({color:r.sl2||r.c2,roughness:.5}):armM,upM=r.slp==='armlets'?c1m:armM;
+  const silkTex=texCanvas(64,64,(c)=>drawSilks(c,0,0,64,64,r));silkTex.wrapS=T.RepeatWrapping;silkTex.offset.x=-.25;   // turn the jacket so the middle of the design is on the jockey's back, where the race cameras see it
+  const silk=new T.MeshStandardMaterial({map:silkTex,roughness:.5}),c1m=new T.MeshStandardMaterial({color:r.sl||r.c1,roughness:.5}),c2m=new T.MeshStandardMaterial({color:r.cp||r.c2,roughness:.4}),armM=r.slp?new T.MeshStandardMaterial({map:sleeveTex(r),roughness:.5}):c1m,faM=r.slp==='twotone'?new T.MeshStandardMaterial({color:r.sl2||r.c2,roughness:.5}):armM,upM=r.slp==='armlets'?c1m:armM;
   const jk=new T.Group();g.add(jk);const J=P.J;
   const seg=(geo,mat,a,b,sc,unit)=>{const o=new T.Mesh(geo,mat),dv=new T.Vector3().subVectors(b,a),L=dv.length();o.position.copy(a).addScaledVector(dv,.5);o.quaternion.setFromUnitVectors(UP,dv.multiplyScalar(1/L));o.scale.set(sc||1,unit?L:1,sc||1);o.castShadow=true;jk.add(o);return o;};
   seg(GG.jTorso,silk,J.H,J.S).scale.z=1.2;
