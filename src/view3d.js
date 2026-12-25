@@ -4,7 +4,12 @@ const SILK_SHAPES={"plain":[],"stripes":[["r",10,0,8,64],["r",28,0,8,64],["r",46
 function silkShapes(g,x,y,w,h,pat){const k=w/64,q=h/64;for(const S of SILK_SHAPES[pat]||[]){g.beginPath();
   if(S[0]==='r')g.rect(x+S[1]*k,y+S[2]*q,S[3]*k,S[4]*q);else if(S[0]==='c')g.ellipse(x+S[1]*k,y+S[2]*q,S[3]*k,S[3]*q,0,0,7);else{const P=S[1];g.moveTo(x+P[0]*k,y+P[1]*q);for(let i=2;i<P.length;i+=2)g.lineTo(x+P[i]*k,y+P[i+1]*q);g.closePath();}g.fill();}}
 function sleeveTex(r){return texCanvas(16,16,(c)=>{c.fillStyle=r.sl||r.c1;c.fillRect(0,0,16,16);c.fillStyle=r.sl2||r.c2;   // stripes run down the sleeve; checks are a grid
-  if(r.slp==='checks'){for(let y=0;y<4;y++)for(let x=0;x<4;x++)if((x+y)%2)c.fillRect(x*4,y*4,4,4);}else for(let x=0;x<4;x++)c.fillRect(x*4,0,2,16);});}
+  if(r.slp==='twotone'){}
+  else if(r.slp==='hoops'){for(let x=0;x<16;x+=8)c.fillRect(x,0,4,16);}   // bands round the sleeve (x runs along the arm)   // plain upper arm; the forearm gets its own colour
+  else if(r.slp==='checks'){for(let y=0;y<4;y++)for(let x=0;x<4;x++)if((x+y)%2)c.fillRect(x*4,y*4,4,4);}
+  else if(r.slp==='diamonds'){for(let j=0;j<2;j++)for(let i=0;i<5;i++){const x=4+j*8,y=i*4;c.beginPath();c.moveTo(x-4,y);c.lineTo(x,y-2);c.lineTo(x+4,y);c.lineTo(x,y+2);c.closePath();c.fill();}}   // harlequin diamonds, long way down the arm
+  else if(r.slp==='chevrons'){for(const x0 of [6,11])for(let y=0;y<16;y++)c.fillRect(x0+Math.abs(y-7.5)*.3,y,2,1);}   // two chevrons round the sleeve
+  else for(let x=0;x<4;x++)c.fillRect(x*4,0,2,16);});}
 function drawSilks(g,x,y,w,h,r){g.fillStyle=r.c1;g.fillRect(x,y,w,h);g.fillStyle=r.c2;silkShapes(g,x,y,w,h,r.pat);}
 // the same shapes as SVG, for shirt icons and chips
 function silkSvgShapes(pat,col){return (SILK_SHAPES[pat]||[]).map(S=>S[0]==='r'?`<rect x="${S[1]}" y="${S[2]}" width="${S[3]}" height="${S[4]}" fill="${col}"/>`:S[0]==='c'?`<circle cx="${S[1]}" cy="${S[2]}" r="${S[3]}" fill="${col}"/>`:`<polygon points="${S[1].join(' ')}" fill="${col}"/>`).join('');}
@@ -259,7 +264,7 @@ function makeHorse(r,i){
   add(GG.cloth,new T.MeshStandardMaterial({map:numT,roughness:.8}),body);
   add(GG.box,M.saddle,body,.04,P.top+.03,0,.46,.05,.40);
   const gr=add(GG.girth,M.strap,body,.30,P.girth.y,0);gr.rotation.y=Math.PI/2;gr.scale.set(P.girth.rz*1.025,P.girth.rh*1.025,1.4);
-  const silk=new T.MeshStandardMaterial({map:texCanvas(64,64,(c)=>drawSilks(c,0,0,64,64,r)),roughness:.5}),c1m=new T.MeshStandardMaterial({color:r.sl||r.c1,roughness:.5}),c2m=new T.MeshStandardMaterial({color:r.cp||r.c2,roughness:.4}),armM=r.slp?new T.MeshStandardMaterial({map:sleeveTex(r),roughness:.5}):c1m;
+  const silk=new T.MeshStandardMaterial({map:texCanvas(64,64,(c)=>drawSilks(c,0,0,64,64,r)),roughness:.5}),c1m=new T.MeshStandardMaterial({color:r.sl||r.c1,roughness:.5}),c2m=new T.MeshStandardMaterial({color:r.cp||r.c2,roughness:.4}),armM=r.slp?new T.MeshStandardMaterial({map:sleeveTex(r),roughness:.5}):c1m,faM=r.slp==='twotone'?new T.MeshStandardMaterial({color:r.sl2||r.c2,roughness:.5}):armM;
   const jk=new T.Group();g.add(jk);const J=P.J;
   const seg=(geo,mat,a,b,sc,unit)=>{const o=new T.Mesh(geo,mat),dv=new T.Vector3().subVectors(b,a),L=dv.length();o.position.copy(a).addScaledVector(dv,.5);o.quaternion.setFromUnitVectors(UP,dv.multiplyScalar(1/L));o.scale.set(sc||1,unit?L:1,sc||1);o.castShadow=true;jk.add(o);return o;};
   seg(GG.jTorso,silk,J.H,J.S).scale.z=1.2;
@@ -270,7 +275,7 @@ function makeHorse(r,i){
   add(GG.box,M.boot,jk,J.Hd.x+.115,J.Hd.y-.02,0,.04,.045,.17);
   add(GG.sph,c1m,jk,J.Hd.x-.01,J.Hd.y+.16,0,.03,.03,.03);
   for(const [q,s] of [['R',1],['L',-1]]){
-    seg(GG.jUp,armM,J['sh'+q],J['el'+q]);seg(GG.jFa,armM,J['el'+q],J['ha'+q]);const h=J['ha'+q];add(GG.sph,M.glove,jk,h.x,h.y,h.z,.048,.048,.048);
+    seg(GG.jUp,armM,J['sh'+q],J['el'+q]);seg(GG.jFa,faM,J['el'+q],J['ha'+q]);const h=J['ha'+q];add(GG.sph,M.glove,jk,h.x,h.y,h.z,.048,.048,.048);
     seg(GG.jTh,M.breech,J['hp'+q],J['kn'+q]);seg(GG.jSh,M.boot,J['kn'+q],J['an'+q]);
     const an=J['an'+q];add(GG.box,M.boot,jk,an.x+.05,an.y-.035,an.z,.18,.06,.075);
     seg(GG.rein,M.strap,new T.Vector3(.04,P.top+.02,.22*s),an,0,true);

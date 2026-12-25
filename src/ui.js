@@ -216,7 +216,7 @@ function targetSheet(id){
 function horseSheet(id){
   const h=hById(id);if(!h)return;const s=sireOf(h),val=valueOf(h);
   openSheet(`${sheetHead(`${chip(h.silks)} ${esc(h.name)}`)}
-  <div class="mute">${h.age}yo ${SEXN[h.sex]} · by ${esc(s.name)} out of ${esc(h.dam)} · ${h.share>=1?'You own 100%':h.share>0?`You own ${Math.round(h.share*100)}%, owners the rest`:`Owned by ${esc(h.owner||'an owner')}${h.owner?` (${OWNER_TYPES[ownerType(h.owner)].nm.toLowerCase()})`:''}`} · at ${esc(locName(h.loc))}</div>
+  <div class="mute">${h.age}yo ${SEXN[h.sex]} · by ${esc(s.name)} out of ${esc(h.dam)} · ${h.share>=1?'You own 100%':h.share>0?`You own ${Math.round(h.share*100)}%, owners the rest`:`Owned by ${esc(h.owner||'an owner')}${h.members?`, ${h.members.toLocaleString('en-AU')} members`:''}${h.owner?` (${OWNER_TYPES[ownerType(h.owner)].nm.toLowerCase()})`:''}`} · at ${esc(locName(h.loc))}</div>
   <div class="kpis"><div>${h.rt||'—'}<small>Official rating</small></div><div>${h.rec.s}: ${h.rec.w}-${h.rec.p}-${h.rec.t}<small>Record</small></div><div>${moneyK(h.earn)}<small>Earnings</small></div><div>${Math.round(h.cond)}%<small>Fitness</small></div><div>${h.lastRun==null?'—':daysSince(h)+'d'}<small>Since last run</small></div></div>
   <div class="row" style="margin-top:10px">${statusPill(h)}${h.injury?`<span class="note">${esc(h.injury.type)}</span>`:''}${h.trip?`<span class="note">Trip: ${esc(h.trip.race)} (week ${h.trip.wk})</span>`:''}</div>
   <h3 class="h3">Ratings</h3><p class="profile">${esc(profileLine(h))}</p>

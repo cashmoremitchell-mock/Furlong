@@ -148,14 +148,15 @@ const OWNER_TYPES={
     pos:1,neg:1.2,idle:1.8,inj:1.3,base:58,leave:22,wish:.2,wishK:['prize','double','city'],by:[12,18],miss:-16,met:20,send:.9,budget:1.25,talent:2,prizeMood:true},
   breeder:{nm:'Breeder',blurb:'Thinks long term. Black type matters most, and they hate seeing a horse hurt.',
     pos:1,neg:.7,idle:.3,inj:2.5,base:62,leave:14,wish:.15,wishK:['stakes','maiden'],by:[14,22],miss:-12,met:26,send:1,budget:1.15,talent:3,stakesBonus:12}};
-function ownerType(name){if(!name)return 'relaxed';G.ownerType=G.ownerType||{};let t=G.ownerType[name];
-  if(!t||!OWNER_TYPES[t]){const ks=Object.keys(OWNER_TYPES),cnt={};for(const k of ks)cnt[k]=0;for(const v of Object.values(G.ownerType))if(cnt[v]!=null)cnt[v]++;   // keep the mix even
+function ownerType(name){if(!name)return 'relaxed';if(FAMOUS[name])return FAMOUS[name].type;G.ownerType=G.ownerType||{};let t=G.ownerType[name];
+  if(!t||!OWNER_TYPES[t]){const ks=Object.keys(OWNER_TYPES).filter(k=>!OWNER_TYPES[k].special),cnt={};for(const k of ks)cnt[k]=0;for(const v of Object.values(G.ownerType))if(cnt[v]!=null)cnt[v]++;   // keep the mix even
     const lo=Math.min(...ks.map(k=>cnt[k])),opts=ks.filter(k=>cnt[k]===lo);t=opts[hash(G.seed+':own:'+name)%opts.length];G.ownerType[name]=t;}
   return t;}
 function OT(name){return OWNER_TYPES[ownerType(name)];}
 function ownerResultMood(h,r,k){const T=OT(h.owner),prize=k<CONFIG.prizeSplit.length?Math.round(r.prize*CONFIG.prizeSplit[k]):0;
   let d=T.prizeMood?(k===0?10+Math.min(12,prize/40000):prize>0?3:-4):k===0?(STAKES.includes(r.cls)?22:12):k<3?4:k<6?-1:-3;
   if(k===0&&STAKES.includes(r.cls)&&T.stakesBonus)d+=T.stakesBonus;
+  if(k===0)famousWin(h,r);
   mood(h.owner,d);if(T.bigDay&&(r.feature||r.cup||STAKES.includes(r.cls)))mood(h.owner,T.bigDay,'raw');}
 function cleanWishes(){let did=false;for(const [name,w] of Object.entries(G.wishes||{}))if(w&&w.k&&!WISH[w.k]){G.wishes[name]={cool:nowAbs()+2};did=true;}return did;}   // retired wish kinds (like asking for a particular track) are dropped quietly
 /* ---- world rankings: the best horses on the planet by their best Group performance in the last 12 months, by distance ---- */

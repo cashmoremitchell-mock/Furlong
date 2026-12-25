@@ -416,7 +416,7 @@ function applyResult(r,field,res){
     else{let nr=h.rt+(perf-h.rt)*(k===0?.38:k<3?.3:.25);if(k===0)nr=Math.max(h.rt+2,nr);nr=clamp(nr,h.rt-3,h.rt+(k===0?8:3));h.rt=clamp(Math.round(nr),40,128);}
     if(e.mine){(h.rtHist=h.rtHist||[]).push({s:G.season,w:G.week,rt:h.rt,pos:k+1});h.rtHist=h.rtHist.slice(-40);}
     h.earn+=prize;h.lastRun=nowAbs();h.fatigue=clamp(h.fatigue+.3+r.d/10000);
-    if(k===0){h.wins[r.cls]=(h.wins[r.cls]||0)+1;penAdd(h,r);}
+    if(k===0){h.wins[r.cls]=(h.wins[r.cls]||0)+1;penAdd(h,r);if(e.mine)famousRoyal(r);}
     if(['L','G3','G2','G1'].includes(r.cls)&&k===0){const s=sireOf(h);if(s.sw!=null)s.sw++;}
     if(e.mine||h.elite)famNote(h,k,r);
     if(!h.elite)h.hist.unshift({s:G.season,w:G.week,nm:r.nm,tr:r.tr,d:r.d,cls:r.cls,pos:k+1,n,pf:Math.round(perf),mg:k?res.margins.slice(1,k+1).reduce((a,b)=>a+b,0):(res.margins[1]||0),prize,going:r.going});h.hist=h.hist.slice(0,h.elite?8:24);
@@ -466,7 +466,7 @@ function refreshMarket(){
 function genOwnerReq(force){
   if(G.hk||G.brd)return;
   if(!force&&!chance(.18+G.rep/250))return;
-  const name=personName(),ty=pick(Object.keys(OWNER_TYPES));(G.ownerType=G.ownerType||{})[name]=ty;
+  const name=personName(),ty=pick(Object.keys(OWNER_TYPES).filter(k=>!OWNER_TYPES[k].special));(G.ownerType=G.ownerType||{})[name]=ty;
   const budget=Math.round((40000+G.rep*G.rep*90+rnd()*120000*(1+G.rep/30))*ownerBudgetMult()*OWNER_TYPES[ty].budget/5000)*5000;
   const wants=pick(['yearling','yearling','any','tried']);
   G.ownerReqs.push({id:uid(),name,budget,wants,until:nowAbs()+ri(10,26)});
@@ -760,4 +760,4 @@ function condLine(h){
   return 'Needs plenty of work before it races.';
 }
 
-function weeklyExtras(){G.flags=G.flags||{};real17();weekly16();ffWeekly();wrWeekly();weekly13();bigRaceWeek();slotsWeekly();ownersWeekly();wishesWeekly();offersWeekly();importsWeekly();studWeekly();jockeyWeekly();stewWeekly();jSeason();carnWeekly();facWeekly();checkGoals();}
+function weeklyExtras(){G.flags=G.flags||{};real17();weekly16();ffWeekly();wrWeekly();weekly13();bigRaceWeek();slotsWeekly();ownersWeekly();famousWeekly();wishesWeekly();offersWeekly();importsWeekly();studWeekly();jockeyWeekly();stewWeekly();jSeason();carnWeekly();facWeekly();checkGoals();}
