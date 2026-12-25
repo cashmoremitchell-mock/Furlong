@@ -19,7 +19,7 @@ function campaignSheet(id,pick){
   openSheet(`${sheetHead('Plan a campaign')}
   <p class="note" style="margin-top:0">Pick a big race up to 30 weeks away for ${esc(h.name)}. The stable picks the lead-up runs and plans the training around them.</p>
   ${list.length?`<div class="list">${list.map(({a,r,why})=>`<button class="li lib" data-act="campPick" data-id="${id}" data-a="${a}" data-rid="${r.id}"><div>
-    <div class="t"><span class="gold">★</span> ${esc(r.nm)} <span class="pill">${clsName(r.cls)}</span></div>
+    <div class="t"><span class="gold">★</span> ${esc(r.nm)}${gradeTag(r)}</div>
     <div class="s">${fmtDay(raceDate(r))} · in ${a-nowAbs()} weeks · ${esc(r.tr)}, ${r.st} · ${r.d}m · ${moneyK(r.prize)}${r.wt?' · '+esc(condShort(r)):''}</div>${why?`<div class="s gold">${esc(why)}</div>`:''}</div><span class="chev" aria-hidden="true">›</span></button>`).join('')}</div>`
   :`<div class="empty">No feature races suit ${esc(h.name)} in the next 30 weeks. Win a few races and the big ones open up.</div>`}`);
 }

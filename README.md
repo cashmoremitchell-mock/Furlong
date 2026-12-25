@@ -23,6 +23,7 @@ Every push to `main` builds, checks and tests the game, then publishes `site/` t
 |---|---|
 | `src/config.js` | Tracks, race programme, prize money, classes and costs |
 | `src/career19.js` | The Group and Listed programme from Racing Australia's 2026/27 list: registered race names, dates, conditions and weights, with Moonee Valley's races at the Valley |
+| `src/career20.js` | Real track sizes and layouts for 28 more tracks, and Canberra, Albury, Wagga Wagga, Grafton and Oakbank as full tracks |
 | `src/engine.js` | The race model: ratings, speed maps, sectionals, results |
 | `src/career*.js` | The career: horses, training, entries, owners, breeding, travel, levels |
 | `src/view3d*.js` | The 3D race view, tracks and presentations |

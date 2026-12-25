@@ -97,7 +97,7 @@ function assistHtml(h){
 function assistAltsSheet(id){const h=hById(id);let P=null;try{P=assistPlan(h);}catch(e){}if(!P)return toast('No plans for it right now.');
   if(!P.alts.length&&!P.main){openSheet(`${sheetHead('Plans for '+esc(h.name))}<p>Nothing suits it anywhere in the next 10 weeks. ${diagText(h,P.diag||suitDiag(h,nowAbs()+1,10,'any'))}</p><p class="note">Give it a spell and try again when it comes back, retrain its trip with skill work, or sell it: it costs about $39k a year in work.</p>`);return;}
   openSheet(`${sheetHead('Other options for '+esc(h.name))}<p class="note" style="margin-top:0">The races your assistant rates next, by what each should earn you.</p>
-  <div class="list">${P.alts.map((o,i)=>`<div class="li"><div><div class="t">${o.r.feature?'<span class="gold">★</span> ':''}${esc(o.r.nm)} <span class="pill">${clsName(o.r.cls)}</span></div><div class="s">${raceLine(o)}</div><div class="s">${assistWhy(h,o)}</div></div>
+  <div class="list">${P.alts.map((o,i)=>`<div class="li"><div><div class="t">${o.r.feature?'<span class="gold">★</span> ':''}${esc(o.r.nm)}${o.r.feature?gradeTag(o.r):` <span class="pill">${clsName(o.r.cls)}</span>`}</div><div class="s">${raceLine(o)}</div><div class="s">${assistWhy(h,o)}</div></div>
     <button class="btn sm" data-act="assistPick" data-id="${h.id}" data-i="${i}">${o.r.feature&&STAKES.includes(o.r.cls)&&o.a-nowAbs()>=4?'Campaign':'Target'}</button></div>`).join('')}</div>`);}
 function assistUse(h,o,camp){
   if(camp){const steps=planCampaign(h,o.a,o.r,assistTaken(h));h.campaign=null;startCampaign(h,steps);return `Campaign set: ${steps.length} run${steps.length>1?'s':''} to the ${o.r.nm}.`;}

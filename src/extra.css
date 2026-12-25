@@ -481,3 +481,8 @@ details.help .hbody p{margin:0 0 8px}details.help .hbody ul{margin:0 0 6px;paddi
 .li.off .osfit{opacity:.85}
 .slotpick{margin-top:8px;padding:10px;border:1px solid rgba(232,196,106,.35);border-radius:12px;background:rgba(232,196,106,.06)}
 .slotpick .spl{display:flex;gap:10px;align-items:center}
+.pill.gr{font-size:11px;padding:3px 7px;margin-left:4px;vertical-align:2px}
+.pill.gr-g1{background:#e6bd4f;color:#1b1407}
+.pill.gr-g2{background:#c7ccd2;color:#13181c}
+.pill.gr-g3{background:#b7793f;color:#fff7ee}
+.pill.gr-l{background:#2f7a60;color:#f3efe3}
