@@ -69,7 +69,7 @@ function oneOffs(){
   G.flags=G.flags||{};
   let did=false;
   // one-off fixes for a particular save go here, keyed on a flag so they run once (the old ones have all run)
-  for(const r of G.card||[])if(r.nm==='King Charles III Stakes'&&r.prize<5e6&&!(G.done||{})[r.id])r.prize=5e6;   // the race went up to $5m: a card already drawn up for this week gets it too
+  for(const r of G.card||[])if(r.nm==='George Main Stakes'&&r.prize<5e6&&!(G.done||{})[r.id])r.prize=5e6;   // the race went up to $5m: a card already drawn up for this week gets it too
   try{if(addHeadlines())did=true;}catch(e){console.error('Headline lots failed',e);UI.loadErr=(UI.loadErr||[]).concat(`headline lots: ${e.message}`);}   // any save: an open yearling sale gets its headline lots
   return did;
 }

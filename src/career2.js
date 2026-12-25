@@ -38,8 +38,8 @@ const GOALS=[
   {id:'g1',nm:'Group 1 winner',xp:600,cash:50000,ok:()=>G.careerStats.g1>=1},
   {id:'os',nm:'Win a race overseas',xp:800,cash:100000,ok:()=>G.flags.osWin},
   {id:'prem',nm:'Win your state premiership',xp:1000,cash:100000,ok:()=>G.flags.premWin},
-  {id:'slipper',nm:'Win the Golden Slipper',xp:1200,ok:()=>won('Golden Slipper')},
-  {id:'cox',nm:'Win the Cox Plate',xp:1200,ok:()=>won('Cox Plate')},
+  {id:'slipper',nm:'Win the Golden Slipper',xp:1200,ok:()=>won('Golden Slipper Stakes')},
+  {id:'cox',nm:'Win the Cox Plate',xp:1200,ok:()=>won('W.S. Cox Plate')},
   {id:'everest',nm:'Win The Everest',xp:1500,ok:()=>won('The Everest')},
   {id:'cup',nm:'Win the Melbourne Cup',xp:1500,ok:()=>won('Melbourne Cup')}];
 function checkGoals(){

@@ -49,8 +49,8 @@ async function cloudLoad(slot){
 function localSave(){try{const s=localStorage.getItem(slotKey(1));if(!s)return null;const g=JSON.parse(s);return g&&g.v?g:null;}catch(e){return null;}}
 function loadGame(g){G=migrate(g);
   const safe=(nm,f)=>{try{return f();}catch(e){console.error('Load step '+nm+' failed',e);UI.loadErr=(UI.loadErr||[]).concat(`${nm}: ${e&&e.message||e}`);return false;}};   // a problem in one step never stops a save opening
-  UI.loadErr=null;safe('names',fixRunnerNames);safe('benchmarks',addHiBM);safe('apprentices',addApprentices);safe('journeymen',addJourneymen);safe('world',renameWorld);safe('targets',remapTargets);G.weekLog=G.weekLog||[];
-  const once=safe('updates',oneOffs)|safe('features',addNewFeatures)|safe('wishes',cleanWishes)|safe('slots',slotTrim)|safe('gear',autoGearAll)|safe('rankings',wrSeed)|safe('stars',intlInit)|safe('stables',addSmallStables)|safe('real17',real17)|safe('prem',premRescale)|safe('jprem',jPremSeed)|safe('look',lookInit)|safe('base16',load16)|safe('wn16',whatsNewCheck);UI.rd={};UI.tab='home';UI.view=null;stopDemo();
+  UI.loadErr=null;safe('names',fixRunnerNames);safe('grp19',grp19Load);safe('benchmarks',addHiBM);safe('apprentices',addApprentices);safe('journeymen',addJourneymen);safe('world',renameWorld);safe('targets',remapTargets);G.weekLog=G.weekLog||[];
+  const once=safe('updates',oneOffs)|safe('features',addNewFeatures)|safe('wishes',cleanWishes)|safe('slots',slotTrim)|safe('gear',autoGearAll)|safe('rankings',wrSeed)|safe('stars',intlInit)|safe('stables',addSmallStables)|safe('real17',real17)|safe('grp19s',grp19Done)|safe('prem',premRescale)|safe('jprem',jPremSeed)|safe('look',lookInit)|safe('base16',load16)|safe('wn16',whatsNewCheck);UI.rd={};UI.tab='home';UI.view=null;stopDemo();
   try{render();}catch(e){console.error('Render after load failed',e);UI.loadErr=(UI.loadErr||[]).concat(`screen: ${e&&e.message||e}`);UI.tab='more';UI.more='career';try{render();}catch(e2){}}
   if(once)saveGame();
   if(UI.loadErr)toast(`Loaded, but something needs a fix (${window.claude?'tell Claude':'please report it'}): ${UI.loadErr.join('; ').slice(0,160)}`);}
@@ -318,7 +318,7 @@ function formHtml(){
   if(UI.rideIdx[r.id]==null)UI.rideIdx[r.id]=mineIdx[0];
   const o=UI.opts;
   return `<section class="sec"><div class="row" style="justify-content:space-between"><button class="btn sm ghost" data-act="raceday">‹ Race day</button><span class="mute">${r.overseas?esc(CONFIG.regions[r.st.slice(3)].name):r.st} · ${CONFIG.classes[r.cls].name}</span></div>
-  <h2 style="font-size:clamp(30px,5vw,44px);margin:10px 0 4px">${esc(r.nm)}</h2>${drawBanner(r)}
+  <h2 style="font-size:clamp(30px,5vw,44px);margin:10px 0 4px">${esc(r.nm)}</h2>${raceCondLine(r)}${drawBanner(r)}
   ${r.was?`<div class="wx">Track change: now ${esc(goingTxt(r))} (was ${esc(r.was)}).</div>`:fcHtml(r)}<div class="mute">${r.night?'Night meeting under lights · ':''}${esc(r.tr)} · ${r.d}m · ${esc(r.going)} ${r.goingN} · runs ${r.dir}${r.overseas?'':` · ${trackLine(r,true)}`} · ${moneyK(r.prize)}${r.local?` (${r.local.cur} ${r.local.p.toLocaleString()})`:''} · ${field.length} runners</div>${r.overseas?'':(()=>{const R=recordOf(r);return `<div class="mute" style="margin-top:4px">Course: ${esc(layoutNote(r))} · track record ${fmtT(R.track.t)} (${esc(R.track.nm)}, ${R.track.s})${R.race?` · race record ${fmtT(R.race.t)} (${esc(R.race.nm)}, ${R.race.s})`:''}</div>`;})()}</section>
   <section class="sec card" style="border-color:#5a4a22"><h2 style="font-size:24px;margin-bottom:8px">Your runner${mineIdx.length>1?'s':''}</h2>
   ${mineIdx.map(i=>{const e=field[i];return `<div style="margin-bottom:10px"><div class="row">${chip(e.h.silks,e.n)} <b style="font-size:18px">${esc(e.h.name)}</b> <span class="mute">B${e.b} · ${e.wt}kg${e.over?` (${e.over}kg over)`:''} · $${e.odds} · win ${Math.round(e.row.win)}%</span></div>

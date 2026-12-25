@@ -85,7 +85,7 @@ function newGame(o){
     season:CONFIG.startSeason,week:1,names:{},horses:[],staff:{foreman:null,rider:null,vet:null,agent:null,travel:null},
     ledger:[],news:[],noms:[],done:{},prem:{},premP:{},stats:{w:0,s:0,prize:0,g1:0},careerStats:{w:0,s:0,prize:0,g1:0},honours:[],trophies:[],hof:[],seasonHist:[],slot:o.slot||1,
     ownerReqs:[],market:[],sale:null,card:[],awards:[],phase:'plan',weekLog:[]};
-  G.sires=makeSires();G.rivals=makeRivals();addSmallStables();G.jockeys=makeJockeys();addApprentices();addJourneymen();real17();G.nm2=1;
+  G.sires=makeSires();G.rivals=makeRivals();addSmallStables();G.jockeys=makeJockeys();addApprentices();addJourneymen();real17();grp19Mark();G.nm2=1;
   // elite rivals (the stars you'll meet in stakes races)
   G.elite=[];
   for(const age of [2,2,3,3,4,5,6])for(let k=0;k<12;k++)G.elite.push(genElite(age));
@@ -133,7 +133,7 @@ function genCardFor(season,wk){
   for(const st of STATES){const S=CONFIG.states[st],sc=CONFIG.meetScale[st]??1;
     for(const tier of ['country','provincial','metro']){const C=CONFIG.card[tier],used=[];
       for(const M of CONFIG.meets[tier]){
-        const opts=S.tracks[tier].filter(t=>!used.includes(t)),tr=pick(opts.length?opts:S.tracks[tier]);used.push(tr);const gg=genGoing(wk,st);
+        const opts=S.tracks[tier].filter(t=>!used.includes(t)),tr0=pick(opts.length?opts:S.tracks[tier]),tr=meetTr19(st,tier,M.dow,wk,season,used)||tr0;used.push(tr);const gg=genGoing(wk,st);
         let slots=[...M.slots];const want=Math.max(5,Math.round(slots.length*sc));
         while(slots.length>want){const k=slots.findIndex((c,x)=>x>0&&c!=='MDN'&&chance(.5));slots.splice(k>0?k:slots.length-1,1);}
         metroM[st+':'+tier+':'+M.dow]={M,tr,gg,k:slots.length};
@@ -149,7 +149,7 @@ function genCardFor(season,wk){
   let fi=0,oi=0;
   for(const f of CONFIG.features.filter(f=>f.wk===wk&&(!f.from||season>=f.from))){const g0=genGoing(wk,f.st),same=races.find(x=>x.st===f.st&&x.tr===f.tr&&x.dow===(f.dow??6)),gg=same?{going:same.going,goingN:same.goingN}:g0; // one track rating per meeting
     races.push({id:`${season}-${wk}-f${fi++}`,season,wk,dow:f.dow??6,st:f.st,tier:f.tier||(f.cup?'country':'metro'),tr:f.tr,nm:f.nm,cls:f.c,d:f.d,...gg,dir:trackDir(f.st,f.tr),prize:f.p,par:racePar(CONFIG.classes[f.c].par+1+(f.pa||0),f,wk),cup:!!f.cup,qual:f.qual,maxRt:f.maxRt,maxStarts:f.maxStarts,
-      age:f.age||null,sex:f.sex||null,field:f.field||ri(12,16),hcp:!!f.hcp,wfa:!!f.wfa,slot:f.slot||0,rest:f.rest||null,restSt:f.rest?(f.restSt||'NSW'):null,conso:f.conso||null,intl:f.intl||0,saleGrad:f.saleGrad||null,night:!!f.night,feature:true,order:(f.dow??6)*1000+400+fi});}
+      age:f.age||null,minAge:f.minAge||null,maxAge:f.maxAge||null,sex:f.sex||null,wt:f.wt||null,field:f.field||ri(12,16),hcp:!!f.hcp,wfa:!!f.wfa,slot:f.slot||0,rest:f.rest||null,restSt:f.rest?(f.restSt||'NSW'):null,conso:f.conso||null,intl:f.intl||0,saleGrad:f.saleGrad||null,night:!!f.night,feature:true,order:(f.dow??6)*1000+400+fi});}
   for(const f of CONFIG.overseas.filter(f=>f.wk===wk)){const rg=CONFIG.regions[f.rg],gg=f.going?{going:f.going,goingN:f.going==='Firm'?2:f.going==='Soft'?6:4}:genGoing(wk);
     races.push({id:`${season}-${wk}-o${oi++}`,season,wk,dow:f.dow??6,st:'OS:'+f.rg,tier:'metro',tr:f.tr,nm:f.nm,cls:f.c||'G1',d:f.d,...gg,dir:f.dir,prize:Math.round(f.p*CONFIG.currencies[f.cur]),local:{cur:f.cur,p:f.p},
       par:racePar(CONFIG.classes[f.c||'G1'].par+rg.strength,f,wk),age:f.age||null,minAge:f.minAge||null,sex:f.sex||null,round:!!f.round,dirt:!!f.dirt,night:!!f.night,field:f.field||ri(12,16),wfa:!f.hcp,hcp:!!f.hcp,feature:true,overseas:true,order:9000+(f.dow??6)*100+oi});}
@@ -178,9 +178,9 @@ function genCardFor(season,wk){
   restCard(season,wk,races,metroM);restCardAll(season,wk,races,metroM);hkCard(season,wk,races);
   rndSrc=mulberry(hash(G.seed+':n:'+season+':'+wk));let ni=0;
   if(wk>=CONFIG.nightWeeks[0]&&wk<=CONFIG.nightWeeks[1])for(const N of CONFIG.night||[]){const S=CONFIG.states[N.st],C=CONFIG.card.metro,g0=genGoing(wk,N.st),fx=races.find(x=>x.st===N.st&&x.tr===N.tr&&x.dow===N.dow),gg=fx?{going:fx.going,goingN:fx.goingN}:g0;
-    const slots=[...N.slots];if(wk%4===0)slots.push('L');
+    const slots=[...N.slots];if(wk%4===0)slots.push('OPEN');
     slots.forEach((cls,k)=>{const d=cls==='MDN'?Math.min(1600,wpick(N.dist)):wpick(N.dist),K=CONFIG.classes[cls];
-      races.push({id:`${season}-${wk}-n${ni++}`,season,wk,dow:N.dow,st:N.st,tier:'metro',tr:N.tr,night:true,nm:`${cls==='L'?'Night Lights Listed':K.name} ${d}m`,cls,d,...gg,dir:trackDir(N.st,N.tr),
+      races.push({id:`${season}-${wk}-n${ni++}`,season,wk,dow:N.dow,st:N.st,tier:'metro',tr:N.tr,night:true,nm:`${K.name} ${d}m`,cls,d,...gg,dir:trackDir(N.st,N.tr),
         prize:Math.round(((CONFIG.prize.metro[cls]||(cls==='L'?160000:60000))*.75*S.prizeMult*DF().prize)/500)*500,par:racePar(bmCap(cls,K.par+CONFIG.tierPar.metro+S.strength-1),{},wk),age:null,
         field:ri(C.field[0],C.field[1]),hcp:cls!=='MDN',order:N.dow*1000+380+k});});}
   rndSrc=mulberry(hash(G.seed+':q:'+season+':'+wk));let qi=0;
@@ -197,6 +197,7 @@ function genCardFor(season,wk){
       races.push({id:`${season}-${wk}-c${ci++}`,season,wk,dow:cr.dow,st:cr.st,tier:'country',tr:cr.tr,mid:false,nm:`${C.name} ${d}m`,cls,d,going:cr.going,goingN:cr.goingN,dir:cr.dir,
         prize:Math.round(((CONFIG.prize.country[cls]||30000)*1.3*S.prizeMult*DF().prize)/500)*500,par:racePar(bmCap(cls,C.par+CONFIG.tierPar.country+S.strength),{},wk),age:null,
         field:ri(CONFIG.card.country.field[0],CONFIG.card.country.field[1]),hcp:cls!=='MDN',order:cr.order-.9+k*.1});});}
+  trim19(races);
   }finally{rndSrc=prev;}
   return races.sort((a,b)=>a.order-b.order);
 }
@@ -230,10 +231,9 @@ function eligible(h,r){
   if(G.brd&&h.owner!==brdOf(G.brd.k).nm)return 'Under contract: only '+brdOf(G.brd.k).nm+' horses race';
   if(r.overseas){const rg=regionOf(h.loc);if(G.hk&&rg==='HK'&&r.st==='OS:HK')return hkWhy(h,{...r,cls:'G1'});if(!h.trip||h.trip.race!==r.nm||rg!==r.st.slice(3))return 'Book the trip in Travel first';return null;}
   if(regionOf(h.loc))return 'Overseas';
-  if(r.age===2&&h.age!==2)return '2YOs only';if(r.age===3&&h.age!==3)return '3YOs only';if(r.age===4&&h.age!==4)return '4YOs only';
+  {const as=ageSexWhy(h,r);if(as)return as;}
   if(!r.age&&h.age<3&&!['MDN','BM50','BM55','BM58','BM64'].includes(r.cls)&&!r.feature)return 'Too young';
   if(!r.age&&h.age===2&&(r.wfa||r.hcp)&&r.feature&&G.week<26)return 'Too young';
-  if(r.sex==='F'&&!['F','M'].includes(h.sex))return 'Fillies only';
   {const rw=restWhy(r);if(rw)return rw;}
   const C=CONFIG.classes[r.cls];
   if(r.cls==='MDN'){if(h.rt>0||h.rec.w>0)return 'Maidens only';}
@@ -241,7 +241,7 @@ function eligible(h,r){
   else if(C.maxW){if(!h.rec.w&&!h.rt)return 'Needs a maiden win first';if(h.rec.w>C.maxW)return `${h.rec.w} wins: ${C.name} is for horses with ${C.maxW} win${C.maxW>1?'s':''} or fewer`;}
   else if(r.qual){if(!h.rec.s)return 'Needs a start first';}
   else if(r.slot){}
-  else{const need=r.age===2?0:r.age===3?C.minRt-14:C.minRt;if(r.age===2){if(!h.rec.s)return 'Needs a start first';}else if(h.rt<need)return `Needs a rating of ${need}+ (has ${h.rt})`;}
+  else{const yng=r.age===2||(r.maxAge===3&&h.age===2),need=yng?0:r.age===3||r.maxAge===3?C.minRt-14:C.minRt;if(yng){if(!h.rec.s)return 'Needs a start first';}else if(h.rt<need)return `Needs a rating of ${need}+ (has ${h.rt})`;}
   const cw=champWhy(h,r);if(cw)return cw;
   const bw=bleedWhy(h);if(bw)return bw;
   if(r.saleGrad&&h.saleGrad!==r.saleGrad)return `${saleName(r.saleGrad)} graduates only`;
@@ -278,6 +278,7 @@ function weightFor(h,r){
   const fem=['F','M'].includes(h.sex);
   if(r.cls==='MDN')return (r.age===2?56.5:58.5)-(fem?2:0);
   const C=CONFIG.classes[r.cls];
+  if(r.wt&&!r.cup&&r.feature)return wt19(h,r);
   if(C.band)return clamp(Math.round((61-(C.band-h.rt)*.5)*2)/2,54,61);
   if(r.cup)return clamp(Math.round((59-(r.par+6-h.rt)*.5)*2)/2,53,60);
   if(C.maxW)return clamp(Math.round((60-(r.par+6-h.rt)*.5)*2)/2,54,60);
@@ -289,9 +290,9 @@ function genRival(r,rv){
   const st=r.st,par=r.par;
   let ab=par-FIELD_OFF+DF().rival+gauss()*6.5;if(r.feature)ab=par-4+DF().rival+gauss()*5;
   const C=CONFIG.classes[r.cls];
-  const age=r.age||(r.cls==='MDN'?ri(3,4):ri(3,7));
+  const age=rivalAge19(r);
   const peak=pick([3,4,4,5]),curve=ageCurve(age+(G.week-1)/52,peak);
-  const h=genHorse({age,talent:ab/curve,loc:st,trainer:rv.id,silks:rv.silks,cond:ri(70,98),sex:r.sex==='F'?pick(['F','M']):undefined,temp:true});
+  const h=genHorse({age,talent:ab/curve,loc:st,trainer:rv.id,silks:rv.silks,cond:ri(70,98),sex:rivalSex19(r,age),temp:true});
   h.peak=peak;h.temp=true;
   if(r.cls==='MDN'){h.rt=0;}else if(C.maxW){h.rt=clamp(Math.round(ab+gauss()*3),45,r.par+10);}else if(C.band){h.rt=clamp(Math.round(ab+gauss()*3),C.band-16,C.band);}else h.rt=Math.round(clamp(ab+gauss()*4,60,125));
   const rel=(ab-par)/8,runs=r.cls==='MDN'&&age===2?ri(0,2):5;
@@ -317,8 +318,8 @@ function buildField(r,mine,preset){
   // stars first in stakes races (a consolation race takes the best of those not in the main event)
   const excl=r.conso?consoExcl(r):null;
   if(['L','G3','G2','G1'].includes(r.cls)&&!r.cup){
-    const el=G.elite.filter(h=>{if(h.injury||(h.lastRun!=null&&nowAbs()-h.lastRun<2))return false;if(r.age&&h.age!==r.age)return false;if(!r.age&&h.age<3)return false;
-      if(r.sex==='F'&&!['F','M'].includes(h.sex))return false;if(r.overseas)return false;if(Math.abs(h.bestDist-r.d)>(r.cls==='G1'?500:400))return false;if(excl&&excl.has(h.id))return false;return true;})
+    const el=G.elite.filter(h=>{if(h.injury||(h.lastRun!=null&&nowAbs()-h.lastRun<2))return false;if(ageSexWhy(h,r))return false;if(!r.age&&!r.maxAge&&h.age<3)return false;
+      if(r.overseas)return false;if(Math.abs(h.bestDist-r.d)>(r.cls==='G1'?500:400))return false;if(excl&&excl.has(h.id))return false;return true;})
       .map(h=>({h,s:abilityOf(h)+rnd()*6-(regionOf(h.loc)?99:0)+(h.loc===r.st?2:0)})).sort((a,b)=>b.s-a.s);
     const take=Math.min(el.length,Math.round((size-out.length)*(r.conso?.85:r.cls==='G1'?.7:r.cls==='G2'?.5:.35)));
     el.slice(0,take).forEach(x=>out.push({h:x.h}));
@@ -415,7 +416,7 @@ function applyResult(r,field,res){
     else{let nr=h.rt+(perf-h.rt)*(k===0?.38:k<3?.3:.25);if(k===0)nr=Math.max(h.rt+2,nr);nr=clamp(nr,h.rt-3,h.rt+(k===0?8:3));h.rt=clamp(Math.round(nr),40,128);}
     if(e.mine){(h.rtHist=h.rtHist||[]).push({s:G.season,w:G.week,rt:h.rt,pos:k+1});h.rtHist=h.rtHist.slice(-40);}
     h.earn+=prize;h.lastRun=nowAbs();h.fatigue=clamp(h.fatigue+.3+r.d/10000);
-    if(k===0)h.wins[r.cls]=(h.wins[r.cls]||0)+1;
+    if(k===0){h.wins[r.cls]=(h.wins[r.cls]||0)+1;penAdd(h,r);}
     if(['L','G3','G2','G1'].includes(r.cls)&&k===0){const s=sireOf(h);if(s.sw!=null)s.sw++;}
     if(e.mine||h.elite)famNote(h,k,r);
     if(!h.elite)h.hist.unshift({s:G.season,w:G.week,nm:r.nm,tr:r.tr,d:r.d,cls:r.cls,pos:k+1,n,pf:Math.round(perf),mg:k?res.margins.slice(1,k+1).reduce((a,b)=>a+b,0):(res.margins[1]||0),prize,going:r.going});h.hist=h.hist.slice(0,h.elite?8:24);

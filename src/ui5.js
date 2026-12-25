@@ -20,7 +20,7 @@ function campaignSheet(id,pick){
   <p class="note" style="margin-top:0">Pick a big race up to 30 weeks away for ${esc(h.name)}. The stable picks the lead-up runs and plans the training around them.</p>
   ${list.length?`<div class="list">${list.map(({a,r,why})=>`<button class="li lib" data-act="campPick" data-id="${id}" data-a="${a}" data-rid="${r.id}"><div>
     <div class="t"><span class="gold">★</span> ${esc(r.nm)} <span class="pill">${clsName(r.cls)}</span></div>
-    <div class="s">${fmtDay(raceDate(r))} · in ${a-nowAbs()} weeks · ${esc(r.tr)}, ${r.st} · ${r.d}m · ${moneyK(r.prize)}</div>${why?`<div class="s gold">${esc(why)}</div>`:''}</div><span class="chev" aria-hidden="true">›</span></button>`).join('')}</div>`
+    <div class="s">${fmtDay(raceDate(r))} · in ${a-nowAbs()} weeks · ${esc(r.tr)}, ${r.st} · ${r.d}m · ${moneyK(r.prize)}${r.wt?' · '+esc(condShort(r)):''}</div>${why?`<div class="s gold">${esc(why)}</div>`:''}</div><span class="chev" aria-hidden="true">›</span></button>`).join('')}</div>`
   :`<div class="empty">No feature races suit ${esc(h.name)} in the next 30 weeks. Win a few races and the big ones open up.</div>`}`);
 }
 function campTimeline(h,steps,i,res,preview){
@@ -44,9 +44,9 @@ function trophySvg(cls,s=56){const [a,b]=TROPHY[cls]||TROPHY.L,id='tg'+cls+s;
   return `<svg width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
   <path d="M14 6h20v9c0 7-4.5 12-10 12S14 22 14 15z" fill="url(#${id})"/><path d="M14 9H8v3c0 5 3.5 8 7.5 8.5M34 9h6v3c0 5-3.5 8-7.5 8.5" fill="none" stroke="${b}" stroke-width="2.6"/>
   <rect x="21.5" y="26" width="5" height="8" fill="${b}"/><rect x="15" y="34" width="18" height="4.5" rx="1.5" fill="url(#${id})"/><rect x="12" y="38.5" width="24" height="4.5" rx="1.5" fill="${b}"/></svg>`;}
-const SPECIAL_TRO=[['Epsom Handicap','epsom'],["Prix de l'Arc de Triomphe",'arc'],['The Everest','everest'],['King Charles III Stakes','kcs'],['Caulfield Cup','ccup'],['Cox Plate','plate'],['Golden Eagle','eagle'],['Melbourne Cup','mcup'],['Hong Kong Vase','hkvase'],['Golden Slipper','slipper'],['Queen Elizabeth Stakes','qes'],['Kentucky Derby','kderby'],['Gold Cup','ascot']];   // in the order they come round each season
+const SPECIAL_TRO=[['Epsom Handicap','epsom'],["Prix de l'Arc de Triomphe",'arc'],['The Everest','everest'],['George Main Stakes','kcs'],['Caulfield Cup','ccup'],['W.S. Cox Plate','plate'],['Golden Eagle','eagle'],['Melbourne Cup','mcup'],['Hong Kong Vase','hkvase'],['Golden Slipper Stakes','slipper'],['AJC Queen Elizabeth Stakes','qes'],['Kentucky Derby','kderby'],['Gold Cup','ascot']];   // in the order they come round each season
 const TRO_PICS={};let troBusy=false;
-const troShort=nm=>nm==='King Charles III Stakes'?'King Charles III':nm==='Gold Cup'?'Ascot Gold Cup':nm==='Queen Elizabeth Stakes'?'Queen Elizabeth':nm==="Prix de l'Arc de Triomphe"?'Arc de Triomphe':nm.replace(/^The /,'');
+const troShort=nm=>nm==='George Main Stakes'?'George Main':nm==='Gold Cup'?'Ascot Gold Cup':nm==='AJC Queen Elizabeth Stakes'?'Queen Elizabeth':nm==='W.S. Cox Plate'?'Cox Plate':nm==='Golden Slipper Stakes'?'Golden Slipper':nm==="Prix de l'Arc de Triomphe"?'Arc de Triomphe':nm.replace(/^The /,'');
 // each feature trophy is photographed with the year it was last won (this season's, if it hasn't been)
 function troYear(nm){const w=(G.trophies||[]).filter(t=>t.nm===nm).sort((a,b)=>b.s-a.s)[0];return w?w.s:G.season;}
 const troKey=(k,nm)=>k+':'+troYear(nm);
