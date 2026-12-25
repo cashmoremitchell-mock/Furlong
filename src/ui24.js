@@ -1,6 +1,6 @@
 /* ================= UI 24: the Travel page, rebuilt: your string at a glance, trips under way, horses by location,
    overseas races by country (with flags), and your stables ================= */
-const FLAG={AU:'🇦🇺',NZ:'🇳🇿',HK:'🇭🇰',JP:'🇯🇵',UAE:'🇦🇪',UK:'🇬🇧',IRE:'🇮🇪',FR:'🇫🇷',USA:'🇺🇸'};
+const FLAG={AU:'🇦🇺',NZ:'🇳🇿',HK:'🇭🇰',JP:'🇯🇵',UAE:'🇦🇪',UK:'🇬🇧',IRE:'🇮🇪',FR:'🇫🇷',USA:'🇺🇸',KSA:'🇸🇦'};
 const STAGE_NM={booked:'Booked',pre:'In quarantine',abroad:'Overseas',return:'Quarantine at home'};
 const tvStatus=h=>h.injury?'Injured':({training:`In work, fitness ${Math.round(h.cond)}%`,spelling:'Spelling',breaking:'Being broken in',quarantine:'In quarantine',overseas:'Overseas',farm:'On the farm',pretrain:'Pre-training'})[h.status]||h.status;
 function tvLocKey(h){const rg=regionOf(h.loc);return rg?'OS:'+rg:h.loc;}
@@ -8,11 +8,11 @@ function tvLocLabel(k){if(k.startsWith('OS:')){const rg=k.slice(3);return `${FLA
 function tvTripHtml(h){const t=h.trip,rg=t.rg,steps=[['booked','Booked',null],['pre','Quarantine',t.depart],['abroad','Race day',t.wk],['return','Home',t.back]],cur=steps.findIndex(s=>s[0]===t.stage);
   return `<div class="tvtrip"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><div class="t">${chip(h.silks)} ${esc(h.name)}</div><span class="tvflag">${FLAG[rg]||''}</span></div>
   <div class="s">${esc(t.race)} · ${esc(CONFIG.regions[rg].name)} · ${STAGE_NM[t.stage]||t.stage}</div>
-  <div class="tvtl">${steps.map((s,i)=>`<div class="${i<cur?'done':i===cur?'now':''}"><i></i><b>${s[1]}</b><span>${s[2]!=null?'wk '+((s[2]-1)%52+1):''}</span></div>`).join('')}</div></div>`;}
+  <div class="tvtl">${steps.map((s,i)=>`<div class="${i<cur?'done':i===cur?'now':''}"><i></i><b>${s[1]}</b><span>${s[2]!=null?'wk '+(((s[2]-1)%52+52)%52+1):''}</span></div>`).join('')}</div></div>`;}
 function tvRaceRow(o,k){const mates=tripMates(o),closed=G.week>o.depart,away=o.wk-G.week;
   return `<div class="tvrace${closed?' off':''}"><div class="tvr1"><b>${esc(o.nm)}</b>${o.hcp?'<span class="pill">Hcp</span>':`<span class="pill gr ${(o.c||'G1').toLowerCase()}">${esc(clsName(o.c||'G1').replace('Group ','G'))}</span>`}</div>
-    <div class="s">${esc(o.tr)} · ${o.d}m · ≈${moneyK(o.prizeAud)}${osCond(o).includes('YO')||osCond(o).includes('fillies')?' · '+esc(osCond(o).split(' · ').filter(x=>!/^Group|^Handicap/.test(x)).join(' · ')):''} · week ${o.wk} <span class="mute">(${away===1?'next week':`in ${away} wks`})</span></div>
-    <div class="tvr3"><span>✈️ leaves wk ${o.depart}</span><span>🏠 back wk ${o.back}</span><span>${o.rgn.preQ}+${o.rgn.postQ} wks quarantine</span><span>≈${moneyK(o.cost)} a horse</span></div>
+    <div class="s">${esc(o.tr)} · ${o.d}m · ≈${moneyK(o.prizeAud)}${osCond(o).includes('YO')||osCond(o).includes('fillies')?' · '+esc(osCond(o).split(' · ').filter(x=>!/^Group|^Handicap/.test(x)).join(' · ')):''} · ${wkTxt(o.wk)} <span class="mute">(${away===1?'next week':`in ${away} wks`})</span></div>
+    <div class="tvr3"><span>✈️ leaves ${wkTxt(o.depart).replace('week','wk')}</span><span>🏠 back ${wkTxt(o.back).replace('week','wk')}</span><span>${o.rgn.preQ}+${o.rgn.postQ} wks quarantine</span><span>≈${moneyK(o.cost)} a horse</span></div>
     ${mates.length?`<div class="s gold">${mates.length} booked on this flight: the next horse costs ${moneyK(tripCostFor(o,mates.length+1))}</div>`:''}
     <div class="tvbtn">${closed?'<span class="mute">Closed</span>':`<button class="btn sm pri" data-act="osPlan" data-k="${k}">Plan</button>`}</div></div>`;}
 function travelPage24(){
@@ -27,9 +27,9 @@ function travelPage24(){
       <div class="list">${hs.map(h=>`<div class="li"><div><div class="t">${chip(h.silks)} ${esc(h.name)}</div><div class="s">${h.rt?'Rated '+h.rt:'Maiden'} · ${esc(tvStatus(h))}${h.trip?` · ${esc(h.trip.race)}`:''}</div></div>${!regionOf(h.loc)&&!h.trip&&h.status!=='quarantine'?`<button class="btn sm" data-act="moveSheet" data-id="${h.id}">Move</button>`:''}</div>`).join('')}</div></details>`;}).join('');
   // overseas races by country, soonest first
   const byRg={};os.forEach((o,k)=>{(byRg[o.rg]=byRg[o.rg]||[]).push([o,k]);});
-  const rgs=Object.keys(byRg).sort((a,b)=>Math.min(...byRg[a].map(([o])=>o.wk))-Math.min(...byRg[b].map(([o])=>o.wk)));
-  const osHtml=rgs.map(rg=>{const L=byRg[rg].sort((x,y)=>x[0].wk-y[0].wk),open=L.filter(([o])=>G.week<=o.depart),nx=open[0]&&open[0][0];
-    return `<details class="tvgrp" ${UI.tvRg===rg?'open':''}><summary><span class="tvloc tvflag">${FLAG[rg]||''}</span><span class="tvgt"><b>${esc(CONFIG.regions[rg].name)}</b><small>${open.length} race${open.length===1?'':'s'} open${nx?` · next: ${esc(nx.nm)}, leave by wk ${nx.depart}`:''}</small></span><span class="tvn">${L.length}</span></summary>
+  const nxt=rg=>Math.min(...byRg[rg].filter(([o])=>G.week<=o.depart).map(([o])=>o.wk)),rgs=Object.keys(byRg).sort((a,b)=>nxt(a)-nxt(b)||Math.min(...byRg[a].map(([o])=>o.wk))-Math.min(...byRg[b].map(([o])=>o.wk)));   // soonest race you can still make first
+  const osHtml=rgs.map(rg=>{const L=byRg[rg].sort((x,y)=>(G.week>x[0].depart)-(G.week>y[0].depart)||x[0].wk-y[0].wk),open=L.filter(([o])=>G.week<=o.depart),nx=open[0]&&open[0][0];
+    return `<details class="tvgrp" ${UI.tvRg===rg?'open':''}><summary><span class="tvloc tvflag">${FLAG[rg]||''}</span><span class="tvgt"><b>${esc(CONFIG.regions[rg].name)}</b><small>${open.length} race${open.length===1?'':'s'} open${nx?` · next: ${esc(nx.nm)}, leave by ${wkTxt(nx.depart).replace('week','wk')}`:''}</small></span><span class="tvn">${L.length}</span></summary>
       <div class="tvraces">${L.map(([o,k])=>tvRaceRow(o,k)).join('')}</div></details>`;}).join('');
   return `<section class="sec"><h2>Your string <small>${mine.length} horses</small></h2>${strip}</section>
   ${trips.length?`<section class="sec"><h2>On the move <small>${trips.length}</small></h2><div class="tvtrips">${trips.map(tvTripHtml).join('')}</div></section>`:''}

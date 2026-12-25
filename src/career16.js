@@ -327,7 +327,7 @@ function osCampaign(h,o){
   const steps=[...done,...lead,stepOf(goalA,goal,'goal')],cur=steps[done.length];
   h.campaign={steps,i:done.length,res};h.target={rid:cur.rid,season:cur.season,wk:cur.wk,nm:cur.nm,tr:cur.tr,st:cur.st,d:cur.d,cls:cur.cls,prize:cur.prize,dow:cur.dow};h.plan='target';
   const gone=[...new Set(fut.filter(x=>!steps.some(y=>y.rid===x.rid||y.nm===x.nm&&y.wk===x.wk)).map(x=>x.nm))];
-  news(`${h.name}'s campaign for the ${o.nm}: ${lead.length?`${lead.map(x=>`${x.nm} (week ${x.wk})`).join(', ')}, then`:'no time for a run first, so'} into quarantine in week ${o.depart}, timed to peak on race day.${gone.length?` It drops the ${gone.join(' and the ')}.`:''}`);
+  news(`${h.name}'s campaign for the ${o.nm}: ${lead.length?`${lead.map(x=>`${x.nm} (week ${x.wk})`).join(', ')}, then`:'no time for a run first, so'} into quarantine in ${wkTxt(o.depart)}, timed to peak on race day.${gone.length?` It drops the ${gone.join(' and the ')}.`:''}`);
   return steps;}
 
 function cardHK(on){G.card=G.card.filter(r=>!r.hkDom);if(on){const x=[];hkCard(G.season,G.week,x);G.card.push(...x);}}
@@ -347,7 +347,7 @@ function slotPickWhy(h,r){const s=slotOf(r);if(!s)return 'You need a slot first'
   if(slotDealFor(h,r))return `Already running in ${slotDealFor(h,r).who}'s slot`;
   const keep=s.pick;s.pick=h.id;let why;try{why=targetWhy(h,r);}finally{s.pick=keep;}
   if(!why&&h.injury&&nowAbs()+h.injury.weeks>=absWeek(r.season,r.wk))why=`Injured: not right in time`;
-  if(!why&&h.trip&&h.trip.depart<=r.wk+(r.season-G.season)*52&&h.trip.back>=r.wk)why='Away on its overseas trip then';
+  if(!why&&h.trip&&h.trip.depart<=r.wk+(r.season-G.season)*52&&h.trip.back>=r.wk+(r.season-G.season)*52)why='Away on its overseas trip then';
   return why;}
 function slotPickSet(nm,hid){
   const R=slotRace(nm);if(!R||!R.r)return 'That race has been run';const r=R.r,s=slotOf(r),h=G.horses.find(x=>x.id===hid&&x.trainer==='me');

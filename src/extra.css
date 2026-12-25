@@ -132,14 +132,14 @@ button.li.lib:hover{border-color:var(--gold)}
 .tshelf{display:flex;justify-content:center;gap:2px;padding:8px 4px 0;border-radius:12px;background:linear-gradient(#1d140d,#2c1f15 76%,#4a3423 76%,#3a281a);box-shadow:inset 0 -6px 0 #241810}
 .tsp{all:unset;box-sizing:border-box;flex:0 0 calc(20% - 2px);display:grid;grid-template-rows:auto auto auto;justify-items:center;align-content:start;text-align:center;padding:0 1px 9px;min-width:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tsp:focus-visible{outline:2px solid var(--gold2);border-radius:8px}
-.tsp .tpic{height:clamp(58px,15vw,92px);width:100%;display:flex;align-items:flex-end;justify-content:center}
-.tsp .tpic img,.tsp .tpic svg{height:100%;width:auto;max-width:100%;object-fit:contain;display:block;filter:drop-shadow(0 3px 3px rgba(0,0,0,.55))}
+.tsp .tpic{--tph:clamp(58px,15vw,92px);height:var(--tph);width:100%;display:block;text-align:center;line-height:0;overflow:hidden}
+.tsp .tpic img,.tsp .tpic svg{height:var(--tph);width:auto;max-width:100%;object-fit:contain;display:inline-block;vertical-align:bottom}
 .tsp b{font:700 clamp(10.5px,2.9vw,13.5px)/1.05 "Saira Condensed","Arial Narrow",sans-serif;color:#f6e3c0;margin-top:6px;min-height:2.15em;display:flex;align-items:center;justify-content:center;word-break:normal;overflow-wrap:normal;hyphens:manual}
 .tsp small{font-size:clamp(9.5px,2.6vw,11px);color:#e0b878;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.tsp.off .tpic{filter:grayscale(1) brightness(.45);opacity:.55}.tsp.off b{color:#9c8a72}.tsp.off small{color:#7a6a56}
-.tpic img.fade{animation:troIn .4s ease-out}@keyframes troIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.tsp.off b{color:#9c8a72}.tsp.off small{color:#7a6a56}
+
 .trobig{display:flex;justify-content:center;padding:6px 0;background:radial-gradient(closest-side,#3a2a1c,transparent);border-radius:14px}
-.trobig img{height:min(46vh,300px);width:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.6))}.trobig img.off{filter:grayscale(1) brightness(.55)}
+.trobig img{height:min(46vh,300px);width:auto}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:5px}
 .tt{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:4px 8px 4px 5px;display:flex;align-items:center;gap:5px;min-width:0}
 .tt svg{flex:none}.tt>div{min-width:0;display:grid}

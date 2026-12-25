@@ -179,9 +179,10 @@ function formFor(h,r){
 function offerHorse(name,h,why){
   if(G.ownerOffers==='off'||G.brd)return;G.offers=G.offers||[];if(G.hk){h.loc='OS:HK';}G.offerCool=G.offerCool||{};
   if(G.offers.some(o=>o.name===name)||(G.offerCool[name]||0)>nowAbs())return;
+  if((why==='new'||why==='happy')&&!FAMOUS[name]&&G.lastOffer!=null&&nowAbs()-G.lastOffer<offerGap())return;
   h.trainer='offer';h.share=0;h.owner=name;h.silks=G.hk?hkSilks(name):G.silks;famousOffer(name,h);
   const raced=h.rec.s>0;for(const [k,v] of Object.entries({tal:raced?.35:.15,stam:raced?.3:.1,es:raced?.3:.12,tof:raced?.2:0,going:raced?.15:0,sound:.25}))h.known[k]=Math.max(h.known[k]||0,v);
-  G.offers.push({id:'of'+h.id,name,h,why,until:nowAbs()+2});
+  G.offers.push({id:'of'+h.id,name,h,why,until:nowAbs()+2});G.lastOffer=nowAbs();
   news(`${name} ${why==='new'?'would like you to train':why==='wish'?'is so pleased they want to send you':'is thrilled with the results and wants to send you'} ${h.name}, a ${h.age}yo ${SEXN[h.sex]}${h.rt?` rated ${h.rt}`:h.rec.s?', a maiden':', unraced'}. Accept or decline it on the Stable page.`);
 }
 function acceptOffer(id){

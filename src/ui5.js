@@ -39,21 +39,27 @@ function campaignHtml(h){
 }
 
 /* ---- trophies and hall of fame ---- */
-const TROPHY={G1:['#f2c14e','#b8862b'],G2:['#d7dde2','#98a3ab'],G3:['#d9955a','#9c5f2e'],L:['#9fc7b6','#5f8b79']};
+const TROPHY={OFF:['#6a5d4f','#463c32'],G1:['#f2c14e','#b8862b'],G2:['#d7dde2','#98a3ab'],G3:['#d9955a','#9c5f2e'],L:['#9fc7b6','#5f8b79']};
 function trophySvg(cls,s=56){const [a,b]=TROPHY[cls]||TROPHY.L,id='tg'+cls+s;
   return `<svg width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
   <path d="M14 6h20v9c0 7-4.5 12-10 12S14 22 14 15z" fill="url(#${id})"/><path d="M14 9H8v3c0 5 3.5 8 7.5 8.5M34 9h6v3c0 5-3.5 8-7.5 8.5" fill="none" stroke="${b}" stroke-width="2.6"/>
   <rect x="21.5" y="26" width="5" height="8" fill="${b}"/><rect x="15" y="34" width="18" height="4.5" rx="1.5" fill="url(#${id})"/><rect x="12" y="38.5" width="24" height="4.5" rx="1.5" fill="${b}"/></svg>`;}
 const SPECIAL_TRO=[['Epsom Handicap','epsom'],["Prix de l'Arc de Triomphe",'arc'],['The Everest','everest'],['King Charles III Stakes','kcs'],['Caulfield Cup','ccup'],['W.S. Cox Plate','plate'],['Golden Eagle','eagle'],['Melbourne Cup','mcup'],['Hong Kong Vase','hkvase'],['Golden Slipper Stakes','slipper'],['AJC Queen Elizabeth Stakes','qes'],['Kentucky Derby','kderby'],['Gold Cup','ascot']];   // in the order they come round each season
 const TRO_PICS={};let troBusy=false;
+const troPic=(k,nm,off)=>{const key=troKey(k,nm);return TRO_PICS[key]?(off?TRO_PICS[key+'~off']:TRO_PICS[key]):null;};
+function troBake(key,src){ // the trophy photo with its shadow drawn in, and a grey, dimmed copy for the shelf when it hasn't been won
+  const w=src.width,h=src.height,cv=document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d');
+  c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=w*.05;c.shadowOffsetY=w*.025;c.drawImage(src,0,0,w,h*.975);TRO_PICS[key]=cv.toDataURL('image/png');
+  try{const im=c.getImageData(0,0,w,h),d=im.data;for(let i=0;i<d.length;i+=4){const y=(d[i]*.3+d[i+1]*.59+d[i+2]*.11)*.5;d[i]=y*1.06;d[i+1]=y;d[i+2]=y*.9;d[i+3]=d[i+3]*.62;}
+    c.putImageData(im,0,0);TRO_PICS[key+'~off']=cv.toDataURL('image/png');}catch(e){TRO_PICS[key+'~off']=TRO_PICS[key];}}
 const troShort=nm=>nm==='King Charles III Stakes'?'King Charles III':nm==='Gold Cup'?'Ascot Gold Cup':nm==='AJC Queen Elizabeth Stakes'?'Queen Elizabeth':nm==='W.S. Cox Plate'?'Cox Plate':nm==='Golden Slipper Stakes'?'Golden Slipper':nm==="Prix de l'Arc de Triomphe"?'Arc de Triomphe':nm.replace(/^The /,'');
 // each feature trophy is photographed with the year it was last won (this season's, if it hasn't been)
 function troYear(nm){const w=(G.trophies||[]).filter(t=>t.nm===nm).sort((a,b)=>b.s-a.s)[0];return w?w.s:G.season;}
 const troKey=(k,nm)=>k+':'+troYear(nm);
 function trophyHtml(){
   const T=G.trophies||[],cnt=c=>T.filter(t=>t.cls===c).length,yy=s=>`${s}/${String(s+1).slice(2)}`,ys=s=>`${String(s).slice(2)}/${String(s+1).slice(2)}`,SP=new Set(SPECIAL_TRO.map(x=>x[0]));
-  const cell=([nm,k])=>{const won=T.filter(t=>t.nm===nm).sort((a,b)=>b.s-a.s),pic=TRO_PICS[troKey(k,nm)];
-    return `<button class="tsp${won.length?'':' off'}" data-act="troOpen" data-v="${esc(nm)}"><span class="tpic" data-tk="${k}" data-nm="${esc(nm)}">${pic?`<img src="${pic}" alt="">`:trophySvg('G1',40)}</span>
+  const cell=([nm,k])=>{const won=T.filter(t=>t.nm===nm).sort((a,b)=>b.s-a.s),pic=troPic(k,nm,!won.length);
+    return `<button class="tsp${won.length?'':' off'}" data-act="troOpen" data-v="${esc(nm)}"><span class="tpic" data-tk="${k}" data-nm="${esc(nm)}">${pic?`<img src="${pic}" alt="" width="112" height="144">`:trophySvg(won.length?'G1':'OFF',40)}</span>
       <b>${esc(nm==='Hong Kong Vase'?'HK Vase':troShort(nm))}</b><small>${won.length?`${won.length>1?`×${won.length} · `:''}${won.length>1?ys(won[0].s):yy(won[0].s)}`:'Not won'}</small></button>`;};
   const nS=Math.ceil(SPECIAL_TRO.length/5),per=Math.ceil(SPECIAL_TRO.length/nS),rows=[];for(let i=0;i<SPECIAL_TRO.length;i+=per)rows.push(SPECIAL_TRO.slice(i,i+per));   // even shelves of up to five, in season order
   const shelves=rows.map(row=>`<div class="tshelf">${row.map(cell).join('')}</div>`).join('');
@@ -70,9 +76,9 @@ function trophyHtml(){
 }
 // tap a trophy: the trophy large, and every time you've won it
 function troSheet(nm){
-  const T=(G.trophies||[]).filter(t=>t.nm===nm).sort((a,b)=>b.s-a.s),sp=SPECIAL_TRO.find(x=>x[0]===nm),pic=sp&&TRO_PICS[troKey(sp[1],nm)],yy=s=>`${s}/${String(s+1).slice(2)}`;
+  const T=(G.trophies||[]).filter(t=>t.nm===nm).sort((a,b)=>b.s-a.s),sp=SPECIAL_TRO.find(x=>x[0]===nm),pic=sp&&troPic(sp[1],nm,!T.length),yy=s=>`${s}/${String(s+1).slice(2)}`;
   const cls=T[0]?T[0].cls:'G1',prize=T.reduce((a,t)=>a+(t.prize||0),0);
-  openSheet(`${sheetHead(esc(sp?troShort(nm):nm))}<div class="trobig">${pic?`<img src="${pic}" alt="" class="${T.length?'':'off'}">`:trophySvg(cls,110)}</div>
+  openSheet(`${sheetHead(esc(sp?troShort(nm):nm))}<div class="trobig">${pic?`<img src="${pic}" alt="">`:trophySvg(T.length?cls:'OFF',110)}</div>
   <p class="note" style="text-align:center;margin:6px 0 10px">${T.length?`Won ${T.length===1?'once':T.length+' times'}${prize?` · ${moneyK(prize)} in prize money`:''}`:'Not won yet. Win it and it goes on the shelf in colour.'}</p>
   ${T.length?`<div class="list">${T.map(t=>`<div class="li"><div><div class="t">${esc(t.h)}</div><div class="s">${yy(t.s)} · ${esc(clsName(t.cls))}${t.prize?` · ${moneyK(t.prize)}`:''}</div></div></div>`).join('')}</div>`:''}`);
 }
@@ -90,9 +96,9 @@ async function troRender(){ // photograph the feature trophies from their 3D mod
     const cam=new T.PerspectiveCamera(26,W/H,.01,60),tn=Math.tan(cam.fov*Math.PI/360);
     for(const [nm,k] of SPECIAL_TRO){const key=troKey(k,nm);if(TRO_PICS[key])continue;const g=troStudio(buildTrophy(k,{nm,yr:troYear(nm)}));for(const sp of g.userData.spark||[])g.remove(sp);g.rotation.y=-.3;sc.add(g);g.updateMatrixWorld(true);
       const bx=new T.Box3();g.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh){o.geometry.computeBoundingBox();bx.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld));}});const c=bx.getCenter(new T.Vector3()),sz=bx.getSize(new T.Vector3()),d=Math.max(sz.y/(2*tn),Math.max(sz.x,sz.z)/(2*tn*cam.aspect))*1.1+sz.z/2;
-      cam.position.set(c.x,c.y+sz.y*.14,c.z+d);cam.lookAt(c);rd.render(sc,cam);TRO_PICS[key]=rd.domElement.toDataURL('image/png');
+      cam.position.set(c.x,c.y+sz.y*.14,c.z+d);cam.lookAt(c);rd.render(sc,cam);troBake(key,rd.domElement);
       sc.remove(g);}
-    document.querySelectorAll('.tpic[data-tk]').forEach(el=>{const p=TRO_PICS[troKey(el.dataset.tk,el.dataset.nm)];if(p&&!el.querySelector('img'))el.innerHTML=`<img class="fade" src="${p}" alt="">`;});
+    document.querySelectorAll('.tpic[data-tk]').forEach(el=>{const off=el.closest('.tsp')&&el.closest('.tsp').classList.contains('off'),p=troPic(el.dataset.tk,el.dataset.nm,off);if(p&&!el.querySelector('img'))el.innerHTML=`<img src="${p}" alt="" width="112" height="144">`;});
   }catch(e){console.warn('trophy pics',e);}finally{if(rd){rd.dispose();if(rd.forceContextLoss)rd.forceContextLoss();}troBusy=false;}}
 const FATE={retired:'Retired',broodmare:'Broodmare',stud:'At stud',sold:'Sold',returned:'Back to its owner',moved:'Moved stables'};
 function hofHtml(){

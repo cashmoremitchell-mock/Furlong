@@ -293,15 +293,16 @@ function mdStand(g){
   // the hotel at the end: a tall block of lit windows
   const tex=gw.clone();tex.needsUpdate=true;tex.repeat.set(8,6);box(60,46,34,-len/2-26,23,-F*4,new T.MeshLambertMaterial({map:tex,emissive:night?'#ffffff':'#000000',emissiveMap:night?tex:null,emissiveIntensity:night?.55:0}));
   lawnCrowd(st,F,0,len,44);signOn(st,0,7.6,F*22.3,F,60);
-  place(st,u,TW+78,0);st.rotation.y=Math.atan2(-Ps.tz,Ps.tx);g.add(st);return true;}
+  place(st,u,TW+78+(TNAME==='Meydan (Dirt)'?24:0),0);st.rotation.y=Math.atan2(-Ps.tz,Ps.tx);g.add(st);return true;}
 function mdWorld(g,U0,span){
-  const T=THREE,night=!!(RV.r&&RV.r.night);bandRibbon(g,U0,span,-4.4,-24,dirtTex(0));bandRail(g,U0,span,-24.4);
+  const T=THREE,night=!!(RV.r&&RV.r.night),dc=TNAME==='Meydan (Dirt)',ex=dc?24:0;   // on the dirt, the turf course runs round the outside
+  if(dc){bandRibbon(g,U0,span,TW+3,TW+24,turfTex());bandRail(g,U0,span,TW+24.4);}else{bandRibbon(g,U0,span,-4.4,-24,dirtTex(0));bandRail(g,U0,span,-24.4);}
   // floodlights round the course
   const poleM=LM('#7b838c'),head=night?new T.MeshBasicMaterial({color:'#fff7dc'}):LM('#d4d8dc','#333333');
-  for(let u=0;u<CIRC;u+=140){const P=rail(u),o=TW+16,p=new T.Mesh(new T.CylinderGeometry(.35,.5,30,8),poleM);p.position.set(P.x+P.nx*o,15,P.z+P.nz*o);g.add(p);const h=new T.Mesh(new T.BoxGeometry(4,1.6,1.4),head);h.position.set(P.x+P.nx*o,30.5,P.z+P.nz*o);h.rotation.y=Math.atan2(P.nx,P.nz);g.add(h);}
+  for(let u=0;u<CIRC;u+=140){const P=rail(u),o=TW+16+ex,p=new T.Mesh(new T.CylinderGeometry(.35,.5,30,8),poleM);p.position.set(P.x+P.nx*o,15,P.z+P.nz*o);g.add(p);const h=new T.Mesh(new T.BoxGeometry(4,1.6,1.4),head);h.position.set(P.x+P.nx*o,30.5,P.z+P.nz*o);h.rotation.y=Math.atan2(P.nx,P.nz);g.add(h);}
   // palms along the lawns
   const rr=mulberry(101),trunkM=LM('#8a6e4e'),frondM=LM('#2f6b2f');
-  for(let i=0;i<36;i++){const du=-250+rr()*330,P=rail(((POSTU+du)%CIRC+CIRC)%CIRC),o=TW+(rr()<.5?6+rr()*6:58+rr()*10),pm=new T.Group();pm.position.set(P.x+P.nx*o,0,P.z+P.nz*o);g.add(pm);
+  for(let i=0;i<36;i++){const du=-250+rr()*330,P=rail(((POSTU+du)%CIRC+CIRC)%CIRC),o=TW+ex+(rr()<.5?6+rr()*6:58+rr()*10),pm=new T.Group();pm.position.set(P.x+P.nx*o,0,P.z+P.nz*o);g.add(pm);
     const h=8+rr()*4,t=new T.Mesh(new T.CylinderGeometry(.22,.36,h,6),trunkM);t.position.y=h/2;pm.add(t);
     for(let k=0;k<7;k++){const f=new T.Mesh(new T.BoxGeometry(.5,.08,4),frondM);f.position.set(Math.sin(k)*1.6,h-.3,Math.cos(k)*1.6);f.rotation.y=k;f.rotation.x=.35;pm.add(f);}}
   // the city beyond, and its needle of a tower
@@ -312,7 +313,8 @@ function mdWorld(g,U0,span){
   for(let k=0;k<6;k++){const r0=26-k*4.2,h=90-k*8,seg=new T.Mesh(new T.CylinderGeometry(r0*.8,r0,h,6),LM('#9aa6b2'));seg.position.y=k*78+h/2;tw.add(seg);}
   const sp=new T.Mesh(new T.CylinderGeometry(.6,3,120,6),LM('#b8c2cc'));sp.position.y=480+60;tw.add(sp);if(lit){const b=new T.Mesh(new T.SphereGeometry(3,8,6),new T.MeshBasicMaterial({color:'#ff5a4a'}));b.position.y=602;tw.add(b);}}
 VENUE3D.Meydan={post:mdPost,stand:mdStand,world:mdWorld,front:TW+34,su:[-290,70]};
-POSTS.Meydan={pole:'#ffffff',disc:['#cdb76e','#ffffff','#cdb76e'],rim:'#cdb76e'};
+VENUE3D['Meydan (Dirt)']={post:mdPost,stand:mdStand,world:mdWorld,front:TW+58,su:[-290,70]};
+POSTS.Meydan={pole:'#ffffff',disc:['#cdb76e','#ffffff','#cdb76e'],rim:'#cdb76e'};POSTS['Meydan (Dirt)']=POSTS.Meydan;
 
 /* ---- Ellerslie: the teal arch lettered ELLERSLIE over the post, two stands (white-roofed and steel-trussed), One Tree Hill beyond ---- */
 function elPost(g){

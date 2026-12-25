@@ -62,7 +62,8 @@ function bleedWeekly(h){ // the trial after a ban: most pass
 const FEE_MARGIN=160;
 function marginWeekly(){let t=0;for(const h of G.horses)if(h.trainer==='me'&&!h.injury?.end&&(h.share??1)<1)t+=FEE_MARGIN*(1+.1*rkE('owners'))*(1-(h.share??1))*feeCut(h);if(t)book('Training fee margin on owners’ horses',Math.round(t));}
 function earlyOffers(){
-  if(G.season!==CONFIG.startSeason||![3,9,16].includes(G.week)||!hasRoom()||(G.offers||[]).length)return;
+  if(G.season!==CONFIG.startSeason||![5,20].includes(G.week)||!hasRoom()||(G.offers||[]).length)return;
+  if(G.week===20&&G.horses.filter(h=>h.trainer==='me').length>2)return;
   const h=genHorse({age:ri(2,4),talent:60+rnd()*14,loc:G.home,cond:45});offerHorse(personName(),h,'new');
 }
 function weekly13(){insWeekly();marginWeekly();earlyOffers();for(const h of G.horses)if(h.trainer==='me')bleedWeekly(h);}

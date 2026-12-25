@@ -523,14 +523,16 @@ function addHeadlines(){
 const bidInc=p=>p<50000?2500:p<150000?5000:p<400000?10000:p<1000000?25000:50000;
 
 /* ---- overseas trips ---- */
-function overseasRaces(){return CONFIG.overseas.filter(f=>f.wk>G.week).map(f=>{const rg=CONFIG.regions[f.rg];return {...f,rgn:rg,depart:f.wk-(rg.preQ+1),back:f.wk+1+rg.postQ,
-  cost:rg.flight*2+rg.qWeekly*(rg.preQ+rg.postQ)+rg.stable*2+Math.round(f.p*CONFIG.currencies[f.cur]*CONFIG.overseasMin.nomPct),prizeAud:Math.round(f.p*CONFIG.currencies[f.cur])};});}
+function overseasRaces(){const out=[];for(const f of CONFIG.overseas){const nx=f.wk<=G.week,wk=nx?f.wk+52:f.wk;if(nx&&wk-G.week>OS_AHEAD)continue;const rg=CONFIG.regions[f.rg];   // next season's early races count on from week 52
+  out.push({...f,wk,wk0:f.wk,next:nx,season:G.season+(nx?1:0),rgn:rg,depart:wk-(rg.preQ+1),back:wk+1+rg.postQ,
+  cost:rg.flight*2+rg.qWeekly*(rg.preQ+rg.postQ)+rg.stable*2+Math.round(f.p*CONFIG.currencies[f.cur]*CONFIG.overseasMin.nomPct),prizeAud:Math.round(f.p*CONFIG.currencies[f.cur])});}return out;}
 function canGoOverseas(h,o){
   if(G.hk)return 'You train in Hong Kong: the big Sha Tin races are home races now';
   if(!hasPerk('overseas'))return `Overseas invitations unlock at trainer level ${perkLv('overseas')}`;
   if(h.rt<CONFIG.overseasMin.rating)return `Needs a rating of ${CONFIG.overseasMin.rating}+`;
-  if(o.age&&h.age!==o.age)return `${o.age}YOs only`;
-  if(o.minAge&&h.age<o.minAge)return `${o.minAge}YOs and older only`;
+  const ag=h.age+(o.next?1:0);   // a year older by a race next season
+  if(o.age&&ag!==o.age)return `${o.age}YOs only`;
+  if(o.minAge&&ag<o.minAge)return `${o.minAge}YOs and older only`;
   if(o.sex==='F'&&!['F','M'].includes(h.sex))return 'Fillies and mares only';
   if(G.week>o.depart)return 'Too late to make quarantine';
   if(h.trip)return 'Already has a trip booked';
@@ -541,7 +543,7 @@ function bookTrip(h,o){
   const mates=tripMates(o);
   h.trip={race:o.nm,rg:o.rg,wk:o.wk,depart:o.depart,back:o.back,stage:'booked',cost:tripCostFor(o,mates.length+1)};
   hbook(h,`${h.name}: nomination for the ${o.nm}`,-Math.round(o.prizeAud*CONFIG.overseasMin.nomPct));
-  news(`${h.name} is set for the ${o.nm} in ${o.rgn.name}. Leaves week ${o.depart}.`);
+  news(`${h.name} is set for the ${o.nm} in ${o.rgn.name}. Leaves ${wkTxt(o.depart)}.`);
   try{osCampaign(h,o);}catch(e){console.warn('osCampaign',e);}
   if(mates.length){const n=mates.length+1;for(const m of mates)m.trip.cost=tripCostFor(o,n);news(`${h.name} flies out with ${mates.length>1?mates.slice(0,-1).map(m=>m.name).join(', ')+' and '+mates[mates.length-1].name:mates[0].name}: with ${n} horses travelling together, flights, quarantine and stabling cost ${Math.round(tripGroupDisc(n)*100)}% less for each of them.`);}
 }
@@ -609,7 +611,7 @@ function endWeek(){
   // elites age within season, owners, market
   for(const h of G.elite){h.fatigue=Math.max(0,h.fatigue-.35);if(h.injury){h.injury.weeks--;if(h.injury.weeks<=0)h.injury=null;}else if(chance(.004))h.injury={weeks:ri(4,20),type:'a setback'};}
   G.ownerReqs=G.ownerReqs.filter(o=>o.until>nA);genOwnerReq();
-  if(chance((.02+G.rep/900)*DF().gift*(1+.1*rkE('owners')))&&hasRoom()){const h=offerForm(genHorse({age:ri(3,4),talent:offerTalent('new'),loc:G.home,cond:50}));const nm=G.hk?hkOwnerName():personName();
+  if(chance((.005+G.rep*.0012)*DF().gift*(1+.1*rkE('owners')))&&hasRoom()){const h=offerForm(genHorse({age:ri(3,4),talent:offerTalent('new'),loc:G.home,cond:50}));const nm=G.hk?hkOwnerName():personName();
     offerHorse(nm,h,'new');}
   if(wk%2===0)refreshMarket();
   if(G.sale&&G.sale.wk===wk){consignClose(G.sale);for(const l of G.sale.lots)if(l.state==='open'){l.state=chance(.85)?'sold':'passed';l.sold=Math.round(l.value*(.8+rnd()*.5)/1000)*1000;}G.sale=null;}
@@ -645,7 +647,7 @@ function seasonEnd(){
   for(const h of G.horses){h.age++;if(h.age>=4){if(h.sex==='C')h.sex='H';if(h.sex==='F')h.sex='M';}}
   for(const h of G.elite){h.age++;if(h.age>=4){if(h.sex==='C')h.sex='H';if(h.sex==='F')h.sex='M';}}
   G.elite=G.elite.filter(h=>!(h.age>=8||(h.age>=6&&chance(.35))));
-  G.season++;G.week=1;
+  G.season++;G.week=1;tripsTurn();
   for(let k=0;k<14;k++)G.elite.push(genElite(2));
   while(G.elite.filter(h=>h.age>=4).length<30)G.elite.push(genElite(4));
   G.prem={};G.premP={};G.stats={w:0,s:0,prize:0,g1:0};
@@ -676,7 +678,7 @@ function programFor(h){
   const fm=staffSkill('foreman');let firstUp=isFirstUp(h)||raceA-h.lastRun>8;
   let cond=h.cond,fat=h.fatigue,inj=h.injury?h.injury.weeks:0,L=h.load||0,brk=h.status==='spelling'&&h.brk?h.brk.left:0,brkK=h.brk?h.brk.kind:null,lu=false;const weeks=[];
   // a race abroad: fly out fit enough that the quarantine weeks (about +3% a week) bring it to its peak on the day
-  const tr=h.trip&&String(t.st).startsWith('OS:')&&h.trip.race===t.nm?h.trip:null,depA=tr?absWeek(t.season,tr.depart):Infinity,peak=tr?Math.max(70,95-3*(raceA-depA)):95;
+  const tr=h.trip&&String(t.st).startsWith('OS:')&&h.trip.race===t.nm?h.trip:null,depA=tr?absWeek(G.season,tr.depart):Infinity,peak=tr?Math.max(70,95-3*(raceA-depA)):95;
   for(let i=0;i<N;i++){
     let left=Math.min(N,depA-nowA)-i;let k;
     if(nowA+i>=depA){cond=Math.min(100,cond+3);fat=Math.max(0,fat-.25);weeks.push({a:nowA+i,k:'away',cond:Math.round(cond)});continue;}
