@@ -112,8 +112,8 @@ function repWeekly(){
 /* ---- levels: titles, more perks, and skills that go to 10 ---- */
 const LV_T=[[1,'Hobby trainer'],[5,'Permit trainer'],[10,'Licensed trainer'],[15,'Stakes trainer'],[20,'Group trainer'],[25,'Premier trainer'],[30,'Champion trainer'],[40,'Master trainer'],[50,'Hall of Famer']];
 const lvTitle=L=>{let t=LV_T[0];for(const x of LV_T)if((L??level())>=x[0])t=x;return t[1];};
-PERKS.push({lv:18,k:'boxes2',txt:'Six extra stable boxes'},{lv:22,k:'hk',txt:'Hong Kong licence offers (with an Elite reputation, 75+)'},
-  {lv:30,k:'stud',txt:'Private trainer offers from elite breeding operations (with 80+ reputation)'},{lv:35,k:'boxes3',txt:'Ten more stable boxes'});
+PERKS.push({lv:18,k:'boxes2',txt:'Four extra stable boxes'},{lv:22,k:'hk',txt:'Hong Kong licence offers (with an Elite reputation, 75+)'},
+  {lv:30,k:'stud',txt:'Private trainer offers from elite breeding operations (with 80+ reputation)'},{lv:35,k:'boxes3',txt:'Eight more stable boxes'});
 PERKS.sort((a,b)=>a.lv-b.lv);
 
 /* ---- Hong Kong ---- */
