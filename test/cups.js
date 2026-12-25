@@ -1,5 +1,5 @@
 const fs=require('fs');const rd=f=>fs.readFileSync(__dirname+'/../src/'+f,'utf8');
-const src=['config','engine','career','career2','career3','career4','career5','career6','career7','career8','career9','career10','career11','career12','career13','career14','career15','career16','career17','career18','career19','career20','career21'].map(f=>rd(f+'.js')).join('\n');
+const src=['config','engine','career','career2','career3','career4','career5','career6','career7','career8','career9','career10','career11','career12','career13','career14','career15','career16','career17','career18','career19','career20','career21','career22'].map(f=>rd(f+'.js')).join('\n');
 const W=new Function(src+';return {newGame,genCardFor,targetWhy,weightFor,buildField,fieldInput,analyse,GAMEW,hash,addHiBM,endWeek,CONFIG,get G(){return G}};')();
 W.newGame({state:'NSW',trainer:'T',stable:'S',silks:{c1:'#111',c2:'#fff',pat:'hoops'}});const G=W.G;
 const h=G.horses.find(x=>x.trainer==='me');h.age=4;h.rec.s=6;h.rt=78;h.talent=80;

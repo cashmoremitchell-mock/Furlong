@@ -190,13 +190,7 @@ function hkLeave(){
   news(`${G.stable} comes home from Hong Kong to ${baseOf().tr}. ${left} horse${left===1?'':'s'} stayed with Hong Kong trainers${back?`, ${back} of your own flew home`:''}.`);return null;}
 
 /* ---- elite breeding operations: exclusive private-trainer contracts ---- */
-const BREEDERS=[
-  {k:'kingsmere',nm:'Kingsmere Bloodstock',where:'Hunter Valley, NSW',boss:'Celia Marchbank',silks:{c1:'#1b2a6b',c2:'#d4a72c',pat:'sash'},focus:'speed',
-    blurb:'Sprinters and early two-year-olds. They live for the Golden Slipper and The Everest.',goal:'Win a Group 1 at 1400m or shorter'},
-  {k:'ardenvale',nm:'Ardenvale Thoroughbreds',where:'Goulburn Valley, VIC',boss:'Tom Ardley',silks:{c1:'#14532d',c2:'#ffffff',pat:'hoops'},focus:'stay',
-    blurb:'Stayers bred for the spring: the Caulfield Cup, the Cox Plate and the Melbourne Cup.',goal:'Win a Group 1 at 2000m or further'},
-  {k:'halcyon',nm:'Halcyon Ridge Stud',where:'Darling Downs, QLD',boss:'Priya Halloran',silks:{c1:'#5b2a86',c2:'#f2d230',pat:'quarters'},focus:'mile',
-    blurb:'Milers and middle-distance horses, with a habit of taking the best ones overseas.',goal:'Win two Group races at 1500–1800m'}];
+const BREEDERS=[];   // Godolphin, Coolmore and Yulong are added in career17.js (the fictional operations were removed, December 2026)
 const brdOf=k=>BREEDERS.find(s=>s.k===k);
 function brdCanOffer(){return !G.brd&&!G.hk&&hasPerk('stud')&&G.rep>=80;}
 function brdOfferCheck(){

@@ -106,7 +106,7 @@ function real17(){if(!G||!G.rivals||!G.jockeys)return false;const before=JSON.st
   realTrainers();realJockeys();
   return before!==JSON.stringify([G.rivals.length,G.rivals.filter(x=>x.real).length,Object.values(G.jockeys).flat().filter(j=>j.real).length]);}
 
-/* ---- three more breeding operations, real ones, in their own colours ---- */
+/* ---- the breeding operations: real ones, in their own colours ---- */
 BREEDERS.push(
   {k:'godolphin',nm:'Godolphin',where:'Hunter Valley, NSW',boss:'Andy Makiv',silks:{c1:'#4a7ff0',c2:'#4a7ff0',pat:'plain',cp:'#4a7ff0'},focus:'mile',
     blurb:'Sheikh Mohammed\u2019s global operation, in the royal blue. Milers and middle-distance horses bred to win anywhere.',goal:'Win two Group races at 1500\u20131800m'},
