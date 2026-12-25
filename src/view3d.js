@@ -59,8 +59,9 @@ function buildWorld(){ // turf, rails, trees and weather for this venue, directi
   R3.scene.background=new T.Color(night?'#0a1530':sky);R3.scene.fog=new T.Fog(night?'#0a1530':fogc,night?240:wet?220:320,night?1250:wet===2?1100:1700);
   R3.sun.intensity=night?.62:[1.05,.72,.55][wet];R3.sun.color.set(night?'#e4ecff':'#fff3d6');if(R3.hemi){R3.hemi.intensity=night?.5:.72;R3.hemi.color.set(night?'#b9c8ff':'#e6f1ff');}
   const sc=[['#3f7a2d','#37702a'],['#356a26','#2f6122'],['#2b5a20','#264f1c']][wet];
-  const stripe=texCanvas(4,1,(c)=>{c.fillStyle=sc[0];c.fillRect(0,0,2,1);c.fillStyle=sc[1];c.fillRect(2,0,2,1);});
+  let stripe=texCanvas(4,1,(c)=>{c.fillStyle=sc[0];c.fillRect(0,0,2,1);c.fillStyle=sc[1];c.fillRect(2,0,2,1);});
   stripe.wrapS=stripe.wrapT=T.RepeatWrapping;stripe.magFilter=T.NearestFilter;
+  if(RV.r&&RV.r.dirt)stripe=dirtTex(wet);   // a dirt track
   const N=STRAIGHT?160:520,pos=[],uv=[],ix=[];
   for(let i=0;i<=N;i++){const u=U0+i/N*span,P=rail(u);for(const o of [-.6,TW]){pos.push(P.x+P.nx*o,.02,P.z+P.nz*o);}uv.push(u/18,0,u/18,1);}
   for(let i=0;i<N;i++){const a=i*2;ix.push(a,a+2,a+1,a+1,a+2,a+3);}
@@ -98,7 +99,7 @@ function buildWorld(){ // turf, rails, trees and weather for this venue, directi
   const hide=new T.Matrix4().makeScale(0,0,0);for(let i=0;i<KN;i++)kb.setMatrixAt(i,hide);g.add(kb);
   R3.kick={mesh:kb,parts:Array.from({length:KN},()=>({life:0,p:new T.Vector3(),v:new T.Vector3()})),next:0,rate:[2.5,6,10][wet]};
 }
-const worldKey=()=>`${TKEY}|${RV.dir}|${wetness()}|${RV.r&&RV.r.night?'n':''}|${RV.r&&RV.r.id&&wetness()===1?hash(RV.r.id)%2:0}`;
+const worldKey=()=>`${TKEY}|${RV.r&&RV.r.dirt?'d':''}|${RV.dir}|${wetness()}|${RV.r&&RV.r.night?'n':''}|${RV.r&&RV.r.id&&wetness()===1?hash(RV.r.id)%2:0}`;
 function weatherTick(pos,dt,moving){
   const T=THREE;
   if(R3.rain){const a=R3.rain.mesh.geometry.attributes.position,arr=a.array,c=R3.cam.position;R3.rain.mesh.position.set(c.x,0,c.z);
@@ -354,7 +355,7 @@ function shoe(g,cx,cy,r){g.beginPath();g.arc(cx,cy,r,0,7);g.fillStyle='#ff6a3d';
 function drawOverlay(g,fs){
   const u=Math.min(W3,H3)/720,m=22*u,mt=m+OVTOP,r=RV.r,F=RV.field;
   g.textBaseline='alphabetic';g.textAlign='left';
-  const title=r.nm,sub=`${r.d}m · ${r.going}${r.going==='Synthetic'?'':' '+r.goingN} · ${r.tr}`;
+  const title=r.nm,sub=`${r.d}m · ${goingTxt(r)} · ${r.tr}`;
   g.font=font(700,30*u);let tw=g.measureText(title).width;g.font=font(500,19*u);tw=Math.min(Math.max(tw,g.measureText(sub).width),W3*.6);
   g.fillStyle='rgba(7,26,20,.9)';rr(g,m,mt,tw+32*u,74*u,8*u);g.fill();g.fillStyle='#ff6a3d';g.fillRect(m,mt+70*u,tw+32*u,4*u);
   g.fillStyle='#ff9a72';g.font=font(700,30*u);g.fillText(title,m+16*u,mt+34*u,tw);

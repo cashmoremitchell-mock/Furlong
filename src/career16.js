@@ -393,3 +393,6 @@ function slotPickEntries(){
     enterRace(h,r,null,'auto');news(`${h.name} is entered in your slot in ${theR(r.nm)}${was?` (out of the ${(G.card.find(x=>x.id===was.rid)||{nm:'other race'}).nm})`:''}. Book its jockey on race day.`);}
 }
 function slotPickFree(d){const s=(G.slots||{})[d.k];if(s&&s.pick===d.hid){delete s.pick;news(`${d.hn} moves to ${d.who}'s slot, so your own slot in ${theR(d.nm)} is open for another runner.`);}}
+
+/* ---- the track rating as shown: dirt tracks use the American terms ---- */
+function goingTxt(r){if(!r)return '';if(r.dirt){const n=r.goingN||4;return `Dirt · ${n<=4?'Fast':n<=5?'Good':n<=7?'Muddy':'Sloppy'}`;}return `${r.going}${r.going==='Synthetic'?'':' '+r.goingN}`;}

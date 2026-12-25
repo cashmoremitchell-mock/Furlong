@@ -172,6 +172,7 @@ function slotDealSheet(id){
 
 /* ---- help: how everything works, and what's new ---- */
 const WHATS_NEW=[
+  ['Tracks abroad rebuilt','ParisLongchamp, Leopardstown, Churchill Downs, Tokyo, Chukyo, Meydan and Ellerslie each have their real layout, stands and winning post. The Kentucky Derby is on dirt, rated Fast, Good, Muddy or Sloppy. The Breeders\u2019 Cup races are on the turf course inside it, and Meydan races under lights.'],
   ['The King Charles III Stakes trophy','A gold crown on a mirrored stand, with its own spot in the trophy cabinet. The race on Everest day at Royal Randwick is now worth $5 million.'],
   ['Pick your slot runner early','Hold a slot? Choose who runs in it from More, then Slot races. The slot is kept for that horse, its training builds to the day and it is entered in race week.'],
   ['Trip campaigns','Book a horse for a race overseas and it gets a campaign: lead-up runs at home, the last the week before it flies, timed so it peaks on race day after quarantine.'],

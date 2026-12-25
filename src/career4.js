@@ -68,7 +68,7 @@ function rainOf(r){
 }
 function forecastOf(r){
   const p=rainOf(r);if(p==null)return null;const a=absWeek(r.season,r.wk);if(a<nowAbs()||a>nowAbs()+1)return null;
-  if(r.was||(G.weatherWk===nowAbs()&&a===nowAbs()))return {p,txt:`Track rating confirmed: ${r.going} ${r.goingN}`,wet:['Soft','Heavy'].includes(r.going),done:true};
+  if(r.was||(G.weatherWk===nowAbs()&&a===nowAbs()))return {p,txt:`Track rating confirmed: ${goingTxt(r)}`,wet:['Soft','Heavy'].includes(r.going),done:true};
   const gi=GOINGS.indexOf(r.going);
   if(p>=60){const ng=GOINGS[Math.min(3,gi+(p>=80?2:1))];return {p,wet:true,txt:`Rain likely (${p}%): could be ${ng} by race day`};}
   if(p>=30)return {p,wet:gi>=2,txt:`Showers possible (${p}%): ${r.going} now, could get softer`};

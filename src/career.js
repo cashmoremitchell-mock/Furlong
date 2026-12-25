@@ -152,7 +152,7 @@ function genCardFor(season,wk){
       age:f.age||null,sex:f.sex||null,field:f.field||ri(12,16),hcp:!!f.hcp,wfa:!!f.wfa,slot:f.slot||0,rest:f.rest||null,restSt:f.rest?(f.restSt||'NSW'):null,conso:f.conso||null,intl:f.intl||0,saleGrad:f.saleGrad||null,night:!!f.night,feature:true,order:(f.dow??6)*1000+400+fi});}
   for(const f of CONFIG.overseas.filter(f=>f.wk===wk)){const rg=CONFIG.regions[f.rg],gg=f.going?{going:f.going,goingN:f.going==='Firm'?2:f.going==='Soft'?6:4}:genGoing(wk);
     races.push({id:`${season}-${wk}-o${oi++}`,season,wk,dow:f.dow??6,st:'OS:'+f.rg,tier:'metro',tr:f.tr,nm:f.nm,cls:f.c||'G1',d:f.d,...gg,dir:f.dir,prize:Math.round(f.p*CONFIG.currencies[f.cur]),local:{cur:f.cur,p:f.p},
-      par:racePar(CONFIG.classes[f.c||'G1'].par+rg.strength,f,wk),age:f.age||null,minAge:f.minAge||null,sex:f.sex||null,round:!!f.round,field:f.field||ri(12,16),wfa:!f.hcp,hcp:!!f.hcp,feature:true,overseas:true,order:9000+(f.dow??6)*100+oi});}
+      par:racePar(CONFIG.classes[f.c||'G1'].par+rg.strength,f,wk),age:f.age||null,minAge:f.minAge||null,sex:f.sex||null,round:!!f.round,dirt:!!f.dirt,night:!!f.night,field:f.field||ri(12,16),wfa:!f.hcp,hcp:!!f.hcp,feature:true,overseas:true,order:9000+(f.dow??6)*100+oi});}
   rndSrc=mulberry(hash(G.seed+':hi:'+season+':'+wk));let hi=0;
   STATES.forEach((st,si)=>{const plan=CONFIG.hiBM[st];if(!plan)return;const S=CONFIG.states[st];
     for(const dow of Object.keys(plan)){const m=metroM[st+':metro:'+dow];if(!m)continue;const {M,tr,gg}=m;

@@ -85,10 +85,12 @@ const VENUES={
   'Sha Tin':{c:1900,run:430,on:60,straight:1000,turns:[[1,0,1],[0,0,1.05]]},
   'Happy Valley':{c:1450,run:312,on:40,turns:[[1,0,1],[0,0,1]]},                                // tight right-handed loop, a short straight, city all round                   // right-handed oval, 1000m straight course
   'Tokyo':{c:2083,run:525,on:70,turns:[[1,0,1],[0,0,1.12]]},                                  // left-handed, a 525m straight
-  'ParisLongchamp':{c:2750,run:533,on:80,turns:[[2.4,.05,1],[.7,-2.1,1.9],[-.1,-.6,.8]]},   // the Grande Piste: a big far turn, the false straight, then a short final turn
-  'Meydan':{c:2400,run:450,on:90,turns:OVAL},                                                 // big, flat, left-handed oval
-  'Ellerslie':{c:1800,run:380},'Leopardstown':{c:2400,run:450},
-  'Chukyo':{c:1705,run:413},'Churchill Downs':{c:1609,run:376,on:60,turns:OVAL},'Breeders\u2019 Cup':{c:1800,run:330},'Ascot (UK)':{c:2816,run:480,on:60,straight:1600,turns:[[1.7,0,1],[1.05,-1.65,1.25],[0,0,1]]}}; // triangular round course, straight mile
+  'ParisLongchamp':{c:2750,run:533,on:80,turns:[[-1.3,3.15,.83],[-5,1.9,1.1],[-5.3,3,.98]]},   // the Grande Piste: a tight turn after the post, the long climbing back straight, the big far turn and false straight, then the final turn
+  'Meydan':{c:2400,run:450,on:150,turns:OVAL},                                                // big, flat, left-handed oval with long straights, the dirt course inside
+  'Ellerslie':{c:1890,run:380,on:60,turns:[[2.2,0,1],[0,0,1.2]]},   // right-handed, just under 1900m: a long near-oval, the wide end the sweeping turn into the straight
+  'Leopardstown':{c:2816,run:500,on:90,turns:[[2.7,-.2,1.25],[4.2,-.75,.85],[0,-.15,1.25]]},   // a wide left-handed oval of 1m6f: the straight bends up after the post, a tighter far end, a round home turn and 2.5f to the post
+  'Chukyo':{c:1705,run:413,on:60,turns:[[1,0,1],[0,0,1.05]]},'Churchill Downs':{c:1609,run:376,on:60,turns:OVAL},'Churchill Downs (Turf)':{c:1408,run:360,on:60,turns:OVAL},   // the one-mile dirt oval, and the 7f turf course inside it
+  'Breeders\u2019 Cup':{c:1800,run:330},'Ascot (UK)':{c:2816,run:480,on:60,straight:1600,turns:[[1.7,0,1],[1.05,-1.65,1.25],[0,0,1]]}}; // triangular round course, straight mile
 const TIERTRACK={metro:{c:2000,run:400},provincial:{c:1900,run:360},country:{c:1750,run:320}};
 const venueKey=r=>r.st==='OS:UK'&&r.tr==='Ascot'?'Ascot (UK)':r.tr;
 function trackFor(r){const v=VENUES[venueKey(r)]||TIERTRACK[r.tier]||TIERTRACK.metro;return {...v,straight:!!(v.straight&&r.d<=v.straight&&!r.round),name:VENUES[venueKey(r)]?venueKey(r):''};}

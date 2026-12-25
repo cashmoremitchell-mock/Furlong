@@ -84,6 +84,6 @@ function stableJockeyFirst(rid){
 }
 function ensureBooked(rid){
   const r=raceById(rid),out=[];if(!r)return out;
-  for(const n of G.noms.filter(x=>x.rid===rid&&!x.jid)){const h=hById(n.hid);if(!h)continue;const j=bookBest(h,r,winOf(rid,n.hid));setRunnerJockey(rid,n.hid,j);n.jid=j.id;out.push(`${j.name} rides ${h.name}`);}
+  for(const n of G.noms.filter(x=>x.rid===rid&&!x.jid)){const h=hById(n.hid);if(!h)continue;const j=bookBest(h,r,winOf(rid,n.hid));if(!j)continue;setRunnerJockey(rid,n.hid,j);n.jid=j.id;out.push(`${j.name} rides ${h.name}`);}
   return out;
 }
