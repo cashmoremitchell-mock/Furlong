@@ -4,7 +4,10 @@ function silksSvg(s,size=56,cap){
   const body='M14 10 L24 6 Q32 11 40 6 L50 10 L60 22 L52 28 L48 24 L48 58 L16 58 L16 24 L12 28 L4 22 Z';
   const armL='M14 10 L4 22 L12 28 L16 24 L16 14 Z',armR='M50 10 L60 22 L52 28 L48 24 L48 14 Z';
   let arms=sl&&(sl!==a||s.slp)?`<path d="${armL} ${armR}" fill="${sl}"/>`:'',defs='';   // patterned sleeves always start from their own colour
-  if(s.slp==='seam'){const c=esc(s.sl2||s.c2);defs+=`<clipPath id="${id}A"><path d="${armL} ${armR}"/></clipPath>`;arms+=`<g clip-path="url(#${id}A)" stroke="${c}" stroke-width="2.4"><line x1="15" y1="11" x2="8" y2="26"/><line x1="49" y1="11" x2="56" y2="26"/></g>`;}   // a stripe down each sleeve
+  if(s.slp==='armlets'){const C=[s.sl2||s.c2,s.sl3||'#ffffff',s.sl2||s.c2].map(esc),bd=(x0,y0,x1,y1)=>[.58,.68,.78].map((t,i)=>{const cx=x0+(x1-x0)*t,cy=y0+(y1-y0)*t,L=Math.hypot(x1-x0,y1-y0),px=-(y1-y0)/L*9,py=(x1-x0)/L*9;
+      return `<line x1="${(cx-px).toFixed(1)}" y1="${(cy-py).toFixed(1)}" x2="${(cx+px).toFixed(1)}" y2="${(cy+py).toFixed(1)}" stroke="${C[i]}" stroke-width="1.9"/>`;}).join('');
+    defs+=`<clipPath id="${id}A"><path d="${armL} ${armR}"/></clipPath>`;arms+=`<g clip-path="url(#${id}A)">${bd(15,11,8,26)}${bd(49,11,56,26)}</g>`;}   // armbands
+  else if(s.slp==='seam'){const c=esc(s.sl2||s.c2);defs+=`<clipPath id="${id}A"><path d="${armL} ${armR}"/></clipPath>`;arms+=`<g clip-path="url(#${id}A)" stroke="${c}" stroke-width="2.4"><line x1="15" y1="11" x2="8" y2="26"/><line x1="49" y1="11" x2="56" y2="26"/></g>`;}   // a stripe down each sleeve
   else if(s.slp==='twotone'){const c=esc(s.sl2||s.c2);defs+=`<clipPath id="${id}A"><path d="${armL} ${armR}"/></clipPath>`;arms+=`<g clip-path="url(#${id}A)"><polygon points="9,16 4,22 12,28 16,24 16,21" fill="${c}"/><polygon points="55,16 60,22 52,28 48,24 48,21" fill="${c}"/></g>`;}   // forearms in the second colour
   else if(s.slp==='chevrons'){const c=esc(s.sl2||s.c2),cv=(x0,y0,x1,y1)=>[.45,.72].map(t=>{const cx=x0+(x1-x0)*t,cy=y0+(y1-y0)*t,L=Math.hypot(x1-x0,y1-y0),dx=(x1-x0)/L,dy=(y1-y0)/L,px=-dy,py=dx;
       return `<polyline points="${(cx-px*7+dx*1.8).toFixed(1)},${(cy-py*7+dy*1.8).toFixed(1)} ${(cx-dx*.6).toFixed(1)},${(cy-dy*.6).toFixed(1)} ${(cx+px*7+dx*1.8).toFixed(1)},${(cy+py*7+dy*1.8).toFixed(1)}" fill="none" stroke="${c}" stroke-width="2.4"/>`;}).join('');

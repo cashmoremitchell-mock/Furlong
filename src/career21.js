@@ -1,5 +1,5 @@
 /* ================= CAREER 21: well-known owners =================
-   Real owners by Mitchell's call (December 2026): the MyRacehorse syndicate, Bob Peters, the Ingham family, Tony Ottobre (every one of his horses has 'Jenni' in its name), Ozzie Kheir, the Messara family, Australian Bloodstock's syndicates, Gerry Harvey, Star Thoroughbred Syndications, Te Akau Racing (New Zealand), who may send you a horse after a win in New Zealand, Danny Shum (Hong Kong), after a win in Hong Kong, and His Majesty The King, after a win at Royal Ascot. Once your stable is
+   Real owners by Mitchell's call (December 2026): the MyRacehorse syndicate, Bob Peters, the Ingham family, Tony Ottobre (every one of his horses has 'Jenni' in its name), Ozzie Kheir, the Messara family, Australian Bloodstock's syndicates, Gerry Harvey, Star Thoroughbred Syndications, R and C Leigh Racing, Te Akau Racing (New Zealand), who may send you a horse after a win in New Zealand, Danny Shum (Hong Kong), after a win in Hong Kong, and His Majesty The King, after a win at Royal Ascot. Once your stable is
    established they may ask you to train one of their horses; keep them happy and they send more, like any owner.
    Their horses race in their own colours (no logos). Everything else about them in the game is simulated. */
 OWNER_TYPES.syndicate={nm:'Syndicate',special:true,blurb:'Owned in shares by a crowd of people. Every run is a day out for them, a big race sends them wild, and long quiet spells get them restless.',
@@ -32,6 +32,9 @@ const FAMOUS={
   'Star Thoroughbred Syndications':{type:'syndicate',lvl:5,rep:20,first:.045,again:.025,talent:4,ages:[2,2,3,3],
     who:'the syndicators behind some of the best-loved horses in Australia',
     silks:{c1:'#6b2fc7',c2:'#ffffff',pat:'stars',sl:'#6b2fc7',slp:'stars',sl2:'#ffffff',cp:'#ffffff'}},
+  'R and C Leigh Racing':{type:'investor',lvl:5,rep:20,first:.045,again:.025,talent:4,ages:[2,3,3,4],
+    who:'the owners behind a big team of horses across the country',
+    silks:{c1:'#1d4fd8',c2:'#ffd21f',pat:'bolt',sl:'#1d4fd8',slp:'armlets',sl2:'#ffd21f',sl3:'#ffffff',cp:'#ffd21f'}},
   'Te Akau Racing':{type:'syndicate',lvl:10,rep:60,unlock:'NZ',first:.2,again:.2,talent:6,ages:[2,3,3],
     who:'',silks:{c1:'#ff7a12',c2:'#1f3fd1',pat:'stars',sl:'#ff7a12',slp:'seam',sl2:'#1f3fd1',cp:'#ff7a12'}},
   'Danny Shum':{type:'investor',lvl:10,rep:60,unlock:'HK',first:.2,again:.2,talent:6,ages:[3,3,4],
