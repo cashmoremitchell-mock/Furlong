@@ -358,3 +358,96 @@ function elWorld(g){
   const Q=rail(POSTU+CIRC*.7),o2=TW+1100,c2=new T.Mesh(new T.ConeGeometry(200,110,24),LM('#5a8048'));c2.position.set(Q.x+Q.nx*o2,50,Q.z+Q.nz*o2);g.add(c2);}
 VENUE3D.Ellerslie={post:elPost,stand:elStand,world:elWorld,front:TW+42,su:[-185,70]};
 POSTS.Ellerslie={pole:'#ffffff',disc:['#1e6c76','#ffffff','#1e6c76'],rim:'#ffffff'};
+
+/* ---- Sandown (Hillside): the blue arch over the post with the track-rating board inside it, the 1960s stand with its beams
+   standing up over the roof, and the lake in the infield ---- */
+function snPost(g){
+  const T=THREE,P=rail(POSTU),dg=new T.Group();pAt(dg,P,0,-3,0);faceOut(dg,P);g.add(dg);
+  const blue='#1f7fd0',bm=new T.MeshStandardMaterial({color:blue,roughness:.45}),R=4.3,r=3.5,cy=2.2;
+  const sh=new T.Shape();sh.moveTo(R,0);sh.lineTo(R,cy);sh.absarc(0,cy,R,0,Math.PI,false);sh.lineTo(-R,0);sh.lineTo(-r,0);sh.lineTo(-r,cy);sh.absarc(0,cy,r,Math.PI,0,true);sh.lineTo(r,0);sh.closePath();
+  const ex=new T.ExtrudeGeometry(sh,{depth:.32,bevelEnabled:false,curveSegments:48});ex.translate(0,0,-.16);const body=new T.Mesh(ex,bm);body.castShadow=true;dg.add(body);
+  const W=1024,H=cy+R,Hc=Math.round(W*H/(2*R)),k=W/(2*R),X=x=>(x+R)*k,Y=y=>(H-y)*k;
+  const tx=faceTex(W,Hc,c=>{c.fillStyle=blue;c.fillRect(0,0,W,Hc);const rm=(R+r)/2*k,f='700 66px "Saira Condensed","Arial Narrow",Arial,sans-serif';
+    arcText(c,'SANDOWN',X(0),Y(cy),rm,168,118,f,'#ffffff');arcText(c,'SANDOWN',X(0),Y(cy),rm,62,12,f,'#ffffff');
+    for(const a of [180,105,90,75,0]){const t=a*Math.PI/180;c.fillStyle='#ffffff';c.beginPath();c.arc(X(Math.cos(t)*(R+r)/2),Y(cy+Math.sin(t)*(R+r)/2),a%90?14:a?20:14,0,7);c.fill();}});
+  const fg=new T.ShapeGeometry(sh,48),uv=fg.attributes.uv,pp=fg.attributes.position;for(let i=0;i<uv.count;i++)uv.setXY(i,(pp.getX(i)+R)/(2*R),pp.getY(i)/H);
+  twoFaced(dg,fg,new T.MeshStandardMaterial({map:tx,roughness:.45}),.165);
+  // the post inside the arch: yellow at the foot, a black board above with the course and today's rating
+  const r0=RV.r||{},gw=r0.dirt?goingTxt(r0).replace('Dirt · ',''):String(r0.going||'Good').toUpperCase(),gn=r0.dirt?'':String(r0.goingN||4);
+  const yel=new T.Mesh(new T.BoxGeometry(1,1.8,.6),LM('#f2c200'));yel.position.y=.9;dg.add(yel);
+  const bt=faceTex(256,512,c=>{c.fillStyle='#1d1f22';c.fillRect(0,0,256,512);c.fillStyle='#ffffff';c.textAlign='center';c.textBaseline='middle';c.font='700 46px "Saira Condensed",Arial,sans-serif';c.fillText('HILLSIDE',128,120);
+    c.fillStyle='#4a4e54';c.fillRect(24,190,208,250);c.fillStyle='#ffffff';c.font='700 62px "Saira Condensed",Arial,sans-serif';c.fillText(gw,128,262,200);c.font='700 96px "Saira Condensed",Arial,sans-serif';c.fillText(gn,128,370);});
+  const bd=new T.Mesh(new T.BoxGeometry(1.1,3.4,.6),[LM('#1d1f22'),LM('#1d1f22'),LM('#1d1f22'),LM('#1d1f22'),new T.MeshBasicMaterial({map:bt}),new T.MeshBasicMaterial({map:bt})]);bd.position.y=1.8+1.7;dg.add(bd);
+  const ln=new T.Mesh(new T.PlaneGeometry(.06,4.8),new T.MeshBasicMaterial({color:'#ffffff'}));ln.position.set(0,2.6,.305);dg.add(ln);
+  // a yellow board behind and a clipped hedge along the rail
+  const yb=faceTex(1024,200,c=>{c.fillStyle='#f2c200';c.fillRect(0,0,1024,200);c.fillStyle='#16306b';c.textAlign='center';c.textBaseline='middle';c.font='700 110px "Saira Condensed",Arial,sans-serif';c.fillText('SANDOWN',512,104);});
+  const yg=new T.Group();pAt(yg,P,-9,-5.5,1.4);faceOut(yg,P);g.add(yg);yg.add(new T.Mesh(new T.BoxGeometry(11,2.4,.3),LM('#f2c200')));twoFaced(yg,new T.PlaneGeometry(10.8,2.1),new T.MeshBasicMaterial({map:yb}),.16);
+  for(const sd of [-1,1]){const h=new T.Mesh(new T.BoxGeometry(22,1.1,1.2),LM('#2e5a26'));pAt(h,P,sd*13,-2.2,.55);faceOut(h,P);h.rotation.y+=0;g.add(h);}
+  postOf(g,POSTS.Sandown,TW+1.5,4.4,.85);return true;}
+function snStand(g){
+  const T=THREE,u=POSTU-70,Ps=rail(u),st=new T.Group(),s=sideSign(Ps),F=-s,{box,terr}=standKit(st),len=220;
+  const conc=LM('#d9d6cc','#2a2924'),white=LM('#efeee8','#3a3a38'),glass=LM('#2f3a44','#0a1016'),roofM=LM('#3a322b');
+  box(len,4,14,0,2,F*14,conc);box(len-10,2.6,.3,0,2.2,F*21.2,glass);for(let x=-len/2+8;x<=len/2-8;x+=12)box(.9,4,.9,x,2,F*21.6,white);
+  terr(len,0,4.2,13,F*27,F*6);box(len,1,1.6,0,4.4,F*27.4,white);
+  box(len-20,4,.4,-6,15,F*5,glass);box(len-20,8,18,-6,15,-F*4,conc);
+  box(len+8,1.6,40,0,20,F*10,roofM);box(len+8,1,.5,0,19.6,F*30.2,LM('#2a241f'));
+  for(let x=-len/2+4;x<=len/2;x+=14){const b=new T.Mesh(new T.BoxGeometry(1.6,1.8,30),white);b.position.set(x,22.2,F*12);b.rotation.x=-F*.06;st.add(b);}   // the beams standing up over the roof
+  box(10,10,10,len/2-14,26,-F*2,white);box(26,14,22,-len/2-14,7,F*4,conc);
+  lawnCrowd(st,F,0,len,38);signOn(st,0,20,F*30.5,F,50);
+  place(st,u,TW+70,0);st.rotation.y=Math.atan2(-Ps.tz,Ps.tx);g.add(st);return true;}
+function snWorld(g){
+  const T=THREE;treeClumps(g,150,121,outside(-190,40,95,260));
+  // the lake: long and narrow, its broad end near the post and the home straight, tapering away up the infield on the diagonal
+  const ring=[];for(let u=0;u<CIRC;u+=10){const R=rail(u);ring.push([R.x,R.z]);}
+  const inside=(x,z)=>{let c=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const [xi,zi]=ring[i],[xj,zj]=ring[j];if((zi>z)!==(zj>z)&&x<(xj-xi)*(z-zi)/(zj-zi)+xi)c=!c;}return c;};
+  const clear=(x,z)=>inside(x,z)&&ring.every(([a,b])=>(a-x)**2+(b-z)**2>34*34);
+  let cx=0,cz=0;for(const [a,b] of ring){cx+=a;cz+=b;}cx/=ring.length;cz/=ring.length;
+  const P=rail(POSTU),sg=sideSign(P)||1,outline=k=>{const pts=[],at=(a,b)=>[cx+(P.tx*a+P.nx*b)*k,cz+(P.tz*a+P.nz*b)*k];
+    const cl=a=>18+.16*a,hw=t=>4+44*Math.sin(t*Math.PI/2)**1.6;   // centreline drifts towards the home straight as it nears the post end
+    for(let i=0;i<=30;i++){const t=i/30,a=-240+380*t;pts.push(at(a,cl(a)+hw(t)));}
+    const ah=140,r=hw(1);for(let i=1;i<12;i++){const th=Math.PI/2-i/12*Math.PI;pts.push(at(ah+Math.cos(th)*r*.8,cl(ah)+Math.sin(th)*r));}
+    for(let i=30;i>=0;i--){const t=i/30,a=-240+380*t;pts.push(at(a,cl(a)-hw(t)));}return pts;};
+  let k=1,pts=outline(k);while(k>.4&&!pts.every(([x,z])=>clear(x,z))){k*=.93;pts=outline(k);}
+  const shp=new T.Shape(pts.map(([x,z])=>new T.Vector2(x,-z)));
+  const lake=new T.Mesh(new T.ShapeGeometry(shp,1),new T.MeshStandardMaterial({color:'#5d7f95',roughness:.12,metalness:.25}));lake.rotation.x=-Math.PI/2;lake.position.y=.06;g.add(lake);
+  const edge=new T.Line(new T.BufferGeometry().setFromPoints(pts.concat([pts[0]]).map(([x,z])=>new T.Vector3(x,.09,z))),new T.LineBasicMaterial({color:'#c9c2a6'}));g.add(edge);}
+VENUE3D.Sandown={post:snPost,stand:snStand,world:snWorld,front:TW+40,su:[-190,50],openInfield:true};
+POSTS.Sandown={pole:'#ffffff',disc:['#1f7fd0','#ffffff','#1f7fd0'],rim:'#ffffff'};
+
+/* ---- Cranbourne and Pakenham share one post: a thin white pole with a ring on top, a tall dark screen on two legs with the
+   track's name across its header and the rating in the corner, a framed wall of flower planters beside it, and red boards
+   behind a low hedge on the inside rail. Floodlight masts behind, since both race at night. ---- */
+function ssPost(g){
+  const T=THREE,P=rail(POSTU),nm=TNAME.toUpperCase(),sans='"Saira Condensed","Arial Narrow",Arial,sans-serif',r0=RV.r||{};
+  const gw=(r0.going==='Synthetic'?'SYNTHETIC':`${String(r0.going||'Good').toUpperCase()} ${r0.goingN||4}`);
+  const grp=(along,across,y)=>{const o=new T.Group();pAt(o,P,along,across,y);faceOut(o,P);g.add(o);return o;};
+  // red boards behind a low clipped hedge, the track's name on them in white
+  const rb=faceTex(2048,96,c=>{c.fillStyle='#d3202b';c.fillRect(0,0,2048,96);c.fillStyle='#ffffff';c.font=`italic 700 62px ${sans}`;c.textAlign='center';c.textBaseline='middle';for(let i=0;i<4;i++)c.fillText(nm,256+i*512,52);});
+  const rg=grp(-4,-4,1.05);rg.add(new T.Mesh(new T.BoxGeometry(56,1.3,.2),LM('#b81c26')));twoFaced(rg,new T.PlaneGeometry(56,1.3),new T.MeshBasicMaterial({map:rb}),.11);
+  const hd=grp(-4,-2.7,.4);hd.add(new T.Mesh(new T.BoxGeometry(56,.8,.9),LM('#2f5a28')));
+  // the big screen on two legs, a navy header with a silver edge
+  const screen=(along,head,body)=>{const o=grp(along,-7.5,0),dark=LM('#26292e');
+    for(const x of [-4.6,4.6]){const l=new T.Mesh(new T.BoxGeometry(.5,9.6,.5),dark);l.position.set(x,4.8,-.2);o.add(l);}
+    const ht=faceTex(1024,128,c=>{c.fillStyle='#c9ced6';c.fillRect(0,0,1024,128);c.fillStyle='#22304f';c.fillRect(8,8,1008,112);c.fillStyle='#ffffff';c.font=`700 78px ${sans}`;c.textAlign='center';c.textBaseline='middle';c.fillText(head,512,68,960);});
+    const hm=new T.MeshStandardMaterial({map:ht,roughness:.5}),h=new T.Mesh(new T.BoxGeometry(10.4,1.3,.35),[dark,dark,dark,dark,hm,hm]);h.position.y=9.1;o.add(h);
+    const st=faceTex(1024,512,c=>{c.fillStyle='#17191c';c.fillRect(0,0,1024,512);c.fillStyle='#ffffff';c.textAlign='center';c.textBaseline='middle';body(c);});
+    const sm=new T.MeshBasicMaterial({map:st}),s=new T.Mesh(new T.BoxGeometry(10.4,5.2,.4),[dark,dark,dark,dark,sm,sm]);s.position.y=5.6;o.add(s);return o;};
+  screen(-4.5,`${nm} RACING`,c=>{c.font=`600 34px ${sans}`;c.textAlign='right';c.fillText(gw,990,40);c.textAlign='center';c.font=`700 150px ${sans}`;c.fillText(nm,512,262,940);
+    c.font=`600 58px ${sans}`;c.fillStyle='#c9ced6';c.fillText('RACING',512,372);});
+  screen(14,nm,c=>{c.font=`700 120px ${sans}`;c.fillText('FURLONG',512,250);c.font=`600 48px ${sans}`;c.fillStyle='#c9ced6';c.fillText(String(r0.nm||'').toUpperCase(),512,360,940);});
+  // the wall of flower planters: five rows of hedge boxes in a dark green frame, yellow and white flowers along each
+  const fw=grp(-17.5,-7.5,0),fr=LM('#24432a');for(const x of [-4.3,4.3]){const l=new T.Mesh(new T.BoxGeometry(.4,8.6,.4),fr);l.position.set(x,4.3,0);fw.add(l);}
+  const top=new T.Mesh(new T.BoxGeometry(9,.35,.5),fr);top.position.y=8.5;fw.add(top);
+  const fl=new T.InstancedMesh(new T.SphereGeometry(.13,6,5),LM('#ffffff'),5*34),mx=new T.Matrix4(),rr=mulberry(17),cy=new T.Color('#f2c230'),cw=new T.Color('#f4f1e6');let k=0;
+  for(let row=0;row<5;row++){const y=3.4+row*1.05,b=new T.Mesh(new T.BoxGeometry(8.2,.55,.6),LM('#356b2c'));b.position.y=y;fw.add(b);
+    for(let i=0;i<34;i++){mx.makeTranslation(-3.9+i*.236+(rr()-.5)*.1,y+.32+rr()*.08,.18+(rr()-.5)*.3);fl.setMatrixAt(k,mx);fl.setColorAt(k,rr()<.65?cy:cw);k++;}}
+  fl.instanceColor.needsUpdate=true;fw.add(fl);
+  // the winning posts: a thin white pole with a ring on top, on both rails
+  const ringPost=(across,h,rad)=>{const o=grp(0,across,0),wm=new T.MeshStandardMaterial({color:'#f6f6f2',roughness:.4});
+    const p=new T.Mesh(new T.CylinderGeometry(.06,.09,h,10),wm);p.position.y=h/2;p.castShadow=true;o.add(p);
+    const ring=new T.Mesh(new T.TorusGeometry(rad,.06,8,40),new T.MeshStandardMaterial({color:'#efe3b8',roughness:.35,metalness:.2}));ring.position.y=h+rad;o.add(ring);
+    const b=new T.Mesh(new T.BoxGeometry(.5,.25,.5),wm);b.position.y=.12;o.add(b);};
+  ringPost(-1.9,6.2,.55);ringPost(TW+1.5,4.6,.45);
+  floodMast(g,P,-70,-70,42);floodMast(g,P,90,-70,42);
+  return true;}
+VENUE3D.Cranbourne={post:ssPost,judge:[-32,-10]};VENUE3D.Pakenham={post:ssPost,judge:[-32,-10]};

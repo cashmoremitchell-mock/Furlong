@@ -76,10 +76,11 @@ function buildWorld(){ // turf, rails, trees and weather for this venue, directi
     g.add(im);
   }
   {const V=VENUE3D[TNAME];if(V&&V.world)V.world(g,U0,span);}
+  const OPENIN=()=>!!(VENUE3D[TNAME]&&VENUE3D[TNAME].openInfield);   // venues whose infield is a lake or open ground: no pines in it
   const rr=mulberry(42),tc=160,trees=new T.InstancedMesh(new T.ConeGeometry(5,13,7),new T.MeshLambertMaterial({color:wet?'#1f3d1a':'#24451d'}),tc),m=new T.Matrix4();
   const ring=[];for(let u=U0;u<U1;u+=15){const P=rail(u);ring.push([P.x+P.nx*TW/2,P.z+P.nz*TW/2]);}
   const clear=(x,z)=>ring.every(([a,b])=>(a-x)*(a-x)+(b-z)*(b-z)>(TW/2+22)**2); // keep trees off the far side of tight infields
-  for(let i=0;i<tc;i++){const P=rail(U0+rr()*span);let off=i%4===0?-(110+rr()*50):TW+110+rr()*260;if(off<0&&!clear(P.x+P.nx*off,P.z+P.nz*off))off=TW+110+rr()*260;const s=.7+rr()*.8;m.makeScale(s,s,s);m.setPosition(P.x+P.nx*off,6.5*s,P.z+P.nz*off);trees.setMatrixAt(i,m);}
+  for(let i=0;i<tc;i++){const P=rail(U0+rr()*span);let off=i%4===0?-(110+rr()*50):TW+110+rr()*260;if(off<0&&(OPENIN()||!clear(P.x+P.nx*off,P.z+P.nz*off)))off=TW+110+rr()*260;const s=.7+rr()*.8;m.makeScale(s,s,s);m.setPosition(P.x+P.nx*off,6.5*s,P.z+P.nz*off);trees.setMatrixAt(i,m);}
   g.add(trees);
   if(night){ // floodlight towers around the outside of the course
     const poleM=new T.MeshLambertMaterial({color:'#6b7480'}),lampM=new T.MeshBasicMaterial({color:'#fff7dc'}),haloM=new T.MeshBasicMaterial({color:'#fff3c4',transparent:true,opacity:.18,depthWrite:false});

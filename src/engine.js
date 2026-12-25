@@ -73,7 +73,9 @@ const VENUES={
   'Warwick Farm':{c:1937,run:326,on:60,turns:[[1.7,0,1.15],[1.85,-1.2,1.1],[0,0,.7]]},          // triangular, long back straight, sharp home turn
   'Caulfield':{c:2080,run:367,on:100,turns:[[1.7,0,.95],[1.45,-1.35,.95],[0,0,.85]]},           // triangular with sharp corners
   'Moonee Valley':{c:1805,run:173,on:25,turns:[[1,0,.75],[1,-2.4,.8],[-.45,-2.4,.8],[0,0,.85]]}, // rectangular, diagonal top straight, 173m home straight
-  'Sandown':{c:2087,run:491,on:70,turns:OVAL},                                                  // Hillside: long uphill straight
+  'Sandown':{c:2087,run:491,on:110,turns:[[1,0,.75],[0,0,1.2]]},                               // Hillside: egg-shaped, a tight turn after the post, the broad home turn into a 491m straight; the lake in the middle
+  'Cranbourne':{c:1700,run:300,on:110,turns:OVAL},                                             // a 1700m oval, a 300m straight that climbs from the 600m
+  'Pakenham':{c:2400,run:480,on:140,turns:[[1,0,1.05],[0,0,1.05]]},                             // Tynong: big and open, two long straights and long sweeping turns
   'Eagle Farm':{c:2027,run:434,on:30,turns:OVAL},                                               // even oval, sweeping bends
   'Doomben':{c:1715,run:350,on:40,turns:[[1,0,.9],[0,0,1.15]]},                                 // tight, long home turn
   'Gold Coast':{c:1885,run:400,on:50,turns:OVAL},
