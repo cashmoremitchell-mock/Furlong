@@ -1,0 +1,34 @@
+# Furlong
+
+A horse racing trainer career game. Set up a stable in any Australian state, buy horses at the sales, train them, travel them interstate and overseas, and watch every race in 3D or ride it yourself.
+
+**Play:** https://cashmoremitchell-mock.github.io/Furlong/
+
+On a phone, open it in Safari or Chrome and choose **Add to Home Screen**. It then opens full screen like an app and works offline. Your stable saves on the device you play on. To move it to another device, use **Settings → Copy backup code**, then **Load from backup code** on the other one.
+
+## How it's built
+
+Plain HTML, CSS and JavaScript with no framework. The `src/` files are joined into one page by `build.py`. The 3D race view uses [three.js](https://threejs.org) (MIT licence, in `vendor/`).
+
+```
+python3 build.py          # dist/  the version that runs inside Claude
+python3 build.py --web    # site/  this website, with home-screen install and offline play
+python3 tools/checks.py   # the script parses, with no duplicate names
+node test/career.js       # play a stable through a season (also test/cups.js, test/cards.js)
+```
+
+Every push to `main` builds, checks and tests the game, then publishes `site/` to GitHub Pages (see `.github/workflows/pages.yml`).
+
+| Folder | What's in it |
+|---|---|
+| `src/config.js` | Tracks, race programme, prize money, classes and costs |
+| `src/engine.js` | The race model: ratings, speed maps, sectionals, results |
+| `src/career*.js` | The career: horses, training, entries, owners, breeding, travel, levels |
+| `src/view3d*.js` | The 3D race view, tracks and presentations |
+| `src/ui*.js` | Screens and sheets |
+| `src/race.js` | Race day: watching, riding and results |
+| `src/events.js` | Button actions and start-up |
+| `web/` | App manifest, icons and offline cache for the website |
+| `tools/` | Checks, a test-only debug copy and a screen sweep |
+
+All people, stables, owners, breeders and slot holders in the game are fictional.

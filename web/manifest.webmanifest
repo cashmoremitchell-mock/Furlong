@@ -1,0 +1,17 @@
+{
+  "name": "Furlong",
+  "short_name": "Furlong",
+  "description": "A horse racing trainer career game: buy horses, train them, travel them interstate and overseas, and watch or ride every race.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b241d",
+  "theme_color": "#0b241d",
+  "categories": ["games", "sports"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

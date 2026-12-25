@@ -1,0 +1,8 @@
+dist/
+site/
+tools/dbg/
+node_modules/
+*.save.json
+save*.json
+__pycache__/
+.DS_Store
