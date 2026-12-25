@@ -17,7 +17,7 @@ OUT = os.path.join(ROOT, 'site' if WEB else 'dist')
 ORDER = ['config', 'engine',
          'career', 'career2', 'career3', 'career4', 'career5', 'career6', 'career7', 'career8',
          'career9', 'career10', 'career11', 'career12', 'career13', 'career14', 'career15', 'career16',
-         'view3d', 'view3d2', 'view3d3', 'view3d4', 'view3d5', 'view3d6', 'view3d7',
+         'view3d', 'view3d2', 'view3d3', 'view3d4', 'view3d5', 'view3d6', 'view3d7', 'view3d8',
          'ui', 'ui2', 'ui3', 'ui4', 'ui5', 'ui6', 'ui7', 'ui8', 'ui9', 'ui10', 'ui11', 'ui12',
          'ui13', 'ui14', 'ui15', 'ui16',
          'race', 'sound', 'events']
@@ -45,8 +45,10 @@ def main():
                 '<link rel="icon" href="icons/icon-192.png" type="image/png">\n'
                 '<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n')
         shell = shell.replace('<title>Furlong</title>', '<title>Furlong</title>\n' + head, 1)
+        # the offline cache, and a request that the browser keeps this site's saves even when space runs low
         tail = ("<script>if('serviceWorker' in navigator)addEventListener('load',()=>"
-                "navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>\n")
+                "navigator.serviceWorker.register('sw.js').catch(()=>{}));"
+                "try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{});}catch(e){}</script>\n")
     out = (shell + '\n<style>\n' + css + '</style>\n<script>\n(()=>{\n"use strict";\n' + js +
            '\n})();\n</script>\n' + tail + '</body>\n</html>\n')
 

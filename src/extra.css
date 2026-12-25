@@ -129,8 +129,8 @@ button.li.lib:hover{border-color:var(--gold)}
 .vetc{border-color:var(--bad);margin-top:10px}.vetc b{font-size:17px}
 /* trophies */
 .tcab{display:grid;gap:6px;margin-bottom:10px}
-.tshelf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:8px 4px 0;border-radius:12px;background:linear-gradient(#1d140d,#2c1f15 76%,#4a3423 76%,#3a281a);box-shadow:inset 0 -6px 0 #241810}
-.tsp{all:unset;box-sizing:border-box;display:grid;grid-template-rows:auto auto auto;justify-items:center;align-content:start;text-align:center;padding:0 1px 9px;min-width:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tshelf{display:flex;justify-content:center;gap:2px;padding:8px 4px 0;border-radius:12px;background:linear-gradient(#1d140d,#2c1f15 76%,#4a3423 76%,#3a281a);box-shadow:inset 0 -6px 0 #241810}
+.tsp{all:unset;box-sizing:border-box;flex:0 0 calc(20% - 2px);display:grid;grid-template-rows:auto auto auto;justify-items:center;align-content:start;text-align:center;padding:0 1px 9px;min-width:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tsp:focus-visible{outline:2px solid var(--gold2);border-radius:8px}
 .tsp .tpic{height:clamp(58px,15vw,92px);width:100%;display:flex;align-items:flex-end;justify-content:center}
 .tsp .tpic img,.tsp .tpic svg{height:100%;width:auto;max-width:100%;object-fit:contain;display:block;filter:drop-shadow(0 3px 3px rgba(0,0,0,.55))}

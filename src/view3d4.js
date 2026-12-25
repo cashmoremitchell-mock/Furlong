@@ -1,7 +1,7 @@
 /* ================= Trophies and the presentation ================= */
 // The feature races get a trophy of their own; any other Group 1 you win gets a classic gold cup. No sponsor names on any of them.
 const TROPHY_RACES={'Melbourne Cup':'mcup','Caulfield Cup':'ccup','Cox Plate':'plate','Golden Slipper':'slipper','The Everest':'everest','Golden Eagle':'eagle','Epsom Handicap':'epsom',
-  'Hong Kong Vase':'hkvase','Gold Cup':'ascot','Queen Elizabeth Stakes':'qes','Kentucky Derby':'kderby',"Prix de l'Arc de Triomphe":'arc'};
+  'Hong Kong Vase':'hkvase','Gold Cup':'ascot','Queen Elizabeth Stakes':'qes','Kentucky Derby':'kderby',"Prix de l'Arc de Triomphe":'arc','King Charles III Stakes':'kcs'};
 const PRES_LEN=12.5,PRES_BURST=5.2,DAIS_H=.35;
 function trophyKind(r){return (r&&TROPHY_RACES[r.nm])||'cup';}
 function isMajorTrophy(r){return !!(r&&TROPHY_RACES[r.nm]);}
@@ -220,7 +220,7 @@ function trophyArc(M,yr){ // the triumphal arch in silver, sculpture panels on i
   g.userData.h=.53;return g;}
 function buildTrophy(kind,r){
   const M=trophyMats(),yr=(r&&r.yr)||(G&&G.season)||'';
-  const g=kind==='mcup'?trophyMCup(M,yr):kind==='ccup'?trophyCCup(M,yr):kind==='plate'?trophyPlate(M,yr,r):kind==='slipper'?trophySlipper(M,yr):kind==='everest'?trophyEverest(M,yr):kind==='eagle'?trophyEagle(M,yr):kind==='epsom'?trophyEpsom(M,yr):kind==='hkvase'?trophyHKVase(M,yr):kind==='ascot'?trophyAscot(M,yr):kind==='qes'?trophyQES(M,yr):kind==='kderby'?trophyKDerby(M,yr):kind==='arc'?trophyArc(M,yr):trophyCup(M,yr,r);
+  const g=kind==='mcup'?trophyMCup(M,yr):kind==='ccup'?trophyCCup(M,yr):kind==='plate'?trophyPlate(M,yr,r):kind==='slipper'?trophySlipper(M,yr):kind==='everest'?trophyEverest(M,yr):kind==='eagle'?trophyEagle(M,yr):kind==='epsom'?trophyEpsom(M,yr):kind==='hkvase'?trophyHKVase(M,yr):kind==='ascot'?trophyAscot(M,yr):kind==='qes'?trophyQES(M,yr):kind==='kderby'?trophyKDerby(M,yr):kind==='arc'?trophyArc(M,yr):kind==='kcs'?trophyKCS(M,yr):trophyCup(M,yr,r);
   const H=g.userData.h,sp=[],sm=new THREE.SpriteMaterial({map:sparkTex(),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true});
   for(let i=0;i<7;i++){const s=new THREE.Sprite(sm),a=-1.1+i*.37;s.position.set(Math.sin(a)*.27,H*(.4+((i*37)%10)/17),Math.cos(a)*.27+.03);s.userData.ph=i*1.9;s.scale.setScalar(0);g.add(s);sp.push(s);}
   g.userData.spark=sp;return g;}

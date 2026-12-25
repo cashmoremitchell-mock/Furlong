@@ -130,7 +130,7 @@ const CONFIG={
     {wk:10,st:'NSW',tr:'Royal Randwick',nm:'Flight Stakes',d:1600,c:'G1',p:1000000,age:3,sex:'F'},
     {wk:11,st:'NSW',tr:'Royal Randwick',nm:'Spring Champion Stakes',d:2000,c:'G1',p:1000000,age:3},
     {wk:11,st:'VIC',tr:'Caulfield',nm:'Toorak Handicap',d:1600,c:'G1',p:1000000,hcp:true},
-    {wk:12,st:'NSW',tr:'Royal Randwick',nm:'King Charles III Stakes',d:1600,c:'G1',p:1000000,wfa:true},
+    {wk:12,st:'NSW',tr:'Royal Randwick',nm:'King Charles III Stakes',d:1600,c:'G1',p:5000000,wfa:true},
     {wk:12,dow:3,st:'VIC',tr:'Caulfield',nm:'Thousand Guineas',d:1600,c:'G1',p:1000000,age:3,sex:'F'},
     {wk:14,st:'VIC',tr:'Flemington',nm:'Empire Rose Stakes',d:1600,c:'G1',p:1000000,sex:'F',wfa:true},
     {wk:15,st:'VIC',tr:'Flemington',nm:'VRC Champions Mile',d:1600,c:'G1',p:1000000,wfa:true},
