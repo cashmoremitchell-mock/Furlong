@@ -81,19 +81,7 @@ function confirmBuy(){
 }
 
 /* ---------- travel ---------- */
-function travelHtml(){
-  const mine=myHorses(),os=overseasRaces(),cand=mine.filter(h=>h.rt>=CONFIG.overseasMin.rating&&!h.trip);
-  const satOK=hasPerk('sat');
-  return `<section class="sec"><h2>Where your horses are</h2><div class="list">${mine.map(h=>`<div class="li"><div><div class="t">${chip(h.silks)} ${esc(h.name)}</div><div class="s">${esc(locName(h.loc))}${myStables().includes(h.loc)?' · home stable':regionOf(h.loc)?'':` · temporary stabling ${moneyK(CONFIG.costs.tempStabling*CONFIG.states[h.loc].costMult)}/wk`}${h.trip?` · trip: ${esc(h.trip.race)} (${h.trip.stage})`:''}</div></div>${!regionOf(h.loc)&&!h.trip&&h.status!=='quarantine'?`<button class="btn sm" data-act="moveSheet" data-id="${h.id}">Move</button>`:''}</div>`).join('')||'<div class="empty">No horses.</div>'}</div></section>
-  <section class="sec"><h2>Overseas <small>invitations from trainer level ${perkLv('overseas')} with a horse rated ${CONFIG.overseasMin.rating}+ (you're level ${level()})</small></h2>
-  <div class="list">${os.map((o,k)=>`<div class="li"><div><div class="t">${esc(o.nm)} <span class="mute">· ${esc(o.tr)}, ${esc(o.rgn.name)}</span></div>
-    <div class="s">${osCond(o)} · Week ${o.wk} · ${o.d}m · ${o.cur} ${o.p.toLocaleString()} (≈${moneyK(o.prizeAud)}) · leave week ${o.depart}, home week ${o.back} · quarantine ${o.rgn.preQ}+${o.rgn.postQ} weeks · trip ≈${moneyK(o.cost)}${tripMates(o).length?` · <span class="gold">${tripMates(o).length} booked on this flight: next one ${moneyK(tripCostFor(o,tripMates(o).length+1))}</span>`:' · cheaper per horse if you send more than one'}</div></div>
-    ${G.week>o.depart?'<span class="mute">Closed</span>':`<button class="btn sm" data-act="osPlan" data-k="${k}">Plan</button>`}</div>`).join('')||'<div class="empty">No more overseas targets this season.</div>'}</div>
-  ${cand.length?'':'<p class="note">None of your horses is rated high enough to be invited yet.</p>'}</section>
-  <section class="sec"><h2>Stables</h2><div class="list"><div class="li"><div><div class="t">${G.home} (home)</div><div class="s">${CONFIG.states[G.home].city}</div></div><span class="pill g">Home</span></div>
-  ${G.sats.map(s=>{const n=myHorses().filter(h=>h.loc===s&&h.status!=='foal').length;return `<div class="li"><div><div class="t">${s} satellite</div><div class="s">${moneyK(CONFIG.satellite.weekly)}/week rent · ${n?`${n} horse${n>1?'s':''} there`:'empty'}</div></div><button class="btn sm" data-act="satClose" data-v="${s}">Close stable</button></div>`;}).join('')}
-  ${STATES.filter(s=>!myStables().includes(s)).map(s=>`<div class="li ${satOK?'':'off'}"><div><div class="t">Open a ${s} satellite stable</div><div class="s">${moneyK(CONFIG.satellite.setup)} to set up, ${moneyK(CONFIG.satellite.weekly)}/week. No temporary stabling fees there.${satOK?'':` Unlocks at trainer level ${perkLv('sat')}.`}</div></div>${satOK?`<button class="btn sm" data-act="openSat" data-v="${s}">Open</button>`:''}</div>`).join('')}</div></section>`;
-}
+function travelHtml(){return travelPage24();}
 function moveSheet(id){
   const h=hById(id);if(!h)return;
   openSheet(`${sheetHead('Move '+esc(h.name))}<p class="mute">From ${h.loc}. Travel costs money and knocks fitness for a few days (less for good travellers).</p>

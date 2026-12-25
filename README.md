@@ -24,6 +24,7 @@ Every push to `main` builds, checks and tests the game, then publishes `site/` t
 | `src/config.js` | Tracks, race programme, prize money, classes and costs |
 | `src/career19.js` | The Group and Listed programme from Racing Australia's 2026/27 list: registered race names, dates, conditions and weights, with Moonee Valley's races at the Valley |
 | `src/career20.js` | Real track sizes and layouts for 28 more tracks, and Canberra, Albury, Wagga Wagga, Grafton and Oakbank as full tracks |
+| `src/ui24.js` | The Travel page: string at a glance, trips under way, horses by location, overseas races by country with flags, stables |
 | `src/ui23.js` | The review after skipping ahead: weeks, results, money in and out by kind |
 | `src/career27.js` | Money setting (Generous/Standard/Tight), career milestones, horse storylines, big-day previews, the assistant's offers and season goals, trimming saves |
 | `src/ui22.js` | Plan it on the Group 1 checklist, assistant settings, milestone badges, the Money setting, packed account saves |

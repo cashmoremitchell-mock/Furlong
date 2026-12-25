@@ -19,7 +19,7 @@ ORDER = ['config', 'engine',
          'career9', 'career10', 'career11', 'career12', 'career13', 'career14', 'career15', 'career16', 'career17', 'career18', 'career19', 'career20', 'career21', 'career22', 'career23', 'career24', 'career25', 'career26', 'career27',
          'view3d', 'view3d2', 'view3d3', 'view3d4', 'view3d5', 'view3d6', 'view3d7', 'view3d8', 'view3d9',
          'ui', 'ui2', 'ui3', 'ui4', 'ui5', 'ui6', 'ui7', 'ui8', 'ui9', 'ui10', 'ui11', 'ui12',
-         'ui13', 'ui14', 'ui15', 'ui16', 'ui17', 'ui18', 'ui19', 'ui20', 'ui21', 'ui22', 'ui23',
+         'ui13', 'ui14', 'ui15', 'ui16', 'ui17', 'ui18', 'ui19', 'ui20', 'ui21', 'ui22', 'ui23', 'ui24',
          'race', 'sound', 'events']
 
 
