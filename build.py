@@ -16,10 +16,10 @@ OUT = os.path.join(ROOT, 'site' if WEB else 'dist')
 # same name replaces an earlier one. Add new modules at the end of their group.
 ORDER = ['config', 'engine',
          'career', 'career2', 'career3', 'career4', 'career5', 'career6', 'career7', 'career8',
-         'career9', 'career10', 'career11', 'career12', 'career13', 'career14', 'career15', 'career16', 'career17', 'career18', 'career19', 'career20', 'career21', 'career22',
+         'career9', 'career10', 'career11', 'career12', 'career13', 'career14', 'career15', 'career16', 'career17', 'career18', 'career19', 'career20', 'career21', 'career22', 'career23',
          'view3d', 'view3d2', 'view3d3', 'view3d4', 'view3d5', 'view3d6', 'view3d7', 'view3d8', 'view3d9',
          'ui', 'ui2', 'ui3', 'ui4', 'ui5', 'ui6', 'ui7', 'ui8', 'ui9', 'ui10', 'ui11', 'ui12',
-         'ui13', 'ui14', 'ui15', 'ui16', 'ui17', 'ui18',
+         'ui13', 'ui14', 'ui15', 'ui16', 'ui17', 'ui18', 'ui19',
          'race', 'sound', 'events']
 
 

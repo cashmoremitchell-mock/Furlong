@@ -217,11 +217,11 @@ function callerTick(){
   if(dMax>Math.min(280,D*.2)&&!c.said.settle){snap('s0');say('settle',`${nm(ord[0])} leads, ${nm(ord[1])} sits second, then ${nm(ord[2])}. ${PACECALL[R.scenario]||''}${me>=0&&rankOf(me)>2?` ${myN} is ${ordN(rankOf(me))}.`:''}`);}
   if(D>=1400&&dMax>D-800&&!c.said.m800){say('m800',`800 to go. ${nm(ord[0])} still in front from ${nm(ord[1])}.${me>=0&&rankOf(me)>1?` ${myN} is ${ordN(rankOf(me))}.`:''}`);}
   if(dMax>D-560&&!c.said.turn){snap('s4');const g=gainer('s0',[ord[0]]);say('turn',`Around the home turn${g!=null?`, and ${nm(g)} is making a big move`:''}. ${nm(ord[0])} hangs on to the lead.`);}
-  if(dMax>D-390&&!c.said.str){say('str',`Into the straight! ${nm(ord[0])} kicks for home, ${nm(ord[1])} and ${nm(ord[2])} chasing hard.`,true);}
+  if(dMax>D-390&&!c.said.str){say('str',`Into the straight! ${nm(ord[0])}${callCol(F[ord[0]].h)?`, in ${callCol(F[ord[0]].h)},`:''} kicks for home, ${nm(ord[1])} and ${nm(ord[2])} chasing hard.`,true);}
   if(me>=0&&R.ctrl&&R.ctrl.blocked&&dMax>D-390&&!c.said.blk){c.blkT=(c.blkT||0)+1;if(c.blkT>40)say('blk',`${myN} is looking for runs. Held up!`);}
   if(dMax>D-210&&!c.said.m200){const g=gainer('s4',[ord[0],ord[1]]);say('m200',`200 to go! ${nm(ord[0])} by ${H[ord[1]].d<H[ord[0]].d-3?'a length':'a head'} from ${nm(ord[1])}${g!=null?`, and ${nm(g)} is flying home`:''}!`,true);}
   if(R.finished.length&&!c.said.fin){const w=R.finished[0],sec=ord[1],close=H[w].d-H[sec].d<1.8;
-    say('fin',close?`It's a blanket finish! ${nm(w)} and ${nm(sec)} hit the line together. Photo!`:`${nm(w)} wins ${theR(RV.r.nm)}!${F[w].mine?' What a ride!':''}`,true);}
+    say('fin',close?`It's a blanket finish! ${nm(w)} and ${nm(sec)} hit the line together. Photo!`:`${nm(w)} wins ${theR(RV.r.nm)}!${F[w].h.owner==='His Majesty The King'?' A royal winner!':callCol(F[w].h)?` A win for ${callCol(F[w].h)}.`:''}${F[w].mine?' What a ride!':''}`,true);}
   if(R.finished.length>=3&&!c.said.placings){say('placings',`${nm(R.finished[0])} first, ${nm(R.finished[1])} second, ${nm(R.finished[2])} third.${me>=0&&R.finished.indexOf(me)>2?` ${myN} ran ${ordN(R.finished.indexOf(me))}.`:''}`);}
 }
 function speakCall(txt,prio,first){

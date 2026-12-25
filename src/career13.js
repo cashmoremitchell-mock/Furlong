@@ -72,6 +72,7 @@ function auctionBidders(l){
   const pool=G.rivals.filter(r=>!r.st.startsWith('OS:')),n=ri(1,3)+(z>1.2?1:0),out=[];   // a little easier: fewer rival bidders
   for(let k=0;k<n;k++){const r=wpick(pool.map(x=>[x,x.str*x.str+.05]));if(out.some(o=>o.id===r.id))continue;
     out.push({id:r.id,name:`${r.name}'s stable`,max:l.value*Math.exp(gauss()*.16+.06*z*r.str-.09),keen:z*r.str>.5});}
+  famousBid(l,z,out);
   if(!out.length)out.push({id:'x',name:'A private buyer',max:l.value*Math.exp(gauss()*.3)});
   return out.sort((a,b)=>b.max-a.max);
 }

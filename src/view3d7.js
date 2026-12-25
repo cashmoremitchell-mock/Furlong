@@ -77,7 +77,7 @@ function yardCard(g,fs){
   g.fillStyle='rgba(7,26,20,.93)';rr(g,x,y,cw,ch,12*u);g.fill();g.fillStyle=e.mine?'#ff6a3d':'#2f6b52';g.fillRect(x,y,cw,4*u);
   chip2d(g,e.h.silks,e.n,x+18*u,y+20*u,52*u,e.mine);g.textAlign='left';
   g.fillStyle='#fff';g.font=font(700,30*u);g.fillText(e.h.name,x+86*u,y+46*u,cw-220*u);
-  g.fillStyle='#9fbcae';g.font=font(500,17*u);g.fillText(`${e.trName} · ${e.j&&e.j.name?e.j.name:'jockey tba'} · ${e.wt}kg`,x+86*u,y+70*u,cw-220*u);
+  g.fillStyle='#9fbcae';g.font=font(500,17*u);g.fillText(`${FAMOUS[e.h.owner]?e.h.owner+' · ':''}${e.trName} · ${e.j&&e.j.name?e.j.name:'jockey tba'} · ${e.wt}kg`,x+86*u,y+70*u,cw-220*u);
   g.fillStyle=nt.tone==='good'?'#8fe3a9':nt.tone==='bad'?'#ff9a72':'#f2d16b';g.font=font(600,20*u);g.fillText(nt.t,x+86*u,y+100*u,cw-110*u);
   g.textAlign='right';g.fillStyle='#f6e3c0';g.font=font(700,34*u);g.fillText('$'+e.odds,x+cw-20*u,y+50*u);g.fillStyle='#9fbcae';g.font=font(500,15*u);g.fillText('in the market',x+cw-20*u,y+72*u);
   g.globalAlpha=1;g.textAlign='left';

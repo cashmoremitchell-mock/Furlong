@@ -273,10 +273,11 @@ function buildPresent(){
   // people: the presenter brings it over, your trainer lifts it, the owner joins in
   const mine=RV.field[RV.result?RV.result.order[0]:0]&&RV.field[RV.result?RV.result.order[0]:0].mine;
   const royal=TNAME==='Ascot (UK)';   // Royal Ascot: everyone in top hat and tails
-  const Pr=royal?kingFig():personFig({suit:'#1c2a48',tie:'#c9a227',hair:'#bfbfbf'}),   // at Royal Ascot the King presents the trophy
+  const wE=RV.field[RV.result?RV.result.order[0]:0],kingOwns=!!(wE&&wE.h.owner==='His Majesty The King');   // the King's own winner: he joins in as the owner
+  const Pr=royal&&!kingOwns?kingFig():personFig(royal?{suit:'#1c2233',hair:'#bfbfbf',tails:true,topHat:'#111111'}:{suit:'#1c2a48',tie:'#c9a227',hair:'#bfbfbf'}),   // at Royal Ascot the King presents the trophy
     LK=mine&&G.look?G.look:null,   // your own trainer dresses the way you set them up
     Tr=royal?personFig({suit:'#1c2233',hair:LK?LK.hair:'#5a4030',skin:LK?LK.skin:undefined,tails:true,topHat:'#111111',check:true}):LK?personFig({suit:LK.suit,tie:LK.tie,hair:LK.style==='bald'?LK.skin:LK.hair,skin:LK.skin,dress:LK.outfit==='dress',hat:LK.hat==='none'?undefined:LK.hat==='akubra'?'#6b4a2b':LK.hat==='cap'?LK.tie:shade(LK.suit,.6),fasc:LK.outfit==='dress'&&LK.hat==='none'?LK.tie:undefined}):personFig({suit:'#3b3f45',tie:'#1d5c3a',hat:'#4a3b2a',hair:'#5a4030'}),
-    Ow=royal?personFig({suit:'#20263a',hair:'#6d4c2f',tails:true,topHat:'#111111',check:true}):personFig({suit:'#c2185b',dress:true,fasc:'#f8bbd0',hair:'#6d4c2f'});
+    Ow=kingOwns?kingFig():royal?personFig({suit:'#20263a',hair:'#6d4c2f',tails:true,topHat:'#111111',check:true}):personFig({suit:'#c2185b',dress:true,fasc:'#f8bbd0',hair:'#6d4c2f'});
   g.add(Pr.g,Tr.g,Ow.g);
   // banner behind
   const bt=texCanvas(1024,320,(c,w,h)=>{c.fillStyle='#0b241d';c.fillRect(0,0,w,h);c.fillStyle='#ff6a3d';c.fillRect(0,h-22,w,22);
@@ -357,7 +358,7 @@ function presentCard(g,fs){
   g.fillStyle='#ff9a72';g.font=font(700,19*u);g.fillText(isMajorTrophy(r)?`${G.season||''} ${r.nm} WINNER`.toUpperCase().trim():`${clsName(r.cls).toUpperCase()} WINNER`,x+108*u,y+42*u,cw-130*u);
   g.fillStyle='#fff';g.font=font(700,40*u);g.fillText(w.h.name,x+108*u,y+84*u,cw-130*u);
   g.fillStyle='#9fbcae';g.font=font(500,19*u);g.fillText(`${r.nm} · ${w.j?w.j.name:''}${tr?(w.j?' · ':'')+'trained by '+tr.name:''}`,x+108*u,y+114*u,cw-130*u);
-  g.fillText(`${tr&&tr.stable?tr.stable+' · ':''}prize ${moneyK(r.prize)}${TNAME==='Ascot (UK)'?' · presented by the King':''}`,x+108*u,y+138*u,cw-130*u);g.globalAlpha=1;
+  g.fillText(`${FAMOUS[w.h.owner]?'for '+w.h.owner+' · ':''}${tr&&tr.stable?tr.stable+' · ':''}prize ${moneyK(r.prize)}${TNAME==='Ascot (UK)'?' · presented by the King':''}`,x+108*u,y+138*u,cw-130*u);g.globalAlpha=1;
 }
 
 /* ================= Royal Randwick: the blue arch at the post, the big stand and the screen ================= */

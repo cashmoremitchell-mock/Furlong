@@ -57,15 +57,13 @@ function famousWeekly(){
     if(G.horses.some(h=>h.owner===name&&(h.trainer==='me'||h.trainer==='offer'))){st.had=now;continue;}   // with horses in the yard they send more when they're happy, like any owner
     if(F.unlock&&!(won[name]&&now-won[name]<=5))continue;   // only in the weeks after the win that unlocks them
     if(level()<F.lvl||G.rep<F.rep||!hasRoom()||(st.had&&now-st.had<26))continue;   // a season's break after their last horse leaves
+    const sea=G.famous.sea=G.famous.sea&&G.famous.sea.s===G.season?G.famous.sea:{s:G.season,n:0};
+    if(!F.unlock&&sea.n>=2)continue;   // no more than two approaches a season (the unlockable owners don't count)
     if(!chance(st.met?F.again:F.first))continue;
     const h=offerForm(genHorse({age:pick(F.ages),talent:offerTalent('new')+F.talent,loc:G.home,cond:40}));
     if(F.unlock)news(`${UNLOCKS[F.unlock][1]}, ${name} has been in touch.`);else if(!st.met)news(`${name}, ${F.who}, has been watching your results.`);
-    offerHorse(name,h,'new');if((G.offers||[]).some(o=>o.name===name)){st.met=1;if(F.unlock)delete won[name];}}
+    offerHorse(name,h,'new');if((G.offers||[]).some(o=>o.name===name)){st.met=1;if(!F.unlock)sea.n++;if(F.unlock)delete won[name];}}
 }
 function famousOffer(name,h){   // their colours, and the syndicate's members
   if(!FAMOUS[name])return;if(!G.hk||FAMOUS[name].unlock==='HK')h.silks=famousSilks(name);if(FAMOUS[name].members&&!h.members)h.members=ri(800,4800);
   if(FAMOUS[name].jenni&&!/\bJenni/.test(h.name)){if(G.names)delete G.names[h.name];h.name=jenniName();}}   // every Ottobre horse carries 'Jenni'
-function famousWin(h,r){
-  if(!h.members||h.owner!=='MyRacehorse')return;   // only MyRacehorse horses carry a member count
-  const add=ri(40,180)*(STAKES.includes(r.cls)?4:1);
-  news(`${h.members.toLocaleString('en-AU')} MyRacehorse members are celebrating ${h.name}'s win${STAKES.includes(r.cls)?` in ${theR(r.nm)}`:''}. ${add} more people bought a share this week.`);h.members+=add;}

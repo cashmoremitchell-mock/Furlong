@@ -190,6 +190,7 @@ const ACT={
   fire:d=>{G.staff[d.k]=null;saveGame();render();},
   tableSt:d=>{UI.tableSt=d.v;render();},
   engineCheck:()=>engineCheck(),
+  saveFile:()=>saveBackupFile(),
   copySave:async()=>{const s=packGame();try{await navigator.clipboard.writeText(s);toast('Backup code copied.');}catch(e){$('#saveBox').innerHTML=`<textarea readonly style="width:100%;height:120px;margin-top:8px;background:#0f0e0c;color:var(--ink);border:1px solid var(--line);border-radius:8px">${esc(s)}</textarea>`;const t=$('#saveBox textarea');t.focus();t.select();toast('Copy the code from the box.');}},
   pasteSave:()=>{$('#saveBox').innerHTML=`<textarea id="pasteBox" placeholder="Paste a backup code" style="width:100%;height:120px;margin-top:8px;background:#0f0e0c;color:var(--ink);border:1px solid var(--line);border-radius:8px;font-size:16px"></textarea><button class="btn pri" data-act="loadPaste" style="margin-top:6px">Load it</button>`;},
   loadPaste:()=>{try{const g=JSON.parse($('#pasteBox').value);if(!g||!g.v||!Array.isArray(g.horses))throw 0;loadGame(g);saveGame();toast('Stable loaded.');}catch(e){toast('That code didn’t work. Check you copied all of it.');}},
@@ -244,6 +245,7 @@ function keepStartInputs(){const a=$('#sTrainer'),b=$('#sStable');if(a)UI.start.
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;if(t.type==='checkbox'||t.type==='radio')return;if(ACT[a]){e.preventDefault&&t.tagName!=='INPUT'&&e.preventDefault();ACT[a](t.dataset,e);}});
 document.addEventListener('change',e=>{const t=e.target;const a=t.dataset&&t.dataset.act;
   if(a==='showAll'){UI.showAll=t.checked;render();}
+  else if(a==='loadFile'){loadBackupFile(t);}
   else if(a==='opt'){UI.opts[t.dataset.k]=t.checked;}
   else if(a==='rideIdx'){UI.rideIdx[UI.rid]=+t.dataset.i;}
   else if(a==='tags'&&RV){RV.tags=t.checked;}

@@ -121,8 +121,9 @@ const WISH={
 };
 function wishFor(o){
   const hs=o.hs.filter(h=>h.status!=='breaking'&&h.age>=2);if(!hs.length)return null;const h=pick(hs);
-  const T=OT(o.name),ks=T.wishK.filter(k=>WISH[k]&&WISH[k].fit(h));if(!ks.length)return null;const k=pick(ks);   // what they ask for depends on the kind of owner
-  const w={k,hid:h.id,set:nowAbs(),by:nowAbs()+ri(T.by[0],T.by[1]),n:0};
+  const T=OT(o.name),F=FAMOUS[o.name],okK=k=>WISH[k]&&WISH[k].fit(h)&&(!WISH[k].wks||WISH[k].wks(h)!=null);
+  let ks=((F&&F.goals)||T.wishK).filter(okK);if(!ks.length&&F)ks=T.wishK.filter(okK);if(!ks.length)return null;const k=pick(ks);   // what they ask for depends on the kind of owner (a well-known owner asks for their own goals first)
+  const w={k,hid:h.id,set:nowAbs(),by:nowAbs()+(WISH[k].wks?WISH[k].wks(h):ri(T.by[0],T.by[1])),n:0};if(F&&F.goals&&F.goals.includes(k))w.goal=1;if(WISH[k].init)WISH[k].init(w,h);
   if(k==='prize'){const rt=h.rt||40;w.amt=rt<60?20000:rt<80?50000:rt<95?120000:300000;w.won=0;}
   return w;}
 const lcF=s=>s?s[0].toLowerCase()+s.slice(1):s;
@@ -134,13 +135,13 @@ function wishesWeekly(){
     if(w&&!w.done&&(!horseOf(w.hid)||horseOf(w.hid).trainer!=='me')){delete G.wishes[o.name];continue;}
     if(w&&w.k&&!WISH[w.k]){G.wishes[o.name]={cool:now+2};continue;}
     if(w&&!w.done&&now>w.by){mood(o.name,OT(o.name).miss,'raw');news(`${o.name} is disappointed: the wish to "${lcF(wishText(w))}" wasn't met.`);G.wishes[o.name]={cool:now+6};continue;}
-    if((!w||(w.cool&&now>=w.cool))&&chance(OT(o.name).wish)){const nw=wishFor(o);if(nw){G.wishes[o.name]=nw;news(`${o.name} has a wish: ${lcF(wishText(nw))} in the next ${nw.by-now} weeks.`);}}
+    if((!w||(w.cool&&now>=w.cool))&&chance(FAMOUS[o.name]?.35:OT(o.name).wish)){const nw=wishFor(o);if(nw){G.wishes[o.name]=nw;news(`${o.name} has a wish: ${lcF(wishText(nw))} in the next ${nw.by-now} weeks.`);}}
   }
 }
 function wishResult(r,e,k){
   if(!e.mine||!G.wishes)return;const h=e.h;
   for(const [name,w] of Object.entries(G.wishes)){if(!w.k||!WISH[w.k]||w.done||w.hid!==h.id)continue;
-    if(WISH[w.k].ok(r,k,w)){w.done=true;mood(name,OT(name).met,'raw');repAdj(1,'Owner wishes');G.wishes[name]={cool:nowAbs()+6,met:w.k};
+    if(WISH[w.k].ok(r,k,w)){w.done=true;mood(name,OT(name).met,'raw');repAdj(1,'Owner wishes');if(w.goal)famousGoalMet(name,w);G.wishes[name]={cool:nowAbs()+6,met:w.k};
       news(`${name} is thrilled: ${lcF(wishText(w))}, done.`);
       if((G.ownerMood[name]??60)>=70&&hasRoom()&&chance(.6))ownerSendsHorse(name,true);}}
 }

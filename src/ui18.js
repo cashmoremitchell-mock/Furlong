@@ -21,5 +21,10 @@ SILK_SHAPES.horseshoe=[['p',(()=>{const P=[],cx=32,cy=31,f=(R,Ry,a)=>{const t=a*
 // the King's colours: purple with gold braid
 SILK_SHAPES.braid=[['r',31.3,8,1.4,50],...[20,28,36,44].flatMap(y=>[['r',19,y-.7,26,1.4],['c',19,y,1.8],['c',45,y,1.8],['c',24.5,y,1.5],['c',39.5,y,1.5],['c',32,y,1.6]])];
 WHATS_NEW.unshift(['Real breeding operations only','The made-up breeding operations are gone. Godolphin, Coolmore and Yulong are the operations that can offer you a private-trainer contract, and any contract or horses you had with the others have moved to one of them.']);
-SILK_SHAPES.vtri=[['p',[22,19,42,19,32,35]]];   // a small inverted triangle on the chest
+SILK_SHAPES.vtri=[['p',[20,17,44,17,32,41]]];   // a small inverted triangle on the chest
 SILK_SHAPES.bolt=[['p',[38,14,26,33,33,33,23,53,42,29,35,29,43,14]]];   // a lightning bolt
+function capTex(r){   // striped, diamond and quartered caps for the 3D jockeys (u runs round the cap, v from crown to brim)
+  return texCanvas(32,16,(c)=>{c.fillStyle=r.cp||r.c2;c.fillRect(0,0,32,16);c.fillStyle=r.cp2||r.c2;
+    if(r.cpp==='quarters'){c.fillRect(0,0,8,16);c.fillRect(16,0,8,16);}
+    else if(r.cpp==='diamonds'){for(let j=0;j<3;j++)for(let i=0;i<9;i++){const x=i*4+(j%2?2:0),y=j*6+2;c.beginPath();c.moveTo(x,y-3);c.lineTo(x+2,y);c.lineTo(x,y+3);c.lineTo(x-2,y);c.closePath();c.fill();}}
+    else for(let x=0;x<32;x+=4)c.fillRect(x,0,2,16);});}

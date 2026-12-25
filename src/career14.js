@@ -80,11 +80,14 @@ function offerTalent(kind){const rep=G.rep||0,nw=kind==='new';
   if(rep>=50&&chance(.06+rep/1000))t+=8+rnd()*8;   // now and then a genuine star
   return t;}
 function offerForm(h){   // a raced horse's rating and record match what it can actually do
-  if(h.age<3||chance(.3)){h.rt=0;h.form='';h.rec={s:h.age>=3?1:0,w:0,p:h.age>=3?1:0,t:0};return h;}
+  if(h.age<3||chance(.3)){h.rt=0;h.form='';h.rec={s:h.age>=3?1:0,w:0,p:h.age>=3?1:0,t:0};h.earn=h.rec.p?ri(5,9)*1000:0;return h;}
   const ab=abilityOf(h),s=ri(3,8),w=Math.max(1,Math.round(s*clamp((ab-55)/90,.15,.5)));
   h.rt=Math.round(clamp(ab-ri(2,6),55,125));h.rec={s,w,p:ri(0,Math.min(2,s-w)),t:ri(0,1)};
   h.form=[...Array(Math.min(5,s))].map((_,i)=>i<w?'1':String(ri(2,7))).sort(()=>rnd()-.5).join('');
-  return h;}
+  h.earn=offerEarn(h);return h;}
+function offerEarn(h){   // prize money to match the record: about what a horse of that rating collects in its races
+  const R=h.rec,b=h.rt<70?24000:h.rt<80?32000:h.rt<90?48000:h.rt<100?75000:h.rt<110?130000:220000;
+  return Math.round((R.w*b*.6+R.p*b*.2+R.t*b*.1+Math.max(0,R.s-R.w-R.p-R.t)*b*.02)*(.85+rnd()*.3)/100)*100;}
 /* one slot, one runner: any extra entries in a slot race come out, keeping the one the market likes best */
 function slotTrim(){
   let did=false;
@@ -156,7 +159,7 @@ function OT(name){return OWNER_TYPES[ownerType(name)];}
 function ownerResultMood(h,r,k){const T=OT(h.owner),prize=k<CONFIG.prizeSplit.length?Math.round(r.prize*CONFIG.prizeSplit[k]):0;
   let d=T.prizeMood?(k===0?10+Math.min(12,prize/40000):prize>0?3:-4):k===0?(STAKES.includes(r.cls)?22:12):k<3?4:k<6?-1:-3;
   if(k===0&&STAKES.includes(r.cls)&&T.stakesBonus)d+=T.stakesBonus;
-  if(k===0)famousWin(h,r);
+  famousRun(h,r,k);
   mood(h.owner,d);if(T.bigDay&&(r.feature||r.cup||STAKES.includes(r.cls)))mood(h.owner,T.bigDay,'raw');}
 function cleanWishes(){let did=false;for(const [name,w] of Object.entries(G.wishes||{}))if(w&&w.k&&!WISH[w.k]){G.wishes[name]={cool:nowAbs()+2};did=true;}return did;}   // retired wish kinds (like asking for a particular track) are dropped quietly
 /* ---- world rankings: the best horses on the planet by their best Group performance in the last 12 months, by distance ---- */

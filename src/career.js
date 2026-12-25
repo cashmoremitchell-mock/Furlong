@@ -197,6 +197,7 @@ function genCardFor(season,wk){
       races.push({id:`${season}-${wk}-c${ci++}`,season,wk,dow:cr.dow,st:cr.st,tier:'country',tr:cr.tr,mid:false,nm:`${C.name} ${d}m`,cls,d,going:cr.going,goingN:cr.goingN,dir:cr.dir,
         prize:Math.round(((CONFIG.prize.country[cls]||30000)*1.3*S.prizeMult*DF().prize)/500)*500,par:racePar(bmCap(cls,C.par+CONFIG.tierPar.country+S.strength),{},wk),age:null,
         field:ri(CONFIG.card.country.field[0],CONFIG.card.country.field[1]),hcp:cls!=='MDN',order:cr.order-.9+k*.1});});}
+  featureSupport(season,wk,races);
   trim19(races);
   }finally{rndSrc=prev;}
   return races.sort((a,b)=>a.order-b.order);
