@@ -1,5 +1,5 @@
 /* ================= CAREER 21: well-known owners =================
-   Real owners by Mitchell's call (December 2026): the MyRacehorse syndicate, Bob Peters, the Ingham family, Tony Ottobre (every one of his horses has 'Jenni' in its name), Ozzie Kheir, the Messara family, Australian Bloodstock's syndicates, Gerry Harvey, and His Majesty The King, who may send you a horse after a win at Royal Ascot. Once your stable is
+   Real owners by Mitchell's call (December 2026): the MyRacehorse syndicate, Bob Peters, the Ingham family, Tony Ottobre (every one of his horses has 'Jenni' in its name), Ozzie Kheir, the Messara family, Australian Bloodstock's syndicates, Gerry Harvey, Star Thoroughbred Syndications, and His Majesty The King, who may send you a horse after a win at Royal Ascot. Once your stable is
    established they may ask you to train one of their horses; keep them happy and they send more, like any owner.
    Their horses race in their own colours (no logos). Everything else about them in the game is simulated. */
 OWNER_TYPES.syndicate={nm:'Syndicate',special:true,blurb:'Owned in shares by a crowd of people. Every run is a day out for them, a big race sends them wild, and long quiet spells get them restless.',
@@ -29,6 +29,9 @@ const FAMOUS={
   'Gerry Harvey':{type:'breeder',lvl:6,rep:25,first:.04,again:.02,talent:5,ages:[2,3,3,4],
     who:'one of the biggest owners and breeders in Australian racing',
     silks:{c1:'#1f4fc4',c2:'#ffffff',pat:'cross',sl:'#1f4fc4',cp:'#ffffff'}},
+  'Star Thoroughbred Syndications':{type:'syndicate',lvl:5,rep:20,first:.045,again:.025,talent:4,ages:[2,2,3,3],
+    who:'the syndicators behind some of the best-loved horses in Australia',
+    silks:{c1:'#6b2fc7',c2:'#ffffff',pat:'stars',sl:'#6b2fc7',slp:'stars',sl2:'#ffffff',cp:'#ffffff'}},
   'His Majesty The King':{type:'breeder',lvl:9,rep:50,royal:true,first:.2,again:.2,talent:7,ages:[2,3,3],
     who:'',silks:{c1:'#4a1d8e',c2:'#d6a92c',pat:'braid',sl:'#d0161f',cp:'#121212'}}};
 const atRoyalAscot=r=>!!(r&&r.overseas&&r.st==='OS:UK'&&r.tr==='Ascot');
