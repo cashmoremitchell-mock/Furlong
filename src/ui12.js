@@ -60,6 +60,8 @@ function awardsBody(a){const S=a.stable||{};const aw=[];
   if(S.best)aw.push(['Win of the season',`${esc(S.best.name)} in the ${esc(S.best.nm)} (${moneyK(S.best.prize)})`,true]);
   if(S.cup)aw.push(['Cup of the season',`${esc(S.cup.name)}, ${esc(S.cup.nm)}`,true]);
   if(S.imp)aw.push(['Most improved',`${esc(S.imp.name)}: rated ${S.imp.from} → ${S.imp.to}`,true]);
+  if(a.sg)aw.push(['Season goals',`${a.sg.done} of ${a.sg.of} met`,a.sg.done>0]);
+  if(a.rv)aw.push(['Rivalry of the season',`${esc(a.rv.name)}: ${a.rv.bw}-${a.rv.bl} in the big races`,a.rv.bw>=a.rv.bl]);
   if(S.ooty)aw.push(['Owner of the Year',`${esc(S.ooty.name)}: ${S.ooty.w} win${S.ooty.w===1?'':'s'}, ${moneyK(S.ooty.prize)}`,true]);
   if(S.jock)aw.push(['Stable jockey of the year',`${esc(S.jock.name)}: ${S.jock.w} win${S.jock.w===1?'':'s'} from ${S.jock.s} rides`,true]);
   return `<div class="aw">${aw.map(([t,v,m])=>`<div class="awi${m?' me':''}"><span>${t}</span><b>${v}</b></div>`).join('')}</div>
@@ -68,8 +70,8 @@ function awardsBody(a){const S=a.stable||{};const aw=[];
 function offerCard(o){const h=o.h,cl=est(h,'tal'),s=sireOf(h),left=o.until-nowAbs(),room=hasRoom();
   return `<div class="li offer"><div><div class="t click" data-act="offerView" data-v="${o.id}" style="cursor:pointer">${esc(h.name)} <small class="mute">from ${esc(o.name)}</small></div>
   <div class="s">${h.age}yo ${SEXN[h.sex]} by ${esc(s.name)} · ${h.rt?`rated ${h.rt}, ${h.rec.w} win${h.rec.w===1?'':'s'} from ${h.rec.s}`:h.rec.s?`maiden, ${h.rec.s} start${h.rec.s>1?'s':''}`:'unraced'}${cl.kn>=.1?` · about ${esc(gradeOf(cl.v))} standard`:''}</div>
-  <div class="s">The owner pays its fees; you earn the trainer's 10% of its prize money. ${left<=0?'Answer this week':`Answer within ${left+1} weeks`}${room?'':' · <span class="bad">your stable is full</span>'}.</div></div>
-  <div class="row"><button class="btn sm" data-act="offerView" data-v="${o.id}">View profile</button><button class="btn sm pri" data-act="offerYes" data-v="${o.id}" ${room?'':'disabled'}>Accept</button><button class="btn sm" data-act="offerNo" data-v="${o.id}">Decline</button></div></div>`;}
+  <div class="s">${FAMOUS[o.name]?`${esc(o.name)} wants 20% off your training fees. Hold out for full fees and the horse may go elsewhere.`:'The owner pays its fees; you earn the trainer\'s 10% of its prize money.'} ${left<=0?'Answer this week':`Answer within ${left+1} weeks`}${room?'':' · <span class="bad">your stable is full</span>'}.</div></div>
+  <div class="row"><button class="btn sm" data-act="offerView" data-v="${o.id}">View profile</button><button class="btn sm pri" data-act="offerYes" data-v="${o.id}" ${room?'':'disabled'}>${FAMOUS[o.name]?'Accept at 20% off':'Accept'}</button>${FAMOUS[o.name]?`<button class="btn sm" data-act="offerFull" data-v="${o.id}" ${room?'':'disabled'}>Hold out for full fees</button>`:''}<button class="btn sm" data-act="offerNo" data-v="${o.id}">Decline</button></div></div>`;}
 function offersHtml(){const os=G.offers||[];return os.length?`<section class="sec"><h2>Horses offered to you</h2><div class="list">${os.map(offerCard).join('')}</div></section>`:'';}
 function offerSetting(){return `<div class="card" style="margin-bottom:10px"><b>New horses from owners</b><p class="note" style="margin:4px 0 8px">Happy owners, and people who like your results, offer you horses to train. You can accept or decline each one.</p>
   <div class="seg"><button aria-pressed="${G.ownerOffers!=='off'}" data-act="ownerOffers" data-v="ask">Ask me each time</button><button aria-pressed="${G.ownerOffers==='off'}" data-act="ownerOffers" data-v="off">Don't offer me any</button></div></div>`;}

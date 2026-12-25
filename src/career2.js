@@ -59,6 +59,7 @@ function onResult(r,field,res){
     if(h.owner&&h.share<1)ownerResultMood(h,r,k);
     field.forEach((e2,j)=>{if(!e2.h.elite)return;const pj=res.order.indexOf(j),key=h.id+'|'+e2.h.id,v=G.h2h[key]||(G.h2h[key]=[0,0]);v[k<pj?0:1]++;});
   });
+  rivalryResult(r,field,res);sgResult(r,field,res);
   checkGoals();
 }
 

@@ -27,7 +27,7 @@ function estWeekly(){
 const estInjStep=h=>h.trainer==='me'&&hasEst('hospital',h)&&chance(.4)?2:1;   // the hospital: some weeks count double
 const estFly=()=>hasEst('jet')?0:1;
 /* ---- more New Zealand Group 1s at Ellerslie (prize money approximate, like the rest of the game's placeholders) ---- */
-for(const f of [{wk:21,rg:'NZ',tr:'Ellerslie',nm:'Zabeel Classic',d:2000,cur:'NZD',p:400000,dir:'clockwise'},{wk:22,rg:'NZ',tr:'Ellerslie',nm:'Railway Stakes',d:1200,cur:'NZD',p:500000,dir:'clockwise'},
+for(const f of [{wk:21,rg:'NZ',tr:'Ellerslie',nm:'Zabeel Classic',d:2000,cur:'NZD',p:400000,dir:'clockwise'},{wk:22,rg:'NZ',tr:'Ellerslie',nm:'Railway Stakes (NZ)',d:1200,cur:'NZD',p:500000,dir:'clockwise'},
   {wk:31,rg:'NZ',tr:'Ellerslie',nm:'New Zealand Stakes',d:2000,cur:'NZD',p:400000,dir:'clockwise'},{wk:32,rg:'NZ',tr:'Ellerslie',nm:'Auckland Cup',d:3200,cur:'NZD',p:750000,dir:'clockwise',hcp:true}])
   if(!CONFIG.overseas.some(x=>x.nm===f.nm))CONFIG.overseas.push(f);
 WISH.nz.fit=h=>h.rt>=85;WISH.nz.wks=h=>wksTo(h.age===2?[26]:h.age===3?[21,22,31,32]:[21,22,31,32],4);

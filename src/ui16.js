@@ -190,7 +190,8 @@ const WHATS_NEW=[
   ['Riding moves','Take a sit, switch a keen horse off, go for a gap, and time your sprint in the gold window for a big finish.'],
   ['Hong Kong and private contracts','A Hong Kong licence from level 22, and offers from elite breeding operations from level 30.'],
   ['Reputation, levels and skills','Reputation tiers from Unknown to Legend, new perks, and skills that go to 10 points.']];
-function helpTopics(){
+function helpTopics(){return helpTopics0().concat(HELP21);}
+function helpTopics0(){
   const sat=CONFIG.satellite,P=PERKS.map(p=>`level ${p.lv}: ${p.txt.charAt(0).toLowerCase()+p.txt.slice(1)}`).join('; ');
   const rest=STATES.map(st=>{const c=restFor(st,'country'),p=restFor(st,'provincial');return c.length||p.length?`<li><b>${st}</b>: ${c.length?`country: ${esc(c.join(', '))}`:''}${c.length&&p.length?'; ':''}${p.length?`provincial: ${esc(p.join(', '))}`:''}</li>`:`<li><b>${st}</b>: none</li>`;}).join('');
   return [

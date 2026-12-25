@@ -249,7 +249,9 @@ function eligible(h,r){
   if(r.slot&&!slotDealFor(h,r)){const sw=slotWhy(r);if(sw)return sw;const pk=slotPickOf(r);if(pk&&pk.id!==h.id)return `Your slot is kept for ${pk.name}: change your slot runner in More, then Slot races`;const o=G.noms.find(n=>n.rid===r.id&&n.hid!==h.id&&!slotDealFor({id:n.hid},r)),oh=o&&G.horses.find(x=>x.id===o.hid);if(o)return `Your one slot is taken by ${oh?oh.name:'another runner'}: withdraw that runner first to swap`;}
   return null;
 }
-function tripInfo(from,to){
+const TRIPC={};
+function tripInfo(from,to){const k=from+'>'+to;return TRIPC[k]||(TRIPC[k]=tripInfo0(from,to));}   // the same answer every time for a pair, and it's asked thousands of times a render
+function tripInfo0(from,to){
   if(from===to)return {cost:0,days:0,mode:'Already there'};
   const T=CONFIG.travel;
   const road=(a,b)=>{const km=T.km[a+'-'+b]||T.km[b+'-'+a];return {cost:T.base+km*T.perKm,days:Math.ceil(km/T.kmPerDay),km};};
@@ -598,7 +600,7 @@ function endWeek(){
       const cost=(h.status==='breaking'?CONFIG.costs.breaking:inWork?CONFIG.costs.inWork:CONFIG.costs.spelling)*S.costMult*DF().cost*locMult(h);
       if(h.status!=='foal')hbook(h,`${h.name}: ${h.status==='breaking'?'breaking in':inWork?'in work':h.status==='injured'?'rest and treatment':'spelling'}`,-cost);
       if(!regionOf(h.loc)&&!myStables().includes(h.loc))hbook(h,`${h.name}: stabling in ${h.loc}`,-CONFIG.costs.tempStabling*CONFIG.states[h.loc].costMult);
-      if(h.share<1)hbook(h,`${h.name}: owners' training fees`,(inWork?CONFIG.ownerFees.inWork:CONFIG.ownerFees.spelling)*S.costMult*locMult(h)*(1-h.share));
+      if(h.share<1)hbook(h,`${h.name}: owners' training fees${h.feeCut?` (${Math.round(h.feeCut*100)}% off)`:''}`,(inWork?CONFIG.ownerFees.inWork:CONFIG.ownerFees.spelling)*S.costMult*locMult(h)*(1-h.share)*feeCut(h));
     }
   }
   for(const [r,s] of Object.entries(G.staff))if(s)book(`Wages: ${CONFIG.staff[r].nm}`,-CONFIG.staff[r].tiers[s.tier][2]*DF().cost);
@@ -639,7 +641,7 @@ function seasonEnd(){
   let rb=0;if(homeChamp&&homeChamp.key==='me')rb+=3;if(nat[0]&&nat[0].key==='me')rb+=5;if(hoty&&hoty.sc&&hoty.h.trainer==='me')rb+=3;if(rb){repAdj(rb,'Season awards',true);G.awards[0].rep=rb;addXp(rb*80);}
   G.lastAwards=G.awards[0];
   if(tables[G.home][0]&&tables[G.home][0].key==='me'&&tables[G.home][0].w>0)(G.flags=G.flags||{}).premWin=1;
-  legacySeasonEnd(tables,s);
+  legacySeasonEnd(tables,s);sgSeasonEnd(s);const rv=rivalOfSeason(s);if(rv&&G.awards[0])G.awards[0].rv=rv;
   for(const h of G.horses){h.age++;if(h.age>=4){if(h.sex==='C')h.sex='H';if(h.sex==='F')h.sex='M';}}
   for(const h of G.elite){h.age++;if(h.age>=4){if(h.sex==='C')h.sex='H';if(h.sex==='F')h.sex='M';}}
   G.elite=G.elite.filter(h=>!(h.age>=8||(h.age>=6&&chance(.35))));
@@ -762,4 +764,4 @@ function condLine(h){
   return 'Needs plenty of work before it races.';
 }
 
-function weeklyExtras(){G.flags=G.flags||{};real17();weekly16();ffWeekly();wrWeekly();weekly13();bigRaceWeek();slotsWeekly();ownersWeekly();famousWeekly();weekly24();wishesWeekly();offersWeekly();importsWeekly();studWeekly();jockeyWeekly();stewWeekly();jSeason();carnWeekly();facWeekly();checkGoals();}
+function weeklyExtras(){G.flags=G.flags||{};real17();weekly16();ffWeekly();wrWeekly();weekly13();bigRaceWeek();slotsWeekly();ownersWeekly();famousWeekly();weekly24();weekly25();wishesWeekly();offersWeekly();importsWeekly();studWeekly();jockeyWeekly();stewWeekly();jSeason();carnWeekly();facWeekly();checkGoals();}

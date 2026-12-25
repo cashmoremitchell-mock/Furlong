@@ -37,7 +37,7 @@ function studHtml(){
   <p class="note">Retire a mare to the broodmare paddock, or a stallion with a good record to stud, from its profile. In the breeding season book each mare to a stallion. Foals arrive at the start of next season, are broken in as yearlings and race as two-year-olds.</p></div>
   <h2 style="font-size:24px;margin:18px 0 8px">Broodmares <small class="mute" style="font:500 14px Figtree">${mares.length}</small></h2>
   ${mares.length?`<div class="list">${mares.map((m,i)=>{const s=m.cover&&G.sires.find(x=>x.id===m.cover.sireId);return `<div class="li"><div><div class="t">${silksSvg(m.silks,22)} ${esc(m.name)}</div><div class="s">${m.age}yo · ${m.wins} wins${m.stakes?`, ${m.stakes} stakes`:''} · class at her best ${r99(toClass(m.talent))} · ${m.foals} foal${m.foals===1?'':'s'}${(m.share??1)<1?` · you own ${Math.round(m.share*100)}%`:''}${s?` · booked to ${esc(s.name)}`:''}</div></div>${open&&!m.cover?`<button class="btn sm pri" data-act="coverSheet" data-i="${i}">Book a stallion</button>`:s?'<span class="pill y">In foal soon</span>':''}</div>`;}).join('')}</div>`:'<div class="empty">No broodmares yet.</div>'}
-  <h2 style="font-size:24px;margin:18px 0 8px">Your stallions</h2>
+  ${mareMktHtml()}<h2 style="font-size:24px;margin:18px 0 8px">Your stallions</h2>
   ${studs.length?`<div class="list">${studs.map(s=>`<div class="li"><div><div class="t">${esc(s.name)}</div><div class="s">Fee ${moneyK(s.fee)}${(s.share??1)<1?` · you own ${Math.round(s.share*100)}%`:''} · ${s.run} runners, ${s.win} winners, ${s.sw} stakes winners · paid in week ${COVER.to}</div></div><span class="pill g">At stud</span></div>`).join('')}</div>`:'<div class="empty">No stallions at stud. Colts and horses rated 85+ or with a stakes win can retire to stud.</div>'}
   ${young.length?`<h2 style="font-size:24px;margin:18px 0 8px">Young stock</h2><div class="cards">${young.map(horseCard).join('')}</div>`:''}`;
 }
@@ -60,7 +60,8 @@ function ownersHtml(){
 
 /* ---- rivals ---- */
 function h2hFor(rid){const out=[];for(const h of myHorses()){const v=(G.h2h||{})[h.id+'|'+rid];if(v)out.push({h,v});}return out;}
-function rivalsHtml(){
+function rivalsHtml(){return rivalryHtml()+rivalsHtml0();}
+function rivalsHtml0(){
   const stars=[...G.elite].filter(h=>h.age>=2).sort((a,b)=>abilityOf(b)-abilityOf(a)).slice(0,24);
   return `<p class="note" style="margin-top:0">The stars you'll meet in stakes races. Tap one for its profile and your head-to-head record.</p>
   <div class="list">${stars.map(h=>{const tr=G.rivals.find(r=>r.id===h.trainer),hh=h2hFor(h.id),w=hh.reduce((a,x)=>a+x.v[0],0),l=hh.reduce((a,x)=>a+x.v[1],0);
@@ -80,10 +81,10 @@ function rivalSheet(id){
 function retireSheet(id){
   const h=hById(id);if(!h)return;const mare=['F','M'].includes(h.sex)&&h.age>=3,stud=canStud(h),sh=myShare(h),pc=Math.round(sh*100),own=h.owner||'its owners';
   const shareNote=sh<=0?` ${esc(own)} own${h.owner?'s':''} ${h.sex==='F'||h.sex==='M'?'her':'him'}, so the breeding is theirs: no foals or fees for you.`:sh<1?` You own ${pc}%, so you get ${pc}% of each foal and of the fees, and pay ${pc}% of the costs.`:'';
-  openSheet(`${sheetHead('Retire '+esc(h.name))}<div class="list">
+  openSheet(`${sheetHead('Retire '+esc(h.name))}${sendOffHtml(h)}<div class="list">
   ${mare?`<div class="li"><div><div class="t">To the broodmare paddock</div><div class="s">${sh<=0?'Off to the owners\' broodmare paddock.':`Breed from her each season. Agistment about ${money(130*sh*CONFIG.states[G.home].costMult)}/week.`}${shareNote}</div></div><button class="btn sm pri" data-act="retireMare" data-id="${h.id}">${sh<=0?'Retire':'Breed'}</button></div>`:''}
   ${stud?`<div class="li"><div><div class="t">Stand at stud</div><div class="s">${sh<=0?`Service fee about ${moneyK(studFee(h))}, paid to the owners.`:`Service fee about ${moneyK(studFee(h))}. Earns fees from outside mares each season and covers your own mares ${sh<1?'at a discount':'free'}.`}${shareNote}</div></div><button class="btn sm pri" data-act="retireStud" data-id="${h.id}">${sh<=0?'Retire':'Stud'}</button></div>`:['C','H'].includes(h.sex)?'<p class="note">Colts need a rating of 85+ or a stakes win to stand at stud.</p>':''}
-  <div class="li"><div><div class="t">Retire from racing</div><div class="s">A quiet life in the paddock. Leaves the stable.</div></div><button class="btn sm" data-act="retireYes" data-id="${h.id}">Retire</button></div></div>`);
+  ${retireExtraHtml(h)}<div class="li"><div><div class="t">Retire from racing</div><div class="s">A quiet life in the paddock. Leaves the stable.</div></div><button class="btn sm" data-act="retireYes" data-id="${h.id}">Retire</button></div></div>`);
 }
 
 /* ---- entry preview: weight and an early market ---- */
