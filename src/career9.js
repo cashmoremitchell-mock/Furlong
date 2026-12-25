@@ -91,7 +91,7 @@ function champWhy(h,r){
 function damScore(h){const m=(G.maresGone||[]).find(x=>x.name===h.dam)||G.mares.find(x=>x.name===h.dam);if(!m)return .35;return clamp(.15+(m.stakes||0)*.25+(m.wins||0)*.04);}
 function confOfFoal(h){if(h.conf==null)h.conf=clamp(.3+(hash(String(h.id)+'cf')%60)/100+(h.talent-70)/200);return h.conf;}
 function yearlingValue(h,sale){const s=sireOf(h);return Math.round(sale.mult*(20000+(s.fee||10000)*1.6+damScore(h)*90000+confOfFoal(h)*110000)/1000)*1000;}
-const consignSales=h=>CONFIG.sales.filter(s=>s.type==='yearling'&&s.wk>G.week);
+const consignSales=h=>CONFIG.sales.filter(s=>s.type==='yearling'&&!s.rg&&s.wk>G.week);
 const canConsign=h=>h.trainer==='me'&&h.bred&&h.age===1&&h.share>=1&&!h.consign;
 function consign(h,saleId,reserve,keep){const s=CONFIG.sales.find(x=>x.id===saleId);if(!s)return;h.consign={sale:saleId,wk:s.wk,reserve,keep};
   news(`${h.name} is catalogued for the ${s.nm} in week ${s.wk}${reserve?`, reserve ${moneyK(reserve)}`:', no reserve'}.`);}
@@ -229,4 +229,4 @@ function genHitSale(sale){
 function startImport(h,rg){const c=importCost(rg);hbook(h,`${h.name}: flight and quarantine from ${CONFIG.regions[rg].name}`,-c);
   h.loc=G.home;h.status='quarantine';h.training='easy';h.imp={rg,left:importWeeks(rg)};
   news(`${h.name} will fly out of ${CONFIG.regions[rg].name} after pre-export quarantine, then quarantine here: in your stable in about ${h.imp.left} weeks.`);}
-function importsWeekly(){for(const h of G.horses)if(h.imp&&h.trainer==='me'){h.imp.left--;if(h.imp.left<=0){h.imp=null;h.status='training';h.loc=G.home;news(`${h.name} is out of quarantine and settling into the stable.`);}}}
+function importsWeekly(){for(const h of G.horses)if(h.imp&&h.trainer==='me'){h.imp.left--;if(h.imp.left<=0){const yr=h.imp.yr;h.imp=null;h.loc=G.home;if(!yr)h.status='training';news(yr?`${h.name} has landed and joins the yearlings at home.`:`${h.name} is out of quarantine and settling into the stable.`);}}}

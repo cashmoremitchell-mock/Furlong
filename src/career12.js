@@ -1,6 +1,6 @@
 /* ================= CAREER 12: sales series, slots, ballots and big-race week ================= */
 const saleName=id=>((CONFIG.sales||[]).find(s=>s.id===id)||{nm:'Sale'}).nm;
-const saleSeries=id=>CONFIG.features.filter(f=>f.saleGrad===id);
+const saleSeries=id=>[...CONFIG.features,...CONFIG.overseas].filter(f=>f.saleGrad===id);
 
 /* ---- fields for feature races are drawn once (the final field and barrier draw) and kept ---- */
 const BIGX=0;const BIG=r=>(r.feature&&!r.overseas)||(typeof TROPHY_RACES!=='undefined'&&!!TROPHY_RACES[r.nm]);

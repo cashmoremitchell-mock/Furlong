@@ -152,7 +152,7 @@ function genCardFor(season,wk){
       age:f.age||null,minAge:f.minAge||null,maxAge:f.maxAge||null,sex:f.sex||null,wt:f.wt||null,field:f.field||ri(12,16),hcp:!!f.hcp,wfa:!!f.wfa,slot:f.slot||0,rest:f.rest||null,restSt:f.rest?(f.restSt||'NSW'):null,conso:f.conso||null,intl:f.intl||0,saleGrad:f.saleGrad||null,night:!!f.night,feature:true,order:(f.dow??6)*1000+400+fi});}
   for(const f of CONFIG.overseas.filter(f=>f.wk===wk)){const rg=CONFIG.regions[f.rg],gg=f.going?{going:f.going,goingN:f.going==='Firm'?2:f.going==='Soft'?6:4}:genGoing(wk);
     races.push({id:`${season}-${wk}-o${oi++}`,season,wk,dow:f.dow??6,st:'OS:'+f.rg,tier:'metro',tr:f.tr,nm:f.nm,cls:f.c||'G1',d:f.d,...gg,dir:f.dir,prize:Math.round(f.p*CONFIG.currencies[f.cur]),local:{cur:f.cur,p:f.p},
-      par:racePar(CONFIG.classes[f.c||'G1'].par+rg.strength,f,wk),age:f.age||null,minAge:f.minAge||null,sex:f.sex||null,round:!!f.round,dirt:!!f.dirt,night:!!f.night,field:f.field||ri(12,16),wfa:!f.hcp,hcp:!!f.hcp,feature:true,overseas:true,order:9000+(f.dow??6)*100+oi});}
+      par:racePar(CONFIG.classes[f.c||'G1'].par+rg.strength,f,wk),age:f.age||null,minAge:f.minAge||null,sex:f.sex||null,round:!!f.round,dirt:!!f.dirt,night:!!f.night,field:f.field||ri(12,16),wfa:!f.hcp,hcp:!!f.hcp,saleGrad:f.saleGrad||null,feature:true,overseas:true,order:9000+(f.dow??6)*100+oi});}
   rndSrc=mulberry(hash(G.seed+':hi:'+season+':'+wk));let hi=0;
   STATES.forEach((st,si)=>{const plan=CONFIG.hiBM[st];if(!plan)return;const S=CONFIG.states[st];
     for(const dow of Object.keys(plan)){const m=metroM[st+':metro:'+dow];if(!m)continue;const {M,tr,gg}=m;
@@ -507,14 +507,14 @@ function genSale(sale){
   if(sale.type==='hit')return genHitSale(sale);
   const lots=[],heads=new Set(),top=topSiresOf();
   while(heads.size<headCount(sale))heads.add(Math.floor(rnd()*sale.lots));
-  for(let k=0;k<sale.lots;k++)lots.push(saleLot(sale,k,heads.has(k),top));
+  for(let k=0;k<sale.lots;k++)lots.push(lotExtras(sale,saleLot(sale,k,heads.has(k),top)));
   G.sale={...sale,season:G.season,lots,heads:1};
 }
 /* a yearling sale that opened before headline lots existed gets its stars added to the end of the catalogue */
 function addHeadlines(){
   const S=G.sale;if(!S||!['yearling','hit'].includes(S.type)||S.heads||S.season!==G.season||S.lots.some(l=>l.h.headline))return false;
   const cfg=CONFIG.sales.find(x=>x.id===S.id)||S,top=topSiresOf(),n=S.type==='hit'?hitStars(cfg):headCount(cfg),add=[];
-  for(let i=0;i<n;i++){const l=S.type==='hit'?hitLot(cfg,S.lots.length,true):saleLot(cfg,S.lots.length,true,top);S.lots.push(l);add.push(l);}
+  for(let i=0;i<n;i++){const l=S.type==='hit'?hitLot(cfg,S.lots.length,true):lotExtras(cfg,saleLot(cfg,S.lots.length,true,top));S.lots.push(l);add.push(l);}
   S.heads=1;
   news(`Late additions to the ${S.nm}: ${add.length} headline lot${add.length>1?'s':''} (lots ${add[0].lot}${add.length>1?`–${add[add.length-1].lot}`:''}), ${S.type==='hit'?'proven Group horses.':'by the best sires out of Group 1-winning mares.'}`);
   (G.toasts||(G.toasts=[])).push(`${add.length} headline lot${add.length>1?'s':''} added to the ${S.nm}.`);
@@ -528,8 +528,9 @@ function overseasRaces(){const out=[];for(const f of CONFIG.overseas){const nx=f
   cost:rg.flight*2+rg.qWeekly*(rg.preQ+rg.postQ)+rg.stable*2+Math.round(f.p*CONFIG.currencies[f.cur]*CONFIG.overseasMin.nomPct),prizeAud:Math.round(f.p*CONFIG.currencies[f.cur])});}return out;}
 function canGoOverseas(h,o){
   if(G.hk)return 'You train in Hong Kong: the big Sha Tin races are home races now';
-  if(!hasPerk('overseas'))return `Overseas invitations unlock at trainer level ${perkLv('overseas')}`;
-  if(h.rt<CONFIG.overseasMin.rating)return `Needs a rating of ${CONFIG.overseasMin.rating}+`;
+  if(o.saleGrad){if(h.saleGrad!==o.saleGrad&&!h.karakaOK)return `${saleName(o.saleGrad)} graduates only`;}   // a sale's own race needs no invitation, only a graduate
+  else{if(!hasPerk('overseas'))return `Overseas invitations unlock at trainer level ${perkLv('overseas')}`;
+    if(h.rt<CONFIG.overseasMin.rating)return `Needs a rating of ${CONFIG.overseasMin.rating}+`;}
   const ag=h.age+(o.next?1:0);   // a year older by a race next season
   if(o.age&&ag!==o.age)return `${o.age}YOs only`;
   if(o.minAge&&ag<o.minAge)return `${o.minAge}YOs and older only`;
