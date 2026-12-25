@@ -55,6 +55,7 @@ function famousWeekly(){
   if(G.famous.royalWin){won['His Majesty The King']=G.famous.royalWin;delete G.famous.royalWin;}
   for(const [name,F] of Object.entries(FAMOUS)){if(G.hk&&F.unlock!=='HK')continue;const st=G.famous[name]=G.famous[name]||{};   // while you're based in Hong Kong, only Hong Kong owners
     if(G.horses.some(h=>h.owner===name&&(h.trainer==='me'||h.trainer==='offer'))){st.had=now;continue;}   // with horses in the yard they send more when they're happy, like any owner
+    if(famousOut(name))continue;   // fell out: staying away
     if(F.unlock&&!(won[name]&&now-won[name]<=5))continue;   // only in the weeks after the win that unlocks them
     if(level()<F.lvl||G.rep<F.rep||!hasRoom()||(st.had&&now-st.had<26))continue;   // a season's break after their last horse leaves
     const sea=G.famous.sea=G.famous.sea&&G.famous.sea.s===G.season?G.famous.sea:{s:G.season,n:0};

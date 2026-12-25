@@ -27,7 +27,7 @@ function careerHtml(){
   ${career16Html()}
   ${tskHtml()}
   <h2 style="font-size:24px;margin:18px 0 8px">Perks</h2><div class="list">${PERKS.map(p=>`<div class="li ${li.L>=p.lv?'':'off'}"><div><div class="t">${esc(p.txt)}</div><div class="s">Level ${p.lv}</div></div>${li.L>=p.lv?'<span class="pill g">Unlocked</span>':`<span class="pill">Level ${p.lv}</span>`}</div>`).join('')}</div>
-  <h2 style="font-size:24px;margin:18px 0 8px">Goals</h2><div class="list">${GOALS.map(g=>{const d=G.goals[g.id];return `<div class="li ${d?'':'off'}"><div><div class="t">${d?'✓ ':''}${esc(g.nm)}</div><div class="s">${g.xp} XP${g.cash?` · ${moneyK(g.cash)} bonus`:''}${d?` · done week ${d.w}, ${d.s}/${String(d.s+1).slice(2)}`:''}</div></div>${d?'<span class="pill g">Done</span>':''}</div>`;}).join('')}</div>`;
+  <h2 style="font-size:24px;margin:18px 0 8px">Goals</h2><div class="list">${GOALS.map(g=>{const d=G.goals[g.id];return `<div class="li ${d?'':'off'}"><div><div class="t">${d?'✓ ':''}${esc(g.nm)}</div><div class="s">${g.xp} XP${g.cash?` · ${moneyK(g.cash)} bonus`:''}${d?` · done week ${d.w}, ${d.s}/${String(d.s+1).slice(2)}`:''}${g.prog&&!d?` · ${g.prog()}`:''}</div></div>${d?'<span class="pill g">Done</span>':''}</div>`;}).join('')}</div>`;
 }
 
 /* ---- stud ---- */

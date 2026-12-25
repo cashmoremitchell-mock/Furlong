@@ -75,7 +75,7 @@ function ownersWeekly(){
     mood(o.name,d,'raw');const m=G.ownerMood[o.name];
     if(G.brd&&o.name===brdOf(G.brd.k).nm)continue;   // the contract holds whatever the mood; they judge you at season's end
     if(m<T.leave){for(const h of o.hs){farewell(h,'moved');G.horses=G.horses.filter(x=>x!==h);G.noms=G.noms.filter(n=>n.hid!==h.id||G.done[n.rid]);}
-      news(`${o.name} has moved ${o.hs.length>1?'their horses':o.hs[0].name} to another stable.`);repAdj(-2,'Owners leaving');delete G.ownerMood[o.name];}
+      news(`${o.name} has moved ${o.hs.length>1?'their horses':o.hs[0].name} to another stable.`);repAdj(-2,'Owners leaving');delete G.ownerMood[o.name];famousFallout(o.name);}
     else if(m>85&&chance(.07*T.send)&&hasRoom()){const h=offerForm(genHorse({age:ri(2,4),talent:offerTalent('happy')+T.talent,loc:G.home,cond:45}));
       offerHorse(o.name,h,'happy');}
   }
@@ -107,7 +107,7 @@ function bookCover(m,sireId){const s=G.sires.find(x=>x.id===sireId);if(!s)return
   news(`${m.name} is booked to ${s.name}${fee?` (${moneyK(fee)})`:''}.`);}
 function genFoal(m,s){
   const mq=clamp((m.talent-45)/70),sh=s.horse||{};
-  const h=genHorse({sire:s,age:0,talent:clamp(46+s.q*24+mq*24+gauss()*9,36,132),status:'foal',loc:G.home,silks:G.silks,cond:10});
+  const h=genHorse({sire:s,age:0,talent:clamp(46+s.q*24+mq*24+gauss()*9+(hasEst('studfarm')?2:0),36,132),status:'foal',loc:G.home,silks:G.silks,cond:10});
   h.stam=clamp((s.stam+m.stam)/2+gauss()*.1);h.bestDist=Math.round((1000+h.stam*2000)/100)*100;h.es=clamp((s.es+m.es)/2+gauss()*.1);
   h.tof=clamp(((sh.tof??h.tof)+m.tof)/2+gauss()*.1);h.temper=clamp(((sh.temper??.35)+m.temper)/2+gauss()*.1);h.sound=clamp(((sh.sound??.68)+m.sound)/2+gauss()*.08);
   h.going=h.going.map((g,i)=>clamp(((sh.going?sh.going[i]:g)+m.going[i])/2+gauss()*.08));
@@ -122,8 +122,8 @@ function breedingRollover(){
 }
 function studWeekly(){
   const n=G.mares.length,f=G.horses.filter(h=>h.status==='foal').length;
-  if(n)book(`Broodmares (${n}): agistment`,-130*G.mares.reduce((a,m)=>a+(m.share??1),0)*CONFIG.states[G.home].costMult*DF().cost);
-  if(f)book(`Foals (${f}): agistment`,-90*G.horses.filter(h=>h.status==='foal').reduce((a,h)=>a+(h.share??1),0)*CONFIG.states[G.home].costMult*DF().cost);
+  if(n&&!hasEst('studfarm'))book(`Broodmares (${n}): agistment`,-130*G.mares.reduce((a,m)=>a+(m.share??1),0)*CONFIG.states[G.home].costMult*DF().cost);
+  if(f&&!hasEst('studfarm'))book(`Foals (${f}): agistment`,-90*G.horses.filter(h=>h.status==='foal').reduce((a,h)=>a+(h.share??1),0)*CONFIG.states[G.home].costMult*DF().cost);
   if(G.week===COVER.to)for(const id of G.studs||[]){const s=G.sires.find(x=>x.id===id);if(!s)continue;
     const books=Math.round(clamp(25+s.q*90+s.sw*6+s.win*.5,15,160));book(`Stud fees: ${s.name} (${books} mares${(s.share??1)<1?`, your ${Math.round(s.share*100)}%`:''})`,s.fee*books*.55*(s.share??1));news(`${s.name} covered ${books} outside mares this season.`);}
   if(G.week===COVER.from&&G.mares.length)news('The breeding season is open: book your mares to a stallion (More › Stud).');

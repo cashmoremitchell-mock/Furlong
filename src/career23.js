@@ -36,7 +36,7 @@ function famousGoalMet(name,w){   // a well-known owner's own goal: a bonus on t
   const b=GOAL_BONUS[w.k]||30000;book(`${name}: goal bonus`,b);repAdj(1,'Owner goals');news(`${name} pays a ${moneyK(b)} bonus for meeting their goal.`);}
 /* ---- race days ---- */
 function famousRun(h,r,k){   // every run of a well-known owner's horse in your yard
-  const F=FAMOUS[h.owner];if(!F)return;
+  const F=FAMOUS[h.owner];if(!F)return;famousRecord(h,r,k);
   if(h.members&&h.owner==='MyRacehorse'){
     if(k===0){h.mrhDry=0;const add=ri(40,180)*(STAKES.includes(r.cls)?4:1);
       news(`${h.members.toLocaleString('en-AU')} MyRacehorse members are celebrating ${h.name}'s win${STAKES.includes(r.cls)?` in ${theR(r.nm)}`:''}. ${add} more people bought a share this week.`);h.members+=add;}

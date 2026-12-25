@@ -24,6 +24,8 @@ Every push to `main` builds, checks and tests the game, then publishes `site/` t
 | `src/config.js` | Tracks, race programme, prize money, classes and costs |
 | `src/career19.js` | The Group and Listed programme from Racing Australia's 2026/27 list: registered race names, dates, conditions and weights, with Moonee Valley's races at the Valley |
 | `src/career20.js` | Real track sizes and layouts for 28 more tracks, and Canberra, Albury, Wagga Wagga, Grafton and Oakbank as full tracks |
+| `src/career24.js` | Estates for rich careers, four more Ellerslie Group 1s, big owners' horses in rival stables, legacy goals, Owner of the Year, the owners' record, falling out, the big breeders at the barn |
+| `src/ui20.js` | Estate page, legacy honours, the owners' record, news tabs, the week in brief |
 | `src/career23.js` | Well-known owners' goals (through owner wishes) and bonuses, MyRacehorse members on race days, famous bidders at the sales, support races for small feature meetings |
 | `src/ui19.js` | The well-known owners page, owners in race calls, the yard and the presentation, backup files |
 | `src/career22.js` | Only the real breeding operations (Godolphin, Coolmore, Yulong); moves old saves off the fictional ones |

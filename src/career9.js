@@ -164,7 +164,7 @@ function seasonAwards(s){
   const happy=ownersList().filter(o=>o.mood>=80).length;
   return {hoty:top&&top.prize?{name:top.h.name,prize:top.prize,w:top.w,s:top.s}:null,best:best?{name:best.h.name,nm:best.x.nm,prize:best.x.prize}:null,
     cup:cup?{name:cup.h.name,nm:cup.x.nm}:null,imp,jock:jk&&jk[1][1]?{name:(G.agg.jn||{})[jk[0]]||'Your jockey',w:jk[1][1],s:jk[1][0]}:null,happy,
-    trophies:(G.trophies||[]).filter(t=>t.s===s).length};
+    trophies:(G.trophies||[]).filter(t=>t.s===s).length,ooty:ownerOfYear(runs)};
 }
 
 /* ---- form for the race model: your horses' recent runs measured against today's race standard (rivals' form is generated the same way) ---- */

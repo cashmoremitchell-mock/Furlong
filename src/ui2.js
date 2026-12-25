@@ -122,7 +122,7 @@ function financeHtml(){
   ${block(`This week so far (week ${G.week})`,wk)}${G.ledger.slice(0,8).map(L=>block(`Week ${L.w}, ${L.s}/${String(L.s+1).slice(2)}`,L.items)).join('')}`;
 }
 function honoursHtml(){
-  return `${trophyHtml()}${highlightsHtml()}${carnHonoursHtml()}${seasonChartsHtml()}${hofHtml()}
+  return `${trophyHtml()}${legacyHtml()}${highlightsHtml()}${carnHonoursHtml()}${seasonChartsHtml()}${hofHtml()}${ownersRecHtml()}
   <h2 style="font-size:24px;margin:20px 0 8px">Seasons</h2>${G.awards.length?`<div class="list">${G.awards.map(a=>`<div class="li"><div><div class="t">${a.s}/${String(a.s+1).slice(2)}: ${a.wins} wins from ${a.starts} starts</div><div class="s">${G.home} premiership ${a.homePos?ordN(a.homePos-1):'—'} · national ${ordN(a.natPos-1)} · ${moneyK(a.prize)} prize money · champion trainer ${esc(a.champ)}</div></div></div>`).join('')}</div>`:'<div class="empty">Your first season is under way.</div>'}
   <div class="kpis" style="margin-top:16px"><div>${G.careerStats.w}-${G.careerStats.s}<small>Career wins-starts</small></div><div>${G.careerStats.g1}<small>Group 1s</small></div><div>${(G.trophies||[]).length}<small>Trophies</small></div></div>`;
 }

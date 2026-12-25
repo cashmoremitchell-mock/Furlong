@@ -561,16 +561,16 @@ function endWeek(){
     const raced=h.lastRun===nA;
     // trips
     if(h.trip){const t=h.trip,rg=CONFIG.regions[t.rg],gn=TG[t.rg+':'+t.depart]||1,gd=1-tripGroupDisc(gn),sh=gn>1?` (shared, ${gn} horses)`:'';
-      if(t.stage==='booked'&&wk>=t.depart){t.stage='pre';h.status='quarantine';hbook(h,`${h.name}: flight to ${rg.name}${sh}`,-Math.round(rg.flight*gd));news(`${h.name} enters pre-export quarantine for the ${t.race}.`);}
+      if(t.stage==='booked'&&wk>=t.depart){t.stage='pre';h.status='quarantine';hbook(h,`${h.name}: flight to ${rg.name}${sh}`,-Math.round(rg.flight*gd*estFly()));news(`${h.name} enters pre-export quarantine for the ${t.race}.`);}
       else if(t.stage==='pre'&&wk>=t.wk-1){t.stage='abroad';h.status='training';h.loc='OS:'+t.rg;h.fatigue=clamp(h.fatigue+travelFatigue(h,2));news(`${h.name} has landed in ${rg.name}.`);}
-      else if(t.stage==='abroad'&&wk>=t.wk){t.stage='return';h.status='quarantine';hbook(h,`${h.name}: flight home from ${rg.name}${sh}`,-Math.round(rg.flight*gd));}
+      else if(t.stage==='abroad'&&wk>=t.wk){t.stage='return';h.status='quarantine';hbook(h,`${h.name}: flight home from ${rg.name}${sh}`,-Math.round(rg.flight*gd*estFly()));}
       else if(t.stage==='return'&&wk>=t.back-1){h.status='training';h.loc=G.home;h.trip=null;news(`${h.name} is out of quarantine and back in the stable.`);}
       if(t.stage==='pre'||t.stage==='return')hbook(h,`${h.name}: quarantine${sh}`,-Math.round(rg.qWeekly*gd));
       if(t.stage==='abroad')hbook(h,`${h.name}: stabling in ${rg.name}${sh}`,-Math.round(rg.stable*gd));
     }
     // injuries (an unanswered vet call defaults to rest)
     if(h.injury&&h.injury.decide&&h.trainer==='me')vetChoose(h,'rest');
-    if(h.injury){h.injury.weeks--;h.injWk=(h.injWk||0)+1;h.cond=Math.max(15,h.cond-6);h.load=Math.max(0,(h.load||0)-30);if(h.injury.weeks<=0){news(`${h.name} has recovered from ${h.injury.type}.`);h.injury=null;h.status='training';h.training='easy';h.brk=null;if(h.injWk>=6){h.load=0;h.prep=0;if(h.rec.s)h.xPending=true;}h.injWk=0;}}
+    if(h.injury){h.injury.weeks-=estInjStep(h);h.injWk=(h.injWk||0)+1;h.cond=Math.max(15,h.cond-6);h.load=Math.max(0,(h.load||0)-30);if(h.injury.weeks<=0){news(`${h.name} has recovered from ${h.injury.type}.`);h.injury=null;h.status='training';h.training='easy';h.brk=null;if(h.injWk>=6){h.load=0;h.prep=0;if(h.rec.s)h.xPending=true;}h.injWk=0;}}
     // breaking in → spelling → training
     if(h.status==='breaking'){h.breakWeeks=(h.breakWeeks??12)-1;if(h.breakWeeks<=0){startBreak(h,'spell',8);news(`${h.name} has been broken in and is out for a spell.`);}}
     if(h.status==='spelling'&&!h.brk&&!BRK[h.training]){if(h.age>=2)h.status='training';}
@@ -639,6 +639,7 @@ function seasonEnd(){
   let rb=0;if(homeChamp&&homeChamp.key==='me')rb+=3;if(nat[0]&&nat[0].key==='me')rb+=5;if(hoty&&hoty.sc&&hoty.h.trainer==='me')rb+=3;if(rb){repAdj(rb,'Season awards',true);G.awards[0].rep=rb;addXp(rb*80);}
   G.lastAwards=G.awards[0];
   if(tables[G.home][0]&&tables[G.home][0].key==='me'&&tables[G.home][0].w>0)(G.flags=G.flags||{}).premWin=1;
+  legacySeasonEnd(tables,s);
   for(const h of G.horses){h.age++;if(h.age>=4){if(h.sex==='C')h.sex='H';if(h.sex==='F')h.sex='M';}}
   for(const h of G.elite){h.age++;if(h.age>=4){if(h.sex==='C')h.sex='H';if(h.sex==='F')h.sex='M';}}
   G.elite=G.elite.filter(h=>!(h.age>=8||(h.age>=6&&chance(.35))));
@@ -761,4 +762,4 @@ function condLine(h){
   return 'Needs plenty of work before it races.';
 }
 
-function weeklyExtras(){G.flags=G.flags||{};real17();weekly16();ffWeekly();wrWeekly();weekly13();bigRaceWeek();slotsWeekly();ownersWeekly();famousWeekly();wishesWeekly();offersWeekly();importsWeekly();studWeekly();jockeyWeekly();stewWeekly();jSeason();carnWeekly();facWeekly();checkGoals();}
+function weeklyExtras(){G.flags=G.flags||{};real17();weekly16();ffWeekly();wrWeekly();weekly13();bigRaceWeek();slotsWeekly();ownersWeekly();famousWeekly();weekly24();wishesWeekly();offersWeekly();importsWeekly();studWeekly();jockeyWeekly();stewWeekly();jSeason();carnWeekly();facWeekly();checkGoals();}

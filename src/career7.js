@@ -9,8 +9,8 @@ const FACILITIES={
 };
 const hasFac=(k,h)=>!!(G.fac&&G.fac[k])&&(!h||h.loc===G.home);
 function facCostMult(h,k){if(k==='swim'&&hasFac('pool',h))return 0;if(k==='beach'&&hasFac('beach',h))return .33;return 1;}
-function facCondBonus(h,k){let b=0;if(k==='swim'&&hasFac('pool',h))b+=1;if((k==='gallop'||k==='hard')&&hasFac('hill',h))b+=2;return b;}
-function facRisk(h,k){let m=1;if(hasFac('walker',h))m*=.88;if((k==='gallop'||k==='hard')&&hasFac('hill',h))m*=.85;return m;}
+function facCondBonus(h,k){let b=0;if(k==='swim'&&hasFac('pool',h))b+=1;if((k==='gallop'||k==='hard')&&hasFac('hill',h))b+=2;if((k==='gallop'||k==='hard')&&hasEst('track',h))b+=1;return b;}
+function facRisk(h,k){let m=1;if(hasFac('walker',h))m*=.88;if((k==='gallop'||k==='hard')&&hasFac('hill',h))m*=.85;if((k==='gallop'||k==='hard')&&hasEst('track',h))m*=.85;return m;}
 function facFresh(h,k){let f=0;if(hasFac('walker',h))f+=.03;if(hasFac('pool',h))f+=.02;if(k==='beach'&&hasFac('beach',h))f+=.04;if(k==='swim'&&hasFac('pool',h))f+=.03;return f;}
 function buyFacility(k){const F=FACILITIES[k];if(!F||hasFac(k))return 'Already built.';if(level()<F.lv)return `Needs trainer level ${F.lv}.`;if(G.money<F.cost)return 'Not enough money.';
   book(`Built: ${F.nm}`,-F.cost);(G.fac=G.fac||{})[k]=true;news(`${G.stable} has a new ${F.nm.toLowerCase()} at the home stable.`);addXp(40);return null;}

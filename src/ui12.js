@@ -60,6 +60,7 @@ function awardsBody(a){const S=a.stable||{};const aw=[];
   if(S.best)aw.push(['Win of the season',`${esc(S.best.name)} in the ${esc(S.best.nm)} (${moneyK(S.best.prize)})`,true]);
   if(S.cup)aw.push(['Cup of the season',`${esc(S.cup.name)}, ${esc(S.cup.nm)}`,true]);
   if(S.imp)aw.push(['Most improved',`${esc(S.imp.name)}: rated ${S.imp.from} → ${S.imp.to}`,true]);
+  if(S.ooty)aw.push(['Owner of the Year',`${esc(S.ooty.name)}: ${S.ooty.w} win${S.ooty.w===1?'':'s'}, ${moneyK(S.ooty.prize)}`,true]);
   if(S.jock)aw.push(['Stable jockey of the year',`${esc(S.jock.name)}: ${S.jock.w} win${S.jock.w===1?'':'s'} from ${S.jock.s} rides`,true]);
   return `<div class="aw">${aw.map(([t,v,m])=>`<div class="awi${m?' me':''}"><span>${t}</span><b>${v}</b></div>`).join('')}</div>
   ${S.happy||S.trophies?`<p class="note">${S.trophies?`${S.trophies} troph${S.trophies===1?'y':'ies'} for the cabinet. `:''}${S.happy?`${S.happy} delighted owner${S.happy===1?'':'s'}.`:''}${a.rep?` Reputation +${a.rep} from the awards.`:''}</p>`:''}`;}

@@ -5,7 +5,7 @@ function facilitiesHtml(){
   <p class="note" style="margin:0 0 10px">Built at your home stable in ${esc(G.home)}, so they help the horses stabled there.${owned.length?` Upkeep ${moneyK(up)} a week.`:''}</p>
   <div class="facs">${Object.entries(FACILITIES).map(([k,F])=>{const have=hasFac(k),lock=level()<F.lv;
     return `<div class="fac ${have?'have':''}">${facIcon(k)}<div class="fb"><b>${F.nm}</b><p>${F.note}</p><div class="s">${have?'<span class="good">Built</span>':`${moneyK(F.cost)} to build`} · ${moneyK(F.upkeep)}/wk upkeep</div></div>
-    ${have?'':lock?`<span class="note">Level ${F.lv}</span>`:`<button class="btn sm ${G.money>=F.cost?'pri':''}" data-act="buildFac" data-v="${k}" ${G.money>=F.cost?'':'disabled'}>Build</button>`}</div>`;}).join('')}</div>`;
+    ${have?'':lock?`<span class="note">Level ${F.lv}</span>`:`<button class="btn sm ${G.money>=F.cost?'pri':''}" data-act="buildFac" data-v="${k}" ${G.money>=F.cost?'':'disabled'}>Build</button>`}</div>`;}).join('')}</div>${estatesHtml()}`;
 }
 function facIcon(k){
   const p={walker:'<circle cx="24" cy="24" r="14" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 10v28M10 24h28" stroke="currentColor" stroke-width="2.5"/><circle cx="24" cy="24" r="3" fill="currentColor"/>',
