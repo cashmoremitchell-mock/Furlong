@@ -29,9 +29,10 @@ async function cloudSave(s,m){
   const sl=m.slot,cm=(UI.cloudMeta||{})[sl];
   if(cm&&saveProg(cm)>saveProg(m)&&!(UI.rollback&&UI.rollback[sl])){if(!UI.aheadWarned){UI.aheadWarned=true;toast(`Saved on this device only: your Claude account has ${cm.stable} further on (${saveWhen(cm)}).`);}return;}
   cloudBusy=true;
-  try{const n=Math.ceil(s.length/180000),ts=Date.now(),px=cloudPrefix(sl),bank=cm&&cm.bank!=='b'?'b':(cm?'a':'b');
+  try{const raw=s.length,z=await packZ(s);if(z)s=z;   // packed saves are about a seventh of the size: one piece instead of seven
+    const n=Math.ceil(s.length/180000),ts=Date.now(),px=cloudPrefix(sl),bank=cm&&cm.bank!=='b'?'b':(cm?'a':'b');
     for(let k=0;k<n;k++)await dbApi.doc(`data/users/${userId}/${bankName(px,bank,k)}`).set({c:s.slice(k*180000,(k+1)*180000)});
-    const meta={n,ts,bank,len:s.length,week:m.week,season:m.season,stable:m.stable,prev:cm&&cm.n?{n:cm.n,bank:cm.bank||'a',len:cm.len||0}:null};
+    const meta={n,ts,bank,len:s.length,z:z?1:0,raw,week:m.week,season:m.season,stable:m.stable,prev:cm&&cm.n?{n:cm.n,bank:cm.bank||'a',len:cm.len||0,z:cm.z||0}:null};
     await dbApi.doc(`data/users/${userId}/${px}savemeta`).set(meta);UI.cloudMeta=UI.cloudMeta||{};UI.cloudMeta[sl]=meta;
   }catch(e){console.error('Account save failed',e);}
   cloudBusy=false;
@@ -39,17 +40,17 @@ async function cloudSave(s,m){
 }
 async function cloudLoad(slot){
   if(!dbApi||!userId)return null;const px=cloudPrefix(slot);
-  const read=async(n,bank,len)=>{let s='';for(let k=0;k<n;k++){const d=await dbApi.doc(`data/users/${userId}/${bankName(px,bank,k)}`).get();if(!d.exists)return null;s+=d.data().c;}
-    if(len&&s.length!==len)return null;try{JSON.parse(s);}catch(e){return null;}return s;};   // only a whole, readable save counts
+  const read=async(n,bank,len,z)=>{let s='';for(let k=0;k<n;k++){const d=await dbApi.doc(`data/users/${userId}/${bankName(px,bank,k)}`).get();if(!d.exists)return null;s+=d.data().c;}
+    if(len&&s.length!==len)return null;if(z){s=await unpackZ(s);if(!s)return null;}try{JSON.parse(s);}catch(e){return null;}return s;};   // only a whole, readable save counts
   try{const m=await dbApi.doc(`data/users/${userId}/${px}savemeta`).get();if(!m.exists)return null;const md=m.data();if(!md||!md.n)return null;
-    let s=await read(md.n,md.bank||'a',md.len);if(s)return {s,meta:md};
-    if(md.prev){s=await read(md.prev.n,md.prev.bank,md.prev.len);if(s)return {s,meta:md,older:true};}   // the latest upload didn't finish: use the copy before it
+    let s=await read(md.n,md.bank||'a',md.len,md.z);if(s)return {s,meta:md};
+    if(md.prev){s=await read(md.prev.n,md.prev.bank,md.prev.len,md.prev.z);if(s)return {s,meta:md,older:true};}   // the latest upload didn't finish: use the copy before it
     return null;}catch(e){return null;}
 }
 function localSave(){try{const s=localStorage.getItem(slotKey(1));if(!s)return null;const g=JSON.parse(s);return g&&g.v?g:null;}catch(e){return null;}}
 function loadGame(g){G=migrate(g);
   const safe=(nm,f)=>{try{return f();}catch(e){console.error('Load step '+nm+' failed',e);UI.loadErr=(UI.loadErr||[]).concat(`${nm}: ${e&&e.message||e}`);return false;}};   // a problem in one step never stops a save opening
-  UI.loadErr=null;safe('names',fixRunnerNames);const n26=safe('nm26',names26Load);safe('grp19',grp19Load);   // renamed races first, before anything syncs this week's card
+  UI.loadErr=null;safe('names',fixRunnerNames);const n26=safe('nm26',names26Load);safe('miles',miles27Load);safe('grp19',grp19Load);   // renamed races first, before anything syncs this week's card
   safe('benchmarks',addHiBM);safe('apprentices',addApprentices);safe('journeymen',addJourneymen);safe('world',renameWorld);safe('targets',remapTargets);G.weekLog=G.weekLog||[];
   const once=n26|safe('updates',oneOffs)|safe('features',addNewFeatures)|safe('wishes',cleanWishes)|safe('slots',slotTrim)|safe('gear',autoGearAll)|safe('rankings',wrSeed)|safe('stars',intlInit)|safe('stables',addSmallStables)|safe('real17',real17)|safe('grp19s',grp19Done)|safe('brd22',brdRealLoad)|safe('fam24',famous24Load)|safe('prem',premRescale)|safe('jprem',jPremSeed)|safe('look',lookInit)|safe('base16',load16)|safe('wn16',whatsNewCheck);UI.rd={};UI.tab='home';UI.view=null;stopDemo();
   try{render();}catch(e){console.error('Render after load failed',e);UI.loadErr=(UI.loadErr||[]).concat(`screen: ${e&&e.message||e}`);UI.tab='more';UI.more='career';try{render();}catch(e2){}}

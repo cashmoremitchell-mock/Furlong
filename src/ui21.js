@@ -5,7 +5,7 @@ function g1ListHtml(){
   const fs=[];const seen=new Set();for(const f of CONFIG.features){if(f.c!=='G1'||!STATES.includes(f.st)||seen.has(f.nm))continue;seen.add(f.nm);fs.push(f);}
   fs.sort((a,b)=>((a.wk-G.week+52)%52)-((b.wk-G.week+52)%52));
   const left=fs.filter(f=>!won[f.nm]),done=fs.filter(f=>won[f.nm]),show=UI.g1All?fs:left;
-  const row=f=>{const n=won[f.nm]||0,a=(f.wk-G.week+52)%52;return `<div class="li${n?'':' '}"><div><div class="t">${n?'<span class="gold">✓</span> ':''}${esc(f.nm)}</div><div class="s">${esc(f.tr)} · ${f.st} · ${f.d}m${(c=>c?' · '+esc(c):'')(condShort({...f,cls:f.c}))}${n?` · won ${n>1?n+' times':'once'}`:''}<br>${a===0?'This week':a===1?'Next week':`In ${a} weeks`}, ${fmtDate(weekDate(a+G.week>52?G.season+1:G.season,((f.wk-1)%52)+1))}</div></div></div>`;};
+  const row=f=>{const n=won[f.nm]||0,a=(f.wk-G.week+52)%52;return `<div class="li" style="grid-template-columns:1fr auto;align-items:center"><div><div class="t">${n?'<span class="gold">✓</span> ':''}${esc(f.nm)}</div><div class="s">${esc(f.tr)} · ${f.st} · ${f.d}m${(c=>c?' · '+esc(c):'')(condShort({...f,cls:f.c}))}${n?` · won ${n>1?n+' times':'once'}`:''}<br>${a===0?'This week':a===1?'Next week':`In ${a} weeks`}, ${fmtDate(weekDate(a+G.week>52?G.season+1:G.season,((f.wk-1)%52)+1))}</div></div><button class="btn sm" data-act="g1Plan" data-v="${esc(f.nm)}">Plan it</button></div>`;};
   return `<p class="note" style="margin-top:0">You've won <b>${done.length} of ${fs.length}</b> Australian Group 1s. Winning every one is a legacy honour. The calendar can also show only the Group 1s you haven't won.</p>
   <div class="seg" style="margin-bottom:10px"><button aria-pressed="${!UI.g1All}" data-act="g1All" data-v="">Not won yet (${left.length})</button><button aria-pressed="${!!UI.g1All}" data-act="g1All" data-v="1">All (${fs.length})</button></div>
   <div class="list">${show.map(row).join('')||'<div class="empty">You\u2019ve won every Australian Group 1.</div>'}</div>`;
@@ -17,7 +17,7 @@ function sgHomeHtml(){
   const ops=sgOptions(),pk=UI.sgPick||[];
   return `<section class="sec"><h2>Pick three season goals</h2><p class="note" style="margin:0 0 8px">Each goal you meet this season pays ${moneyK(sgReward())}, plus reputation and XP. The awards night scores how you went.</p>
   <div class="list">${ops.map(o=>{const on=pk.includes(o.k);return `<button class="li click" data-act="sgPick" data-v="${o.k}" style="text-align:left;${on?'border-color:var(--gold)':''}"><div><div class="t">${on?'<span class="gold">●</span> ':'○ '}${esc(SG_DEF[o.k].t(o))}</div></div></button>`;}).join('')}</div>
-  <div class="row" style="margin-top:8px"><button class="btn pri" data-act="sgSet" ${pk.length===3?'':'disabled'}>Set these goals (${pk.length} of 3)</button></div></section>`;
+  <div class="row" style="margin-top:8px"><button class="btn pri" data-act="sgSet" ${pk.length===3?'':'disabled'}>Set these goals (${pk.length} of 3)</button><button class="btn" data-act="sgAuto">Let the assistant pick</button></div></section>`;
 }
 /* ---- rivalries ---- */
 function rivalryHtml(){

@@ -428,7 +428,7 @@ function applyResult(r,field,res){
     if(e.mine){
       reveal(h,'tal',.18);reveal(h,'es',.12);reveal(h,'temper',.08);reveal(h,'tof',.1);reveal(h,'going',.1);reveal(h,'dir',.15);reveal(h,'stam',.08);reveal(h,'sound',.05);
       h.cond=Math.min(100,h.cond+4);if(h.target&&h.target.rid===r.id){if(h.campaign)advanceCampaign(h,{pos:k+1,n});else{h.target=null;if(h.plan==='target')h.plan='auto';}}
-      const myCut=prize*(CONFIG.trainerPct+(1-CONFIG.trainerPct-CONFIG.jockeyPct)*h.share);
+      const myCut=prize*(CONFIG.trainerPct+(1-CONFIG.trainerPct-CONFIG.jockeyPct)*h.share)*econPrize();
       const fee=CONFIG.jockeyFee*h.share;
       if(myCut&&r.slot){const dl=slotDealFor(h,r);if(dl){const cut=Math.round(myCut*dl.hold);hbook(h,`${h.name}: ${dl.who}'s ${Math.round(dl.hold*100)}% slot share`,-cut);}}
       if(myCut)hbook(h,`${h.name}: ${ordN(k)} in ${r.nm} (trainer's 10%${h.share>0?` + your ${Math.round(h.share*100)}% share`:''})`,myCut);
@@ -615,12 +615,12 @@ function endWeek(){
   if(G.sale&&G.sale.wk===wk){consignClose(G.sale);for(const l of G.sale.lots)if(l.state==='open'){l.state=chance(.85)?'sold':'passed';l.sold=Math.round(l.value*(.8+rnd()*.5)/1000)*1000;}G.sale=null;}
   weeklyExtras();
   autoGearAll();
-  G.ledger.unshift({s:G.season,w:wk,items:G.weekLog});G.ledger=G.ledger.slice(0,30);G.weekLog=[];
+  G.ledger.unshift({s:G.season,w:wk,items:G.weekLog});G.ledger=G.ledger.slice(0,12);G.weekLog=[];
   // next week
   G.week++;
   if(G.week>52)seasonEnd();
   const sale=CONFIG.sales.find(s=>s.wk===G.week);if(sale)genSale(sale);
-  genCard();
+  genCard();try{bigDayPreview();}catch(e){}
   G.phase='plan';
 }
 function injure(h){const r=rnd(),vet=staffSkill('vet');
@@ -764,4 +764,4 @@ function condLine(h){
   return 'Needs plenty of work before it races.';
 }
 
-function weeklyExtras(){G.flags=G.flags||{};real17();weekly16();ffWeekly();wrWeekly();weekly13();bigRaceWeek();slotsWeekly();ownersWeekly();famousWeekly();weekly24();weekly25();wishesWeekly();offersWeekly();importsWeekly();studWeekly();jockeyWeekly();stewWeekly();jSeason();carnWeekly();facWeekly();checkGoals();}
+function weeklyExtras(){G.flags=G.flags||{};real17();weekly16();ffWeekly();wrWeekly();weekly13();bigRaceWeek();slotsWeekly();ownersWeekly();famousWeekly();weekly24();weekly25();weekly27();wishesWeekly();offersWeekly();importsWeekly();studWeekly();jockeyWeekly();stewWeekly();jSeason();carnWeekly();facWeekly();checkGoals();}

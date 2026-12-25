@@ -115,7 +115,7 @@ const ACT={
     const why=acceptOffer(d.v);if(why){toast(why+'. Sell or retire a horse first.');return;}mood(o.name,-10);news(`${o.name} agreed to full fees for ${o.h.name}, grudgingly.`);saveGame();render();toast('Full fees agreed.');},
   offerYes:d=>{const o=(G.offers||[]).find(x=>x.id===d.v);if(o&&FAMOUS[o.name])o.h.feeCut=.2;const why=acceptOffer(d.v);if(why){toast(why+'. Sell or retire a horse first.');return;}if(UI.view==='offer'&&o){UI.view='horse';UI.hid=o.h.id;}saveGame();render();window.scrollTo(0,0);toast('Welcome to the stable.');},
   offerNo:d=>{declineOffer(d.v);if(UI.view==='offer')UI.view=null;saveGame();render();},
-  ownerOffers:d=>{G.ownerOffers=d.v;if(d.v==='off')for(const o of [...(G.offers||[])])declineOffer(o.id);saveGame();render();toast(d.v==='off'?'Owners won\'t offer you horses.':'Owners will ask before sending you horses.');},
+  ownerOffers:d=>{G.ownerOffers=d.v;if(d.v==='off')for(const o of [...(G.offers||[])])declineOffer(o.id);saveGame();render();toast(d.v==='auto'?'Your assistant will take good horses and pass on the rest.':d.v==='off'?'Owners won\'t offer you horses.':'Owners will ask before sending you horses.');},
   showDeep:()=>{UI.showDeep=!UI.showDeep;render();},
   brkCut:d=>{const h=hById(d.id);if(!h||!canCutBreak(h))return;endBreak(h,true);saveGame();render();toast(`${h.name} is back in work.`);},
   brkExt:d=>{const h=hById(d.id);if(!h||!h.brk)return;h.brk.left+=2;h.brk.total+=2;saveGame();render();},
@@ -194,6 +194,9 @@ const ACT={
   engineCheck:()=>engineCheck(),
   saveFile:()=>saveBackupFile(),
   g1All:d=>{UI.g1All=!!d.v;render();},
+  g1Plan:d=>g1PlanSheet(d.v),
+  sgAuto:()=>{UI.sgPick=sgAuto();render();toast('The assistant picked three. Set them, or tap to change.');},
+  econ:d=>{G.econ=d.v==='std'?undefined:d.v;saveGame();render();toast(`Money: ${ECON[d.v].nm}.`);},
   calG1:()=>{UI.calG1=!UI.calG1;render();},
   sgPick:d=>{const p=UI.sgPick||(UI.sgPick=[]);const i=p.indexOf(d.v);if(i>=0)p.splice(i,1);else if(p.length<3)p.push(d.v);else toast('Three goals at most: tap one to drop it first.');render();},
   sgSet:()=>{const e=sgSet(UI.sgPick||[]);if(e){toast(e);return;}UI.sgPick=[];saveGame();render();toast('Season goals set.');},
@@ -259,6 +262,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
 document.addEventListener('change',e=>{const t=e.target;const a=t.dataset&&t.dataset.act;
   if(a==='showAll'){UI.showAll=t.checked;render();}
   else if(a==='loadFile'){loadBackupFile(t);}
+  else if(a==='offerMin'){G.offerMin=+t.value;saveGame();}
   else if(a==='opt'){UI.opts[t.dataset.k]=t.checked;}
   else if(a==='rideIdx'){UI.rideIdx[UI.rid]=+t.dataset.i;}
   else if(a==='tags'&&RV){RV.tags=t.checked;}

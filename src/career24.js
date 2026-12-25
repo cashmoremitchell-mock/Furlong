@@ -53,7 +53,7 @@ const BARN=['Ingham family','Messara family','Gerry Harvey','Bob Peters','Te Aka
 function famousBarn(){
   if(G.week!==COVER.from)return;
   for(const id of G.studs||[]){const s=G.sires.find(x=>x.id===id);if(!s||s.q<.55||!chance(.5))continue;
-    const name=pick(BARN.filter(n=>!famousOut(n))),n=ri(2,5),fee=Math.round(s.fee*n*.55*(s.share??1));if(!name)continue;
+    const name=pick(BARN.filter(n=>!famousOut(n))),n=ri(2,5),fee=Math.round(s.fee*n*.55*(s.share??1)*econPrize());if(!name)continue;
     book(`Stud fees: ${n} mares from ${name} to ${s.name}`,fee);news(`${name} sends ${n} mares to ${s.name} (${moneyK(fee)} in fees for you).`);}}
 function famousYearling(){
   if(!G.sale||G.sale.type!=='yearling'||G.hk||G.brd||G.ownerOffers==='off')return;G.famous=G.famous||{};if(G.famous.yr===G.season||!hasRoom())return;

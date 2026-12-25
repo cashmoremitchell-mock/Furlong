@@ -2,7 +2,9 @@
 const DIFFS={easy:{nm:'Easy',money:1.3,prize:1.25,cost:.85,rival:-3,gift:1.5,inj:.7,note:'More money, softer rivals, fewer injuries'},
   normal:{nm:'Normal',money:1,prize:1,cost:1,rival:0,gift:1,inj:1,note:'The standard game'},
   hard:{nm:'Hard',money:.8,prize:.85,cost:1.15,rival:3,gift:.5,inj:1.3,note:'Tighter money, tougher rivals, more injuries'}};
-const DF=()=>DIFFS[(G&&G.diff)||'normal']||DIFFS.normal;
+const ECON={generous:{nm:'Generous',prize:1.25,cost:.85,note:'Bigger cheques, smaller bills'},std:{nm:'Standard',prize:1,cost:1,note:'The standard game'},tight:{nm:'Tight',prize:.6,cost:1.3,note:'Prize money and stud fees are harder to come by, and everything costs more'}};   // money only: separate from how hard the racing is
+let _dfK='',_dfV=null;
+const DF=()=>{const d=DIFFS[(G&&G.diff)||'normal']||DIFFS.normal,e=ECON[(G&&G.econ)||'std']||ECON.std;if(e===ECON.std)return d;const k=((G&&G.diff)||'normal')+'|'+G.econ;if(k!==_dfK){_dfK=k;_dfV={...d,cost:d.cost*e.cost};}return _dfV;};
 
 /* ---- trainer level ---- */
 const xpFor=L=>50*L*(L-1);
@@ -59,7 +61,7 @@ function onResult(r,field,res){
     if(h.owner&&h.share<1)ownerResultMood(h,r,k);
     field.forEach((e2,j)=>{if(!e2.h.elite)return;const pj=res.order.indexOf(j),key=h.id+'|'+e2.h.id,v=G.h2h[key]||(G.h2h[key]=[0,0]);v[k<pj?0:1]++;});
   });
-  rivalryResult(r,field,res);sgResult(r,field,res);
+  rivalryResult(r,field,res);sgResult(r,field,res);storyResult(r,field,res);
   checkGoals();
 }
 
@@ -126,7 +128,7 @@ function studWeekly(){
   if(n&&!hasEst('studfarm'))book(`Broodmares (${n}): agistment`,-130*G.mares.reduce((a,m)=>a+(m.share??1),0)*CONFIG.states[G.home].costMult*DF().cost);
   if(f&&!hasEst('studfarm'))book(`Foals (${f}): agistment`,-90*G.horses.filter(h=>h.status==='foal').reduce((a,h)=>a+(h.share??1),0)*CONFIG.states[G.home].costMult*DF().cost);
   if(G.week===COVER.to)for(const id of G.studs||[]){const s=G.sires.find(x=>x.id===id);if(!s)continue;
-    const books=Math.round(clamp(25+s.q*90+s.sw*6+s.win*.5,15,160));book(`Stud fees: ${s.name} (${books} mares${(s.share??1)<1?`, your ${Math.round(s.share*100)}%`:''})`,s.fee*books*.55*(s.share??1));news(`${s.name} covered ${books} outside mares this season.`);}
+    const books=Math.round(clamp(25+s.q*90+s.sw*6+s.win*.5,15,160));book(`Stud fees: ${s.name} (${books} mares${(s.share??1)<1?`, your ${Math.round(s.share*100)}%`:''})`,s.fee*books*.55*(s.share??1)*econPrize());news(`${s.name} covered ${books} outside mares this season.`);}
   if(G.week===COVER.from&&G.mares.length)news('The breeding season is open: book your mares to a stallion (More › Stud).');
 }
 
