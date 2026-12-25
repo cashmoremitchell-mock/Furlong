@@ -15,7 +15,16 @@ const chip=(s,n)=>`<span class="chip" style="background:${chipCss(s)}">${n==null
 let R3=null,horses3=[],RV=null;
 function rail(u){const p=railRaw(u);if(RV&&RV.dir==='clockwise'){p.x=-p.x;p.tx=-p.tx;p.nx=-p.nx;}return p;}
 const uOfD=d=>POSTU-RV.D+d;
-function texCanvas(w,h,fn){const cv=document.createElement('canvas');cv.width=w;cv.height=h;fn(cv.getContext('2d'),w,h);const t=new THREE.CanvasTexture(cv);t.anisotropy=4;return t;}
+/* Canvas textures remember how to draw themselves. iPhones can wipe off-screen canvases while the app is in the
+   background, and a wiped canvas uploads as black (all horses turned black, since they share one coat pattern).
+   So each one is redrawn when the game comes back to the front and whenever the 3D view recovers. */
+const CTEX=new Set();
+function texCanvas(w,h,fn){const cv=document.createElement('canvas');cv.width=w;cv.height=h;const ctx=cv.getContext('2d');fn(ctx,w,h);const t=new THREE.CanvasTexture(cv);t.anisotropy=4;
+  t.userData.redraw=()=>{try{ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,w,h);fn(ctx,w,h);t.needsUpdate=true;}catch(e){}};
+  const ref=typeof WeakRef==='function'?new WeakRef(t):{deref:()=>t};CTEX.add(ref);t.addEventListener('dispose',()=>CTEX.delete(ref));return t;}
+function redrawTextures(){for(const r of CTEX){const t=r.deref();if(!t){CTEX.delete(r);continue;}t.userData.redraw();}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)redrawTextures();});
+window.addEventListener('pageshow',e=>{if(e.persisted)redrawTextures();});
 function label(text,bg,fg,sx){const t=texCanvas(256,96,(g,w,h)=>{g.fillStyle=bg;g.fillRect(0,0,w,h);g.fillStyle=fg;g.font='700 64px "Saira Condensed",Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(text,w/2,h/2+3);});const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t}));s.scale.set(sx||3,(sx||3)*96/256,1);return s;}
 function loadScript(src){return new Promise(res=>{const s=document.createElement('script');s.src=src;s.onload=()=>res(true);s.onerror=()=>res(false);document.head.appendChild(s);});}
 async function loadThree(){for(const u of ['three.min.js','https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js','https://unpkg.com/three@0.149.0/build/three.min.js']){if(window.THREE)return;await loadScript(u);}}
@@ -25,6 +34,8 @@ function init3D(){
   const T=THREE;let renderer=null;
   for(const o of [{antialias:true,preserveDrawingBuffer:true},{preserveDrawingBuffer:true},{}]){try{renderer=new T.WebGLRenderer(o);break;}catch(e){}}
   if(!renderer)return 'webgl';
+  renderer.domElement.addEventListener('webglcontextlost',e=>e.preventDefault());   // let the browser give the 3D view back
+  renderer.domElement.addEventListener('webglcontextrestored',()=>redrawTextures());
   renderer.setPixelRatio(1);
   const scene=new T.Scene();scene.background=new T.Color('#a8c9e0');scene.fog=new T.Fog('#c4d7e3',320,1700);
   const cam=new T.PerspectiveCamera(30,16/9,.5,5000);
@@ -283,7 +294,8 @@ function makeHorse(r,i){
   anim(0,false);
   return {g,tag,anim,off:i*1.7};
 }
-function buildHorses(){clearGroup(R3.hg);horses3=RV.field.map((e,i)=>{const o=makeHorse({n:e.n,...e.h.silks,mine:e.mine,seed:hash(e.h.id)%8},i);R3.hg.add(o.g);return o;});}
+function buildHorses(){clearGroup(R3.hg);if(HG.ready){HG.coatTex.userData.redraw();HG.dappleTex.userData.redraw();}   // the shared coat pattern, fresh for every race
+  horses3=RV.field.map((e,i)=>{const o=makeHorse({n:e.n,...e.h.silks,mine:e.mine,seed:hash(e.h.id)%8},i);R3.hg.add(o.g);return o;});}
 
 /* ---- camera + scene ---- */
 let W3=1280,H3=720,OVTOP=0;
