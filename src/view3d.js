@@ -5,12 +5,13 @@ function silkShapes(g,x,y,w,h,pat){const k=w/64,q=h/64;for(const S of SILK_SHAPE
   if(S[0]==='r')g.rect(x+S[1]*k,y+S[2]*q,S[3]*k,S[4]*q);else if(S[0]==='c')g.ellipse(x+S[1]*k,y+S[2]*q,S[3]*k,S[3]*q,0,0,7);else{const P=S[1];g.moveTo(x+P[0]*k,y+P[1]*q);for(let i=2;i<P.length;i+=2)g.lineTo(x+P[i]*k,y+P[i+1]*q);g.closePath();}g.fill();}}
 function sleeveTex(r){return texCanvas(16,16,(c)=>{c.fillStyle=r.sl||r.c1;c.fillRect(0,0,16,16);c.fillStyle=r.sl2||r.c2;   // stripes run down the sleeve; checks are a grid
   if(r.slp==='twotone'){}
+  else if(r.slp==='seam'){c.fillRect(0,6,16,3);}   // one stripe the length of the sleeve
   else if(r.slp==='stars'){for(const [cx,cy] of [[4,4],[12,12]]){c.beginPath();for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,q=i%2?1.3:3;c.lineTo(cx+q*Math.cos(a),cy+q*Math.sin(a));}c.closePath();c.fill();}}   // stars on the sleeve
   else if(r.slp==='hoops'){for(let x=0;x<16;x+=8)c.fillRect(x,0,4,16);}   // bands round the sleeve (x runs along the arm)   // plain upper arm; the forearm gets its own colour
   else if(r.slp==='checks'){for(let y=0;y<4;y++)for(let x=0;x<4;x++)if((x+y)%2)c.fillRect(x*4,y*4,4,4);}
   else if(r.slp==='diamonds'){for(let j=0;j<2;j++)for(let i=0;i<5;i++){const x=4+j*8,y=i*4;c.beginPath();c.moveTo(x-4,y);c.lineTo(x,y-2);c.lineTo(x+4,y);c.lineTo(x,y+2);c.closePath();c.fill();}}   // harlequin diamonds, long way down the arm
   else if(r.slp==='chevrons'){for(const x0 of [6,11])for(let y=0;y<16;y++)c.fillRect(x0+Math.abs(y-7.5)*.3,y,2,1);}   // two chevrons round the sleeve
-  else for(let x=0;x<4;x++)c.fillRect(x*4,0,2,16);});}
+  else for(let y=0;y<4;y++)c.fillRect(0,y*4,16,2);});}   // stripes run down the sleeve (x is along the arm)
 function drawSilks(g,x,y,w,h,r){g.fillStyle=r.c1;g.fillRect(x,y,w,h);g.fillStyle=r.c2;silkShapes(g,x,y,w,h,r.pat);}
 // the same shapes as SVG, for shirt icons and chips
 function silkSvgShapes(pat,col){return (SILK_SHAPES[pat]||[]).map(S=>S[0]==='r'?`<rect x="${S[1]}" y="${S[2]}" width="${S[3]}" height="${S[4]}" fill="${col}"/>`:S[0]==='c'?`<circle cx="${S[1]}" cy="${S[2]}" r="${S[3]}" fill="${col}"/>`:`<polygon points="${S[1].join(' ')}" fill="${col}"/>`).join('');}
