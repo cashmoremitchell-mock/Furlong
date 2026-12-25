@@ -121,7 +121,7 @@ function hkOwnerName(){const r=rnd();if(r<.18)return `The ${pick(['Golden','Luck
 function hkSilks(name){const M=G.hkSilk=G.hkSilk||{};if(!M[name])M[name]=randSilks();return M[name];}
 function hkSetup(){
   const have=G.rivals.filter(x=>x.st==='OS:HK').length;for(let i=have;i<22;i++)G.rivals.push({id:'rHKx'+i,name:personName(),st:'OS:HK',str:clamp(.28+rnd()*.62),silks:randSilks()});
-  const J=G.jockeys['OS:HK']=G.jockeys['OS:HK']||[];for(let i=J.length;i<20;i++)J.push({id:'jHKx'+i,name:personName(),skill:+clamp(.9-i*.02-rnd()*.05,.5,.95).toFixed(2),st:'OS:HK'});}
+  const J=G.jockeys['OS:HK']=G.jockeys['OS:HK']||[];for(let i=J.length;i<20;i++)J.push({id:'jHKx'+i,name:personName(),skill:+clamp(.9-i*.02-rnd()*.05,.5,.95).toFixed(2),st:'OS:HK'});real17();}
 function hkWhy(h,r){
   if(!G.hk)return 'Hong Kong-trained horses only';if(regionOf(h.loc)!=='HK')return 'Not in Hong Kong';
   if(h.age<3)return 'Too young';if(r.age&&h.age!==r.age)return `${r.age}YOs only`;
@@ -210,7 +210,7 @@ function brdHorse(S,age){
   const h=genHorse({age,talent:brdTalent(),loc:G.home,cond:age===2?35:50,sire,q:.75});
   if(S.focus==='stay'){h.stam=clamp(h.stam+.12);h.bestDist=Math.round((1000+h.stam*2000)/100)*100;}if(S.focus==='speed'){h.stam=clamp(h.stam-.1);h.bestDist=Math.round((1000+h.stam*2000)/100)*100;}
   if(age>=3&&chance(.6))offerForm(h);else{h.rt=0;h.rec={s:0,w:0,p:0,t:0};h.form='';}
-  h.trainer='me';h.share=0;h.owner=S.nm;h.silks={...S.silks};h.temp=false;h.quirks=h.quirks||rollQuirks();h.brd=S.k;
+  h.trainer='me';h.share=0;h.owner=S.nm;h.silks=brdSilks(S);h.temp=false;h.quirks=h.quirks||rollQuirks();h.brd=S.k;
   if(age===2&&!h.rec.s)h.status='breaking';else h.status='training';
   for(const [k,v] of Object.entries({tal:.3,stam:.3,es:.25,sound:.25}))h.known[k]=Math.max(h.known[k]||0,v);
   G.horses.push(h);reserveName(h.name);return h;}
@@ -219,7 +219,7 @@ function brdMakeRoom(S){ // a delivery always comes in: the operation moves its 
     news(`${S.nm} moves ${out.name} out of the stable to make room.`);farewell(out,'moved');G.horses=G.horses.filter(x=>x!==out);}}
 function brdSend(n,why){const S=brdOf(G.brd.k),got=[];for(let i=0;i<n;i++){brdMakeRoom(S);const age=why==='draft'?2:pick([2,3,3,4]);got.push(brdHorse(S,age));}
   news(`${S.nm} sends ${got.map(h=>`${h.name} (${h.age}yo by ${sireOf(h).name})`).join(', ')}${why==='draft'?': the new crop of two-year-olds goes into work':''}. They're in the stable now.`);return got;}
-function brdBuyOut(h,S){const v=Math.round(valueOf(h)*(h.share||1));if(v)hbook(h,`${S.nm} buys ${h.name}`,v);h.share=0;h.owner=S.nm;h.silks={...S.silks};h.brd=S.k;return v;}
+function brdBuyOut(h,S){const v=Math.round(valueOf(h)*(h.share||1));if(v)hbook(h,`${S.nm} buys ${h.name}`,v);h.share=0;h.owner=S.nm;h.silks=brdSilks(S);h.brd=S.k;return v;}
 function brdAccept(){
   const o=G.brdOffer;if(!o||G.brd)return 'No offer to accept';const S=brdOf(o.k);
   G.brd={k:o.k,since:nowAbs(),s:G.season,ends:G.season+o.yrs,ret:o.ret,bonus:o.bonus,met:0,g1:0};G.brdOffer=null;

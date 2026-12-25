@@ -31,4 +31,4 @@ Every push to `main` builds, checks and tests the game, then publishes `site/` t
 | `web/` | App manifest, icons and offline cache for the website |
 | `tools/` | Checks, a test-only debug copy and a screen sweep |
 
-All people, stables, owners, breeders and slot holders in the game are fictional.
+Jockeys and rival trainers carry real names, and Godolphin, Coolmore and Yulong appear as breeding operations; their form and results in the game are simulated. Owners, slot holders and the other breeders are fictional.

@@ -2,10 +2,14 @@
 function silksSvg(s,size=56,cap){
   const id='sk'+Math.random().toString(36).slice(2,7),a=esc(s.c1),b=esc(s.c2),sl=s.sl?esc(s.sl):null,cp=esc(s.cp||s.c2);
   const body='M14 10 L24 6 Q32 11 40 6 L50 10 L60 22 L52 28 L48 24 L48 58 L16 58 L16 24 L12 28 L4 22 Z';
-  const arms=sl&&sl!==a?`<path d="M14 10 L4 22 L12 28 L16 24 L16 14 Z M50 10 L60 22 L52 28 L48 24 L48 14 Z" fill="${sl}"/>`:'';
+  const armL='M14 10 L4 22 L12 28 L16 24 L16 14 Z',armR='M50 10 L60 22 L52 28 L48 24 L48 14 Z';
+  let arms=sl&&sl!==a?`<path d="${armL} ${armR}" fill="${sl}"/>`:'',defs='';
+  if(s.slp){const c=esc(s.sl2||s.c2),ck=s.slp==='checks',pat=(pid,rot)=>`<pattern id="${pid}" width="${ck?6:4}" height="${ck?6:4}" patternUnits="userSpaceOnUse" patternTransform="rotate(${rot})">${ck?`<rect width="3" height="3" fill="${c}"/><rect x="3" y="3" width="3" height="3" fill="${c}"/>`:`<rect width="1.8" height="4" fill="${c}"/>`}</pattern>`;
+    defs+=pat(id+'L',28)+pat(id+'R',-28);arms+=`<path d="${armL}" fill="url(#${id}L)"/><path d="${armR}" fill="url(#${id}R)"/>`;}   // striped or checked sleeves
   const vb=cap?'0 -16 64 80':'0 0 64 64',h=cap?Math.round(size*80/64):size;
-  const capSvg=cap?`<path d="M21 4 Q21 -13 32 -13 Q43 -13 43 4 Z" fill="${cp}" stroke="#0008" stroke-width="1.3"/><path d="M41 1 Q50 1 54 4 L41 4 Z" fill="${cp}" stroke="#0008" stroke-width="1.1"/><circle cx="32" cy="-13" r="1.8" fill="${a}"/>`:'';
-  return `<svg class="silks" width="${size}" height="${h}" viewBox="${vb}" aria-hidden="true">${capSvg}<defs><clipPath id="${id}"><path d="${body}"/></clipPath></defs><g clip-path="url(#${id})"><rect x="0" y="0" width="64" height="64" fill="${a}"/>${silkSvgShapes(s.pat,b)}${arms}</g><path d="${body}" fill="none" stroke="#0008" stroke-width="1.5"/><path d="M24 6 Q32 15 40 6" fill="none" stroke="#0008" stroke-width="1.5"/></svg>`;
+  if(cap&&s.cpp==='stripes')defs+=`<pattern id="${id}C" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><rect width="2" height="4" fill="${esc(s.cp2||s.c2)}"/></pattern>`;
+  const capSvg=cap?`<path d="M21 4 Q21 -13 32 -13 Q43 -13 43 4 Z" fill="${cp}" stroke="#0008" stroke-width="1.3"/>${s.cpp==='stripes'?`<path d="M21 4 Q21 -13 32 -13 Q43 -13 43 4 Z" fill="url(#${id}C)"/>`:''}<path d="M41 1 Q50 1 54 4 L41 4 Z" fill="${cp}" stroke="#0008" stroke-width="1.1"/><circle cx="32" cy="-13" r="1.8" fill="${a}"/>`:'';
+  return `<svg class="silks" width="${size}" height="${h}" viewBox="${vb}" aria-hidden="true">${capSvg}<defs>${defs}<clipPath id="${id}"><path d="${body}"/></clipPath></defs><g clip-path="url(#${id})"><rect x="0" y="0" width="64" height="64" fill="${a}"/>${silkSvgShapes(s.pat,b)}${arms}</g><path d="${body}" fill="none" stroke="#0008" stroke-width="1.5"/><path d="M24 6 Q32 15 40 6" fill="none" stroke="#0008" stroke-width="1.5"/></svg>`;
 }
 const GSHORT={'Open Handicap':'Open','Benchmark 84':'BM84','Benchmark 82':'BM82','Benchmark 80':'BM80','Benchmark 68':'BM68','Benchmark 50':'BM50','Group 1':'G1','Group 2':'G2','Group 3':'G3','Listed':'L','Country Cup':'Cup','Class 1':'C1','Class 2':'C2','Class 3':'C3','Benchmark 88':'BM88','Benchmark 90':'BM90','Benchmark 94':'BM94','Benchmark 96':'BM96','Benchmark 100':'BM100','Benchmark 78':'BM78','Benchmark 72':'BM72','Benchmark 64':'BM64','Benchmark 58':'BM58','Benchmark 55':'BM55','Benchmark 75':'BM75','Maiden winner':'MDN+','Maiden':'MDN'};
 function typeOf(h){const s=statOf(h,STATS[3]);if(s.kn<.15)return 'Type unknown';const bd=tripOf(s.e.v);return bd<=1300?'Sprinter':bd<=1700?'Miler':bd<=2200?'Middle-distance':'Stayer';}

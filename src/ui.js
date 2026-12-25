@@ -50,7 +50,7 @@ function localSave(){try{const s=localStorage.getItem(slotKey(1));if(!s)return n
 function loadGame(g){G=migrate(g);
   const safe=(nm,f)=>{try{return f();}catch(e){console.error('Load step '+nm+' failed',e);UI.loadErr=(UI.loadErr||[]).concat(`${nm}: ${e&&e.message||e}`);return false;}};   // a problem in one step never stops a save opening
   UI.loadErr=null;safe('names',fixRunnerNames);safe('benchmarks',addHiBM);safe('apprentices',addApprentices);safe('journeymen',addJourneymen);safe('world',renameWorld);safe('targets',remapTargets);G.weekLog=G.weekLog||[];
-  const once=safe('updates',oneOffs)|safe('features',addNewFeatures)|safe('wishes',cleanWishes)|safe('slots',slotTrim)|safe('gear',autoGearAll)|safe('rankings',wrSeed)|safe('stars',intlInit)|safe('stables',addSmallStables)|safe('prem',premRescale)|safe('jprem',jPremSeed)|safe('look',lookInit)|safe('base16',load16)|safe('wn16',whatsNewCheck);UI.rd={};UI.tab='home';UI.view=null;stopDemo();
+  const once=safe('updates',oneOffs)|safe('features',addNewFeatures)|safe('wishes',cleanWishes)|safe('slots',slotTrim)|safe('gear',autoGearAll)|safe('rankings',wrSeed)|safe('stars',intlInit)|safe('stables',addSmallStables)|safe('real17',real17)|safe('prem',premRescale)|safe('jprem',jPremSeed)|safe('look',lookInit)|safe('base16',load16)|safe('wn16',whatsNewCheck);UI.rd={};UI.tab='home';UI.view=null;stopDemo();
   try{render();}catch(e){console.error('Render after load failed',e);UI.loadErr=(UI.loadErr||[]).concat(`screen: ${e&&e.message||e}`);UI.tab='more';UI.more='career';try{render();}catch(e2){}}
   if(once)saveGame();
   if(UI.loadErr)toast(`Loaded, but something needs a fix (${window.claude?'tell Claude':'please report it'}): ${UI.loadErr.join('; ').slice(0,160)}`);}
@@ -97,7 +97,7 @@ function startHtml(){
   ${silksEditor(s.silks,'start')}
   <h3 style="font-size:20px;margin:16px 0 8px">Save slot</h3><div class="seg">${SLOTS.map(n=>{const sv=slotSave(n)||(UI.cloudMeta&&UI.cloudMeta[n]);return `<button aria-pressed="${s.slot===n}" data-act="pickSlot" data-v="${n}">Slot ${n}${sv?' · in use':''}</button>`;}).join('')}</div>${taken?`<p class="note gold" style="margin:6px 0 0">This replaces ${esc(taken.stable)} in slot ${s.slot}.</p>`:''}
   <div class="row" style="margin-top:20px"><button class="btn pri" data-act="newGame" style="min-height:52px;font-size:18px;padding:0 28px">Start my stable</button></div>
-  <p class="note" style="margin-top:14px">Horses, rival trainers and jockeys are fictional. Prize money, fees, travel costs and quarantine times are placeholders.</p>
+  <p class="note" style="margin-top:14px">Horses, owners and slot holders are fictional. Jockeys and rival trainers carry real names, but their form and results here are simulated. Prize money, fees, travel costs and quarantine times are placeholders.</p>
   </div></section>`;
 }
 

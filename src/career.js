@@ -85,7 +85,7 @@ function newGame(o){
     season:CONFIG.startSeason,week:1,names:{},horses:[],staff:{foreman:null,rider:null,vet:null,agent:null,travel:null},
     ledger:[],news:[],noms:[],done:{},prem:{},premP:{},stats:{w:0,s:0,prize:0,g1:0},careerStats:{w:0,s:0,prize:0,g1:0},honours:[],trophies:[],hof:[],seasonHist:[],slot:o.slot||1,
     ownerReqs:[],market:[],sale:null,card:[],awards:[],phase:'plan',weekLog:[]};
-  G.sires=makeSires();G.rivals=makeRivals();addSmallStables();G.jockeys=makeJockeys();addApprentices();addJourneymen();G.nm2=1;
+  G.sires=makeSires();G.rivals=makeRivals();addSmallStables();G.jockeys=makeJockeys();addApprentices();addJourneymen();real17();G.nm2=1;
   // elite rivals (the stars you'll meet in stakes races)
   G.elite=[];
   for(const age of [2,2,3,3,4,5,6])for(let k=0;k<12;k++)G.elite.push(genElite(age));
@@ -326,7 +326,7 @@ function buildField(r,mine,preset){
   if(r.overseas&&!r.hkDom)for(const h of intlFor(r,out,Math.min(5,size-out.length-3)))out.push({h});   // the world's best turn up for the big races abroad
   {const st=r.intl?intlFor(r,out,r.intl):[];for(let k=0;k<(r.intl||0)&&out.length<size;k++)out.push({h:st[k]||intlRaider(r)});}
   let rv=G.rivals.filter(x=>x.st===r.st);if(r.rest){const sm=rv.filter(x=>x.small);if(sm.length)rv=sm;}
-  while(out.length<size){const t=wpick(rv.map(x=>[x,x.str*x.str+.05]));out.push({h:genRival(r,t)});}
+  while(out.length<size){const t=wpick(rv.map(x=>[x,rivalW(x)]));out.push({h:genRival(r,t)});}
   }
   if(r.slot){const s=slotOf(r);if(s&&s.lease){const c=out.filter(e=>!e.mine&&e.h.elite).sort((a,b)=>abilityOf(b.h)-abilityOf(a.h))[0]||out.find(e=>!e.mine);if(c){c.lease=true;c.flag='Your slot';}}}
   {const seen=new Set();for(const e of out){if(seen.has(e.h.name)&&e.h.temp){for(let k=0;k<20&&seen.has(e.h.name);k++)e.h.name=horseName(true);}seen.add(e.h.name);}} // no two runners alike in one field
@@ -759,4 +759,4 @@ function condLine(h){
   return 'Needs plenty of work before it races.';
 }
 
-function weeklyExtras(){G.flags=G.flags||{};weekly16();ffWeekly();wrWeekly();weekly13();bigRaceWeek();slotsWeekly();ownersWeekly();wishesWeekly();offersWeekly();importsWeekly();studWeekly();jockeyWeekly();stewWeekly();jSeason();carnWeekly();facWeekly();checkGoals();}
+function weeklyExtras(){G.flags=G.flags||{};real17();weekly16();ffWeekly();wrWeekly();weekly13();bigRaceWeek();slotsWeekly();ownersWeekly();wishesWeekly();offersWeekly();importsWeekly();studWeekly();jockeyWeekly();stewWeekly();jSeason();carnWeekly();facWeekly();checkGoals();}

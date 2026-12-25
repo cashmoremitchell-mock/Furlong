@@ -49,7 +49,7 @@ function hkCardHtml(){
   return `<h2 style="font-size:24px;margin:18px 0 8px">Hong Kong</h2>${out.join('')}`;
 }
 function brdCardHtml(){
-  const sil=S=>silksSvg(S.silks,40);let body='';
+  const sil=S=>`<span style="display:inline-flex;gap:2px">${(S.sets||[S.silks]).map(s=>silksSvg(s,S.sets?30:40)).join('')}</span>`;let body='';
   if(G.brd){const S=brdOf(G.brd.k),n=myHorses().filter(h=>h.owner===S.nm).length,yrs=G.brd.ends-G.season;
     body=`<div class="card brd"><div class="row" style="gap:12px">${sil(S)}<div style="flex:1"><b style="font-size:18px">Private trainer to ${esc(S.nm)}</b><div class="note">${esc(S.where)} · ${esc(S.boss)} · ${n} horses with you</div></div></div>
     <div class="kpis"><div>${moneyK(G.brd.ret)}<small>A season</small></div><div>${moneyK(G.brd.bonus)}<small>Per Group 1</small></div><div>${yrs}<small>Season${yrs===1?'':'s'} left</small></div><div>${G.brd.g1}<small>Group 1s for them</small></div></div>
@@ -60,8 +60,8 @@ function brdCardHtml(){
     <p class="note">${esc(S.blurb)} They want you as their private trainer for ${o.yrs} seasons: ${moneyK(o.ret)} a season plus ${moneyK(o.bonus)} for every Group 1. Each season's target: ${esc(S.goal.toLowerCase())}.</p>
     <p class="note">The catch: they're the only owner you train for. Other owners' horses leave, and ${esc(S.nm)} buys your own racehorses at valuation (they stay with you, in its colours). Six horses arrive at once; you must take every horse they send.</p>
     <div class="row"><button class="btn pri" data-act="brdAccept">Sign the contract</button><button class="btn" data-act="brdDecline">Decline</button></div></div>`;}
-  else body=`<div class="card dim"><p class="note" style="margin-top:0">Three elite breeding operations hire private trainers. Offers start at level ${perkLv('stud')} with a reputation of 80+${G.hk?', and not while you train in Hong Kong':''}. You're level ${level()}, reputation ${Math.round(G.rep)}.</p>
-    <div class="list">${BREEDERS.map(S=>`<div class="li"><div class="row" style="gap:10px;flex-wrap:nowrap">${silksSvg(S.silks,30)}<div><div class="t">${esc(S.nm)}</div><div class="s">${esc(S.where)} · ${esc(S.blurb)}</div></div></div></div>`).join('')}</div></div>`;
+  else body=`<div class="card dim"><p class="note" style="margin-top:0">${['','One','Two','Three','Four','Five','Six','Seven','Eight'][BREEDERS.length]||BREEDERS.length} elite breeding operations hire private trainers. Offers start at level ${perkLv('stud')} with a reputation of 80+${G.hk?', and not while you train in Hong Kong':''}. You're level ${level()}, reputation ${Math.round(G.rep)}.</p>
+    <div class="list">${BREEDERS.map(S=>`<div class="li"><div class="row" style="gap:10px;flex-wrap:nowrap"><span style="display:inline-flex;gap:1px;flex:none">${(S.sets||[S.silks]).map(s=>silksSvg(s,S.sets?22:30)).join('')}</span><div><div class="t">${esc(S.nm)}</div><div class="s">${esc(S.where)} · ${esc(S.blurb)}</div></div></div></div>`).join('')}</div></div>`;
   return `<h2 style="font-size:24px;margin:18px 0 8px">Breeding operations</h2>${body}`;
 }
 function career16Html(){return standingHtml()+baseCardHtml()+hkCardHtml()+brdCardHtml();}
@@ -172,6 +172,8 @@ function slotDealSheet(id){
 
 /* ---- help: how everything works, and what's new ---- */
 const WHATS_NEW=[
+  ['Real jockeys and trainers','Every jockey and rival stable now carries a real name, state by state: James McDonald, Craig Williams, Chris Waller, Ciaron Maher and the rest, plus Hong Kong and the riders and trainers abroad. Their form and results in your game are simulated.'],
+  ['Godolphin, Coolmore and Yulong','Three more breeding operations can hire you as their private trainer, each in its own colours. Coolmore horses race in any of its three sets.'],
   ['Tracks abroad rebuilt','ParisLongchamp, Leopardstown, Churchill Downs, Tokyo, Chukyo, Meydan and Ellerslie each have their real layout, stands and winning post. The Kentucky Derby is on dirt, rated Fast, Good, Muddy or Sloppy. The Breeders\u2019 Cup races are on the turf course inside it, and Meydan races under lights.'],
   ['Sandown, Cranbourne and Pakenham','Sandown has its egg shape, the lake in the infield, the blue arch over the post and its long stand. Cranbourne and Pakenham have their ringed winning post, the big screens and the flower wall, and their real sizes: Pakenham a big 2400m track with a 480m straight, Cranbourne 1700m with a 300m straight.'],
   ['The King Charles III Stakes trophy','A gold crown on a mirrored stand, with its own spot in the trophy cabinet. The race on Everest day at Royal Randwick is now worth $5 million.'],
@@ -198,7 +200,7 @@ function helpTopics(){
   ['owners','Owners, shares and breeding',`<ul><li>Most horses belong to <b>owners</b>: you earn training fees and 10% of the prize money. Keep them happy with runs, wins and their wishes, or they take their horses elsewhere.</li><li>Horses you own outright or in part pay you your share of prize money on top.</li><li><b>Breeding follows ownership.</b> Retire an owner's horse and it goes to their breeding, not yours. If you own part of a horse, you get that share of its foals and stud fees, and pay that share of the costs.</li></ul>`],
   ['travel','Travel and satellite stables',`<ul><li>Horses can travel interstate for races (float, ferry or flight). Long trips tire them.</li><li>A <b>satellite stable</b> (from level 6) gives you boxes in another state: ${moneyK(sat.setup)} to set up and ${moneyK(sat.weekly)} a week. Close one from More → Travel; horses there can come home or stay on temporary stabling.</li><li>Overseas trips (Royal Ascot, Hong Kong, the Arc and more) are booked from Travel once a horse is invited.</li></ul>`],
   ['hk','Hong Kong',`<p>From level 22, with an Elite reputation (75+), the Hong Kong Jockey Club may offer you a licence; you can also apply from the Career page.</p><ul><li>If you go, owners' horses stay in Australia with other trainers and your own racehorses are sold, except up to four you take with you. Your farm, mares and young stock stay at home.</li><li>Hong Kong owners send you horses. Racing is Wednesday nights at Happy Valley and weekends at Sha Tin, in Classes 5 to 1 by rating, plus the big races.</li><li>You can come back to Australia any time.</li></ul>`],
-  ['brd','Breeding operations',`<p>From level 30, with a reputation of 80+, one of three elite breeding operations may ask you to be its private trainer.</p><ul><li>You get a retainer every season and a bonus for every Group 1, with a target to meet each season.</li><li>The catch: they're your only owner. Other owners' horses leave, they buy your own racehorses (which stay with you in their colours), and you take every horse they send.</li><li>Miss the targets and they may not renew. Hand the contract back early and it costs you reputation.</li></ul>`],
+  ['brd','Breeding operations',`<p>From level 30, with a reputation of 80+, one of the elite breeding operations (Godolphin, Coolmore and Yulong among them) may ask you to be its private trainer.</p><ul><li>You get a retainer every season and a bonus for every Group 1, with a target to meet each season.</li><li>The catch: they're your only owner. Other owners' horses leave, they buy your own racehorses (which stay with you in their colours), and you take every horse they send.</li><li>Miss the targets and they may not renew. Hand the contract back early and it costs you reputation.</li></ul>`],
   ['silks','Your colours and look',`<p>Change your racing colours (body, pattern, pattern colour, sleeves and cap) and your trainer's look in More → Settings. New colours re-dress every horse running in your colours.</p>`]];
 }
 function helpHtml(){
@@ -207,11 +209,11 @@ function helpHtml(){
   <div class="helps">${helpTopics().map(([k,t,body])=>`<details class="help" ${open===k?'open':''}><summary>${esc(t)}</summary><div class="hbody">${body}</div></details>`).join('')}</div>`;
 }
 function whatsNewSheet(){
-  (G.flags=G.flags||{}).wn17=1;
+  (G.flags=G.flags||{}).wn18=1;
   openSheet(`${sheetHead("What's new in Furlong")}<ul class="wnl">${WHATS_NEW.map(([t,d])=>`<li><b>${esc(t)}.</b> ${esc(d)}</li>`).join('')}</ul>
   <div class="row" style="margin-top:10px"><button class="btn pri" data-act="close">Got it</button><button class="btn" data-act="helpGo">Open Help</button></div>`);
 }
-function whatsNewCheck(){if(G&&!(G.flags||{}).wn17&&(G.week>3||G.horses.length>4||(G.trophies||[]).length))setTimeout(()=>{if(!document.querySelector('#sheetHost .sheet'))whatsNewSheet();},900);else if(G){(G.flags=G.flags||{}).wn17=1;}return false;}
+function whatsNewCheck(){if(G&&!(G.flags||{}).wn18&&(G.week>3||G.horses.length>4||(G.trophies||[]).length))setTimeout(()=>{if(!document.querySelector('#sheetHost .sheet'))whatsNewSheet();},900);else if(G){(G.flags=G.flags||{}).wn18=1;}return false;}
 
 /* ---- overseas trip planner: how each horse fits the race (trip and grade) ---- */
 // trip fit on the race model's own curve (suitScore): the score falls off faster going further than going shorter

@@ -20,7 +20,7 @@ node test/career.js && node test/cups.js && node test/cards.js
 ## Rules he has set
 - Brand-neutral: no sponsor names or logos (betting, sales or car companies and the like) and no club crests or logos. Use "FURLONG" or track names instead.
 - Don't reproduce distinctive trophy designs exactly.
-- All slot holders, owners, breeders and other people are fictional. No photos of real people.
+- Jockeys and rival trainers use real names (lists in `src/career17.js`, from the 2025/26 premierships), and Godolphin, Coolmore and Yulong are real breeding operations in their own colours: Mitchell's call, December 2026. Slot holders, owners, the other breeders, staff and everyone else stay fictional. No photos of real people.
 - The game has its own name and colours (racing green, cream, silks orange), separate from Mock Sports.
 
 ## Never

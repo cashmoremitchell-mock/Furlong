@@ -1,4 +1,4 @@
-const fs=require('fs');const src=['config','engine','career','career2','career3','career4','career5','career6','career7','career8','career9','career10','career11','career12','career13','career14','career15','career16'].map(f=>fs.readFileSync(__dirname+'/../src/'+f+'.js','utf8')).join('\n');
+const fs=require('fs');const src=['config','engine','career','career2','career3','career4','career5','career6','career7','career8','career9','career10','career11','career12','career13','career14','career15','career16','career17'].map(f=>fs.readFileSync(__dirname+'/../src/'+f+'.js','utf8')).join('\n');
 const W=new Function(src+';return {trainingFor,autoTraining,newGame,endWeek,eligible,buildField,analyseRace,quickRace,applyResult,tipsFor,premTables,get G(){return G},bestJockey,genSale,acquire,valueOf,abilityOf,est,overseasRaces,canGoOverseas,bookTrip,tripInfo,packGame};')();
 const G0=W.newGame({state:'NSW',trainer:'Mitch',stable:'Mock Sports Racing',silks:{c1:'#111111',c2:'#d4a72c',pat:'hoops'}});
 let G=W.G;console.log('start money',G.money,'horses',G.horses.map(h=>h.name+' ab'+W.abilityOf(h).toFixed(0)+' rt'+h.rt));
