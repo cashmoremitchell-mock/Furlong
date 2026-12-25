@@ -81,7 +81,7 @@ const staffSkill=r=>{const s=G.staff[r];return s?CONFIG.staff[r].tiers[s.tier][1
 /* ---- new game ---- */
 function newGame(o){
   const S=CONFIG.states[o.state];
-  G={v:1,stamV:2,seed:Date.now(),diff:o.diff||'normal',xp:0,goals:{},mares:[],studs:[],ownerMood:{},h2h:{},flags:{},tut:o.tut??0,trainer:o.trainer||'You',stable:o.stable||'Paddock Lane Racing',silks:o.silks,home:o.state,sats:[],money:Math.round(S.startMoney*BASE_T[o.tier||'metro'].money*(DIFFS[o.diff||'normal']||DIFFS.normal).money),rep:BASE_T[o.tier||'metro'].rep,base:{st:o.state,tier:o.tier||'metro',tr:(S.tracks[o.tier||'metro']||[]).includes(o.track)?o.track:S.tracks[o.tier||'metro'][0]},
+  G={v:1,stamV:2,seed:Date.now(),diff:o.diff||'normal',xp:0,boxes:4,boxPeak:4,goals:{},mares:[],studs:[],ownerMood:{},h2h:{},flags:{},tut:o.tut??0,trainer:o.trainer||'You',stable:o.stable||'Paddock Lane Racing',silks:o.silks,home:o.state,sats:[],money:Math.round(S.startMoney*BASE_T[o.tier||'metro'].money*(DIFFS[o.diff||'normal']||DIFFS.normal).money),rep:BASE_T[o.tier||'metro'].rep,base:{st:o.state,tier:o.tier||'metro',tr:(S.tracks[o.tier||'metro']||[]).includes(o.track)?o.track:S.tracks[o.tier||'metro'][0]},
     season:CONFIG.startSeason,week:1,names:{},horses:[],staff:{foreman:null,rider:null,vet:null,agent:null,travel:null},
     ledger:[],news:[],noms:[],done:{},prem:{},premP:{},stats:{w:0,s:0,prize:0,g1:0},careerStats:{w:0,s:0,prize:0,g1:0},honours:[],trophies:[],hof:[],seasonHist:[],slot:o.slot||1,
     ownerReqs:[],market:[],sale:null,card:[],awards:[],phase:'plan',weekLog:[]};
@@ -766,4 +766,4 @@ function condLine(h){
   return 'Needs plenty of work before it races.';
 }
 
-function weeklyExtras(){G.flags=G.flags||{};real17();weekly16();ffWeekly();wrWeekly();weekly13();bigRaceWeek();slotsWeekly();ownersWeekly();famousWeekly();weekly24();weekly25();weekly27();wishesWeekly();offersWeekly();importsWeekly();studWeekly();jockeyWeekly();stewWeekly();jSeason();carnWeekly();facWeekly();checkGoals();}
+function weeklyExtras(){G.flags=G.flags||{};real17();weekly16();ffWeekly();wrWeekly();weekly13();bigRaceWeek();slotsWeekly();ownersWeekly();famousWeekly();weekly24();weekly25();weekly28();weekly27();wishesWeekly();offersWeekly();importsWeekly();studWeekly();jockeyWeekly();stewWeekly();jSeason();carnWeekly();facWeekly();checkGoals();}

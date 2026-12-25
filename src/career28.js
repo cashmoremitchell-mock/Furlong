@@ -137,3 +137,24 @@ function os28Load(){let ch=false;
   return ch;}
 /* ---- owners' offers: weeks between approaches, by reputation (a new name gets few) ---- */
 const offerGap=()=>{const r=G.rep||0;return r<15?12:r<30?8:r<50?4:0;};   // from 50 on, as before
+/* ---- stable boxes (December 2026): the club at your base decides how many you may have, by reputation, and never lowers
+   it for a slump; you build each box and pay its upkeep. Country clubs stop at 8, provincial at 16, metro at 50. Each
+   satellite stable comes with 6, an elite breeder contract adds 10, and in Hong Kong the Jockey Club allocates them. ---- */
+const BOX_REP=[[0,4],[10,8],[20,16],[60,30],[90,50]],BOX_TIER={country:8,provincial:16,metro:50},SAT_BOXES=6;
+function repBoxes(r){r=Math.max(0,r||0);for(let i=1;i<BOX_REP.length;i++){const [r0,b0]=BOX_REP[i-1],[r1,b1]=BOX_REP[i];if(r<=r1)return Math.floor(b0+(b1-b0)*(r-r0)/(r1-r0));}return BOX_REP[BOX_REP.length-1][1];}
+const boxTierMax=()=>BOX_TIER[baseOf().tier]||50;
+function boxAllow(){G.boxPeak=Math.max(G.boxPeak||0,repBoxes(G.rep));return Math.max(G.boxes||4,Math.min(boxTierMax(),G.boxPeak));}   // boxes you already have always count
+const boxCost=n=>Math.round((n<=8?40000:n<=16?90000:n<=30?200000:400000)*DF().cost/1000)*1000;   // the nth box at home
+const boxUpkeepOf=n=>n<=4?0:n<=8?150:n<=16?250:n<=30?400:600;
+function boxUpkeep(){let t=0;for(let n=5;n<=(G.boxes||4);n++)t+=boxUpkeepOf(n);return Math.round(t*DF().cost);}
+const boxesOld=()=>{const L=level();return 6+Math.floor(L/2)*2+(L>=18?6:0)+(L>=35?10:0);};   // the old level-based count, for saves made before
+function nextAllowAt(){const now=Math.min(boxTierMax(),Math.max(G.boxPeak||0,repBoxes(G.rep)));if(now>=boxTierMax())return null;for(let r=Math.ceil(G.rep||0)+1;r<=100;r++)if(Math.min(boxTierMax(),repBoxes(r))>now)return {rep:r,n:Math.min(boxTierMax(),repBoxes(r))};return null;}
+function buildBox(){
+  if(G.hk)return 'The Jockey Club allocates your boxes in Hong Kong';const n=(G.boxes||4)+1,allow=boxAllow();
+  if(n>allow)return `Your club allows ${allow} boxes${allow>=boxTierMax()&&baseOf().tier!=='metro'?`: move to a bigger base for more`:`: more come with reputation`}`;
+  const c=boxCost(n);if(G.money<c)return `Box ${n} costs ${moneyK(c)}`;
+  book(`Built stable box ${n}`,-c);G.boxes=n;news(`${G.stable} builds box ${n} at ${baseOf().tr}. Upkeep is now ${moneyK(boxUpkeep())} a week.`);return null;}
+function weekly28(){if(G.hk)return;boxAllow();const u=boxUpkeep();if(u)book(`Stable box upkeep (${G.boxes} boxes)`,-u);}
+function box28Load(){if(G.boxes!=null)return false;   // older saves keep what they had, as far as their club allows (or as many as their horses need)
+  G.boxPeak=Math.max(G.boxPeak||0,repBoxes(G.rep));const allow=Math.min(boxTierMax(),G.boxPeak),sat=(G.sats||[]).length*SAT_BOXES+(G.brd?10:0);
+  G.boxes=Math.max(4,Math.min(boxesOld(),Math.max(allow,inWorkCount()-sat)));return true;}

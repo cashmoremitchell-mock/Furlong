@@ -13,14 +13,12 @@ const PERKS=[{lv:3,k:'j4',txt:'Four-star jockeys will ride for you'},{lv:5,k:'ow
   {lv:8,k:'topsires',txt:'Book the top stallions for your mares'},{lv:10,k:'j5',txt:'Five-star jockeys will ride for you'},{lv:10,k:'overseas',txt:'Overseas invitations'},{lv:14,k:'owners2',txt:'Wealthy owners come knocking'}];
 const hasPerk=k=>{const p=PERKS.find(x=>x.k===k);return !p||level()>=p.lv;};
 const perkLv=k=>(PERKS.find(x=>x.k===k)||{lv:1}).lv;
-const boxesAt=L=>{if(L<=4)return [4,5,5,6][Math.max(1,L)-1];const m=Math.min(L,35);return Math.floor(3.6+.4*m+.021*m*m)+(L>35?Math.floor((L-35)*1.4):0)+(L>=18?4:0)+(L>=35?8:0);};   // 4 at level 1, 9 at 10, 21 at 18, 55 at 35
-const nextBoxLv=()=>{const L=level(),b=boxesAt(L);for(let k=L+1;k<=60;k++)if(boxesAt(k)>b)return k;return null;};
-const boxes=()=>{const b=boxesAt(level())+(G&&G.brd?10:0);return G&&G.hk?Math.max(b,G.hk.boxes||0):b;};
+const boxes=()=>{const built=G.boxes??Math.max(4,boxesOld()),b=built+(G.sats||[]).length*SAT_BOXES+(G.brd?10:0);return G.hk?Math.max(b,G.hk.boxes||0):b;};   // built at home, 6 a satellite, 10 with a breeder contract
 const inWorkCount=()=>G.horses.filter(h=>h.trainer==='me'&&h.age>=2&&['training','spelling','quarantine','injured'].includes(h.status)).length;
 const hasRoom=(n=1)=>inWorkCount()+n<=boxes();
 function addXp(n){
-  const before=level(),b0=boxesAt(before);G.xp=(G.xp||0)+Math.round(n);const after=level(),nb=boxesAt(after)-b0;
-  if(after>before){const p=PERKS.filter(x=>x.lv>before&&x.lv<=after);news(`Level up! ${G.stable} reaches level ${after}${p.length?`: ${p.map(x=>x.txt.toLowerCase()).join('; ')}`:''}. Stable boxes: ${boxes()}${nb>0?` (+${nb})`:''}. ${TSK_PER_LEVEL*(after-before)} trainer skill points to spend in More, then Career.`);
+  const before=level();G.xp=(G.xp||0)+Math.round(n);const after=level();
+  if(after>before){const p=PERKS.filter(x=>x.lv>before&&x.lv<=after);news(`Level up! ${G.stable} reaches level ${after}${p.length?`: ${p.map(x=>x.txt.toLowerCase()).join('; ')}`:''}. ${TSK_PER_LEVEL*(after-before)} trainer skill points to spend in More, then Career.`);
     (G.toasts||(G.toasts=[])).push(`Level ${after}!${p.length?' '+p.map(x=>x.txt).join('. ')+'.':''} +${TSK_PER_LEVEL*(after-before)} skill points.`);}
 }
 /* ---- goals ---- */

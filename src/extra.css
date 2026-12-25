@@ -522,3 +522,5 @@ details.help .hbody p{margin:0 0 8px}details.help .hbody ul{margin:0 0 6px;paddi
 .tvst{display:grid;gap:4px;align-content:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
 .tvst.home{border-color:var(--gold)}.tvst b{font-size:16px}.tvst small{color:var(--mute);font-size:12px;min-height:30px}.tvst .btn{justify-self:start}
 .tvrace .s{font-size:14px}.tvrace .s.gold{font-size:13px}
+/* ---- stable boxes ---- */
+.boxcard{display:grid;gap:6px}.boxrow{display:flex;justify-content:space-between;align-items:center;gap:10px}.boxrow .btn,.boxrow .pill{flex:none;white-space:nowrap}

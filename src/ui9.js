@@ -1,7 +1,7 @@
 /* ================= UI 9: facilities, interviews, stable stats ================= */
 function facilitiesHtml(){
   const owned=Object.keys(FACILITIES).filter(k=>hasFac(k)),up=owned.reduce((a,k)=>a+FACILITIES[k].upkeep,0);
-  return `<h2 style="font-size:24px;margin:0 0 6px">Facilities</h2>
+  return `${boxesHtml()}<h2 style="font-size:24px;margin:0 0 6px">Facilities</h2>
   <p class="note" style="margin:0 0 10px">Built at your home stable in ${esc(G.home)}, so they help the horses stabled there.${owned.length?` Upkeep ${moneyK(up)} a week.`:''}</p>
   <div class="facs">${Object.entries(FACILITIES).map(([k,F])=>{const have=hasFac(k),lock=level()<F.lv;
     return `<div class="fac ${have?'have':''}">${facIcon(k)}<div class="fb"><b>${F.nm}</b><p>${F.note}</p><div class="s">${have?'<span class="good">Built</span>':`${moneyK(F.cost)} to build`} · ${moneyK(F.upkeep)}/wk upkeep</div></div>

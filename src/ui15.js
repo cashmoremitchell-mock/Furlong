@@ -140,7 +140,7 @@ const IC={
   sales:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',more:'<circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/>'};
 const icon=(k,s)=>`<svg viewBox="0 0 24 24" width="${s||22}" height="${s||22}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]||''}</svg>`;
 const MENU=[
-  ['Your stable',[['career','Career','Level, goals and skills'],['staff','Staff','Foreman, vet and stable jockey'],['facilities','Facilities','Pools, tracks and upgrades'],['owners','Owners','Who your horses belong to'],['stud','Stud','Mares, foals and stallions'],['finance','Finance','Money in and out']]],
+  ['Your stable',[['career','Career','Level, goals and skills'],['staff','Staff','Foreman, vet and stable jockey'],['facilities','Facilities','Stable boxes, pools, tracks and upgrades'],['owners','Owners','Who your horses belong to'],['stud','Stud','Mares, foals and stallions'],['finance','Finance','Money in and out']]],
   ['Racing',[['travel','Travel','Interstate and overseas trips'],['jockeys','Jockeys','Riders in every state'],['slots','Slot races','The Everest and the like'],['tables','Premierships','Trainers and jockeys'],['rivals','Rivals','The other stables'],['world','World rankings','The best horses on earth']]],
   ['Records',[['honours','Honours','Trophies and seasons'],['g1s','Group 1 checklist','The Group 1s you haven\'t won'],['stats','Stats','Your numbers'],['news','News','Everything that happened']]],
   ['',[['help','Help','How everything works, and what\'s new'],['settings','Settings','Difficulty, saves and switches']]]];

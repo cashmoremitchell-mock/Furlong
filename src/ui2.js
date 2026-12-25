@@ -73,7 +73,7 @@ function buySheet(kind,i,price){
 }
 function confirmBuy(){
   const b=UI.buy;if(!b)return;
-  {const h=b.kind==='lot'?G.sale.lots[b.i].h:G.market[b.i].h;if(h.age>=2&&b.mode!=='owner'&&!hasRoom()){toast(`Your stable is full (${boxes()} boxes). Level up for more boxes, or sell or retire a horse.`);return;}}
+  {const h=b.kind==='lot'?G.sale.lots[b.i].h:G.market[b.i].h;if(h.age>=2&&b.mode!=='owner'&&!hasRoom()){toast(boxFullMsg());return;}}
   if(b.kind==='lot'){G.flags.boughtLot=1;const l=G.sale.lots[b.i],h=l.h;h.status=h.age<2?'breaking':'training';h.breakWeeks=12;h.saleGrad=G.sale.id;
     if(h.hit){h.loc=G.home;acquire(h,b.price,{mode:b.mode,share:b.share,ownerId:b.owner});startImport(h,h.hit);}else acquire(h,b.price,{mode:b.mode,share:b.share,ownerId:b.owner});}
   else{const m=G.market.splice(b.i,1)[0];acquire(m.h,m.price,{mode:b.mode,share:b.share,ownerId:b.owner});}

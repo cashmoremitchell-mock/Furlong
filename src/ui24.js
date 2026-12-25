@@ -38,7 +38,7 @@ function travelPage24(){
     ${osHtml||'<div class="empty">No more overseas races this season.</div>'}</section>
   <section class="sec"><h2>Stables</h2><div class="tvstables">${STATES.map(s=>{const isHome=s===G.home,sat=G.sats.includes(s),n=mine.filter(h=>h.loc===s).length;
     return `<div class="tvst${isHome?' home':sat?' sat':''}"><div class="row" style="justify-content:space-between;align-items:center"><i class="stbadge">${s}</i>${isHome?'<span class="pill g">Home</span>':sat?'<span class="pill b">Satellite</span>':''}</div>
-      <b>${esc(CONFIG.states[s].city)}</b><small>${isHome||sat?`${n} horse${n===1?'':'s'} here${sat?` · ${moneyK(CONFIG.satellite.weekly)}/wk`:''}`:satOK?`${moneyK(CONFIG.satellite.setup)} to open, ${moneyK(CONFIG.satellite.weekly)}/wk`:`Satellites open at level ${perkLv('sat')}`}</small>
+      <b>${esc(CONFIG.states[s].city)}</b><small>${isHome||sat?`${n} horse${n===1?'':'s'} here${sat?` · ${moneyK(CONFIG.satellite.weekly)}/wk`:''}`:satOK?`${moneyK(CONFIG.satellite.setup)} to open, ${moneyK(CONFIG.satellite.weekly)}/wk, ${SAT_BOXES} boxes`:`Satellites open at level ${perkLv('sat')}`}</small>
       ${isHome?'':sat?`<button class="btn sm" data-act="satClose" data-v="${s}">Close</button>`:satOK?`<button class="btn sm pri" data-act="openSat" data-v="${s}">Open</button>`:''}</div>`;}).join('')}</div></section>`;
 }
 WHATS_NEW.unshift(['A new Travel page','Travel shows your string at a glance, trips under way with a timeline (booked, quarantine, race day, home), your horses grouped by where they are, overseas races grouped by country with flags and the soonest first, and your stables as tiles you can open or close.']);

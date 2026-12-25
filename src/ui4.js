@@ -23,7 +23,7 @@ function careerHtml(){
   const li=levelInfo(),done=GOALS.filter(g=>G.goals[g.id]).length;
   return `<div class="card"><div class="row" style="justify-content:space-between"><div><div class="note">Trainer level</div><b style="font:700 44px/1 'Saira Condensed','Arial Narrow',sans-serif">${li.L}</b></div><div style="flex:1;min-width:160px;max-width:420px"><div class="bar" style="height:10px"><i style="width:${li.pct}%"></i></div><div class="note" style="margin-top:4px">${(G.xp||0).toLocaleString()} XP · ${li.toNext.toLocaleString()} to level ${li.L+1}</div></div></div>
   <div class="kpis"><div>${boxes()}<small>Stable boxes</small></div><div>${inWorkCount()}<small>Horses in work</small></div><div>${done}/${GOALS.length}<small>Goals</small></div><div>${DF().nm}<small>Difficulty</small></div></div>
-  <p class="note">XP comes from runners, placings and wins (bigger races give far more), goals and season awards. Every level gives two skill points. Stable boxes start at 4 and grow as you climb, slowly at first, then faster, with big jumps at levels 18 and 35${(n=>n?`. Next box at level ${n}`:'')(nextBoxLv())}.</p></div>
+  <p class="note">XP comes from runners, placings and wins (bigger races give far more), goals and season awards. Every level gives two skill points. Stable boxes come from your club and your own building (More → Facilities), not levels.</p></div>
   ${career16Html()}
   ${tskHtml()}
   <h2 style="font-size:24px;margin:18px 0 8px">Perks</h2><div class="list">${PERKS.map(p=>`<div class="li ${li.L>=p.lv?'':'off'}"><div><div class="t">${esc(p.txt)}</div><div class="s">Level ${p.lv}</div></div>${li.L>=p.lv?'<span class="pill g">Unlocked</span>':`<span class="pill">Level ${p.lv}</span>`}</div>`).join('')}</div>
