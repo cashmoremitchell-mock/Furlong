@@ -1,7 +1,7 @@
 /* ================= Trophies and the presentation ================= */
 // The feature races get a trophy of their own; any other Group 1 you win gets a classic gold cup. No sponsor names on any of them.
 const TROPHY_RACES={'Melbourne Cup':'mcup','Caulfield Cup':'ccup','W.S. Cox Plate':'plate','Golden Slipper Stakes':'slipper','The Everest':'everest','Golden Eagle':'eagle','Epsom Handicap':'epsom',
-  'Hong Kong Vase':'hkvase','Gold Cup':'ascot','AJC Queen Elizabeth Stakes':'qes','Kentucky Derby':'kderby',"Prix de l'Arc de Triomphe":'arc','George Main Stakes':'kcs'};
+  'Hong Kong Vase':'hkvase','Gold Cup':'ascot','AJC Queen Elizabeth Stakes':'qes','Kentucky Derby':'kderby',"Prix de l'Arc de Triomphe":'arc','King Charles III Stakes':'kcs'};
 const PRES_LEN=12.5,PRES_BURST=5.2,DAIS_H=.35;
 function trophyKind(r){return (r&&TROPHY_RACES[r.nm])||'cup';}
 function isMajorTrophy(r){return !!(r&&TROPHY_RACES[r.nm]);}

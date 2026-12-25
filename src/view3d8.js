@@ -15,7 +15,7 @@ function trophyKCS(M,yr){
   const hex=new T.Mesh(new T.CylinderGeometry(.262,.285,.19,6),mirror);hex.rotation.y=Math.PI/6;hex.position.y=.095;hex.castShadow=true;g.add(hex);
   const lip=new T.Mesh(new T.CylinderGeometry(.27,.264,.012,6),mirror);lip.rotation.y=Math.PI/6;lip.position.y=.196;g.add(lip);
   const pad=new T.Mesh(new T.CylinderGeometry(.25,.255,.014,6),velvet);pad.rotation.y=Math.PI/6;pad.position.y=.209;g.add(pad);
-  const pl=new T.Mesh(new T.PlaneGeometry(.3,.1),new T.MeshBasicMaterial({map:engraveTex([['GEORGE MAIN STAKES',62,.36],[`GROUP 1 · RANDWICK · ${yr}`,42,.74]],'rgba(28,30,36,.9)',512,170),transparent:true,depthWrite:false}));
+  const pl=new T.Mesh(new T.PlaneGeometry(.3,.1),new T.MeshBasicMaterial({map:engraveTex([['KING CHARLES III STAKES',62,.36],[`GROUP 1 · RANDWICK · ${yr}`,42,.74]],'rgba(28,30,36,.9)',512,170),transparent:true,depthWrite:false}));
   pl.position.set(0,.095,.2735*.866+.004);pl.rotation.x=-Math.atan2(.023,.19);g.add(pl);
 
   // the gold ring it sits on, then the band with its stones

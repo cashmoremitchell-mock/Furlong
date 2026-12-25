@@ -2,7 +2,10 @@
    Every Group 1, 2, 3 and Listed race from Racing Australia's 2026/27 list, under its registered name (no sponsors),
    on its real day, track, distance and prize, with its age, sex and weight conditions:
    wt = 'WFA' weight-for-age, 'SW' set weights, 'SWP' set weights plus penalties, 'Q' quality handicap, 'H' handicap.
-   Races named for a company keep a neutral name instead. The game's other features (cups, series, slot and sale races) stay. */
+   Mitchell's calls (December 2026): the King Charles III Stakes and the Champions Stakes, Sprint and Mile keep those names,
+   the restricted sale races keep their Magic Millions and Inglis names, and the races run at Moonee Valley in 2024/25
+   (the Cox Plate among them) stay at Moonee Valley, on their 2024/25 day where it is within three weeks, at their Valley distance.
+   Other races registered under a company's name get a neutral name. The game's own features (cups, series, slot and sale races) stay. */
 const GRP19=[
   {wk:1,st:'VIC',tr:'Flemington',nm:'Aurie\'s Star Handicap',c:'G3',d:1200,p:200000,wt:'H',hcp:true},
   {wk:2,st:'NSW',tr:'Royal Randwick',nm:'Missile Stakes',c:'G2',d:1200,p:300000,wt:'SWP',minAge:3},
@@ -20,7 +23,7 @@ const GRP19=[
   {wk:4,st:'NSW',tr:'Royal Randwick',nm:'Show County Quality',c:'G3',d:1200,p:250000,wt:'Q',minAge:3,hcp:true},
   {wk:4,st:'NSW',tr:'Royal Randwick',nm:'Toy Show Quality',c:'G3',d:1100,p:250000,wt:'Q',minAge:3,sex:'F',hcp:true},
   {wk:4,st:'SA',tr:'Morphettville',nm:'Leon Macdonald Stakes',c:'L',d:1400,p:120000,wt:'WFA',wfa:true,pa:-3},
-  {wk:4,st:'VIC',tr:'Sandown',nm:'Spring Preview',c:'G3',d:1000,p:200000,wt:'SWP',minAge:3},
+  {wk:4,st:'VIC',tr:'Moonee Valley',nm:'Spring Preview',c:'G3',d:1000,p:200000,wt:'SWP',minAge:3},
   {wk:4,st:'WA',tr:'Belmont Park',nm:'WATC Goodwood Sprint',c:'L',d:1300,p:125000,wt:'WFA',minAge:3,wfa:true,pa:-3},
   {wk:5,st:'NSW',tr:'Rosehill Gardens',nm:'San Domenico Stakes',c:'G3',d:1100,p:250000,wt:'SWP',age:3},
   {wk:5,st:'NSW',tr:'Rosehill Gardens',nm:'Up and Coming Stakes',c:'G3',d:1300,p:250000,wt:'Q',age:3,hcp:true},
@@ -36,11 +39,11 @@ const GRP19=[
   {wk:6,st:'NSW',tr:'Royal Randwick',nm:'Furious Stakes',c:'G2',d:1200,p:300000,wt:'SW',age:3,sex:'F'},
   {wk:6,st:'NSW',tr:'Royal Randwick',nm:'Tramway Handicap',c:'G2',d:1400,p:300000,wt:'SWP',minAge:3},
   {wk:6,st:'NSW',tr:'Royal Randwick',nm:'City Tatt\'s Club Cup',c:'L',d:2400,p:200000,wt:'Q',minAge:3,hcp:true},
-  {wk:6,st:'VIC',tr:'Sandown',nm:'A.J. Moir Stakes',c:'G1',d:1000,p:750000,wt:'WFA',minAge:3,wfa:true},
-  {wk:6,st:'VIC',tr:'Sandown',nm:'Mitchell McKenzie Stakes',c:'L',d:1200,p:175000,wt:'SWP',age:3,sex:'C'},
-  {wk:6,st:'VIC',tr:'Sandown',nm:'Atlantic Jewel Stakes',c:'L',d:1200,p:175000,wt:'SWP',age:3,sex:'F'},
+  {wk:6,st:'VIC',tr:'Moonee Valley',nm:'A.J. Moir Stakes',c:'G1',d:1000,p:750000,wt:'WFA',minAge:3,wfa:true},
+  {wk:6,st:'VIC',tr:'Moonee Valley',nm:'Mitchell McKenzie Stakes',c:'L',d:1200,p:175000,wt:'SWP',age:3,sex:'C'},
+  {wk:6,st:'VIC',tr:'Moonee Valley',nm:'Atlantic Jewel Stakes',c:'L',d:1200,p:175000,wt:'SWP',age:3,sex:'F'},
+  {wk:6,st:'VIC',tr:'Moonee Valley',nm:'Chautauqua Stakes',c:'G3',d:1200,p:200000,wt:'Q',hcp:true},
   {wk:6,st:'WA',tr:'Belmont Park',nm:'Farnley Stakes',c:'L',d:1400,p:125000,wt:'H',minAge:3,hcp:true,pa:-3},
-  {wk:7,dow:3,st:'VIC',tr:'Sandown',nm:'Chautauqua Stakes',c:'G3',d:1200,p:200000,wt:'Q',hcp:true},
   {wk:7,st:'NSW',tr:'Rosehill Gardens',nm:'Sheraco Stakes',c:'G2',d:1200,p:300000,wt:'SWP',minAge:3,sex:'F'},
   {wk:7,st:'NSW',tr:'Rosehill Gardens',nm:'The Run to the Rose',c:'G2',d:1200,p:300000,wt:'SWP',age:3},
   {wk:7,st:'NSW',tr:'Rosehill Gardens',nm:'Theo Marks Stakes',c:'G2',d:1300,p:300000,wt:'Q',minAge:3,hcp:true},
@@ -70,6 +73,11 @@ const GRP19=[
   {wk:8,st:'VIC',tr:'Caulfield',nm:'Naturalism Stakes',c:'G3',d:2000,p:200000,wt:'Q',hcp:true},
   {wk:8,st:'VIC',tr:'Caulfield',nm:'How Now Stakes',c:'G3',d:1200,p:200000,wt:'SWP',minAge:4,sex:'F'},
   {wk:9,dow:0,st:'WA',tr:'Kalgoorlie',nm:'Boulder Cup',c:'L',d:2100,p:125000,wt:'H',minAge:3,hcp:true,pa:-7,tier:'country'},
+  {wk:9,dow:5,st:'VIC',tr:'Moonee Valley',nm:'Manikato Stakes',c:'G1',d:1200,p:2000000,wt:'WFA',minAge:3,wfa:true,night:true},
+  {wk:9,dow:5,st:'VIC',tr:'Moonee Valley',nm:'John F. Feehan Stakes',c:'G2',d:1600,p:500000,wt:'WFA',wfa:true,pa:1,night:true},
+  {wk:9,dow:5,st:'VIC',tr:'Moonee Valley',nm:'Moonee Valley Stakes',c:'G2',d:1600,p:300000,wt:'SW',age:3,night:true},
+  {wk:9,dow:5,st:'VIC',tr:'Moonee Valley',nm:'W.H. Stocks Stakes',c:'G2',d:1500,p:300000,wt:'SWP',minAge:4,sex:'F',night:true},
+  {wk:9,dow:5,st:'VIC',tr:'Moonee Valley',nm:'Moonee Valley Champagne Stakes',c:'G3',d:1200,p:200000,wt:'SW',age:3,sex:'F',night:true},
   {wk:9,st:'NSW',tr:'Rosehill Gardens',nm:'Golden Rose Stakes',c:'G1',d:1400,p:1000000,wt:'SW',age:3},
   {wk:9,st:'NSW',tr:'Rosehill Gardens',nm:'Golden Pendant',c:'G2',d:1400,p:400000,wt:'SWP',minAge:3,sex:'F',pa:1},
   {wk:9,st:'NSW',tr:'Rosehill Gardens',nm:'Shannon Stakes',c:'G2',d:1500,p:300000,wt:'Q',minAge:3,hcp:true},
@@ -77,12 +85,6 @@ const GRP19=[
   {wk:9,st:'NSW',tr:'Rosehill Gardens',nm:'Heritage Stakes',c:'G3',d:1100,p:250000,wt:'SWP',age:3},
   {wk:9,st:'QLD',tr:'Toowoomba',nm:'Weetwood Handicap',c:'L',d:1200,p:200000,wt:'Q',minAge:3,hcp:true,pa:-3,tier:'provincial'},
   {wk:9,st:'VIC',tr:'Mornington',nm:'R.M. Ansett Classic',c:'L',d:2415,p:175000,wt:'H',hcp:true,pa:-2,tier:'provincial'},
-  {wk:10,dow:0,st:'VIC',tr:'Caulfield',nm:'Manikato Stakes',c:'G1',d:1200,p:2000000,wt:'WFA',minAge:3,wfa:true},
-  {wk:10,dow:0,st:'VIC',tr:'Caulfield',nm:'John F. Feehan Stakes',c:'G2',d:1600,p:500000,wt:'WFA',wfa:true,pa:1},
-  {wk:10,dow:0,st:'VIC',tr:'Caulfield',nm:'Moonee Valley Stakes',c:'G2',d:1600,p:300000,wt:'SW',age:3},
-  {wk:10,dow:0,st:'VIC',tr:'Caulfield',nm:'W.H. Stocks Stakes',c:'G2',d:1500,p:300000,wt:'SWP',minAge:4,sex:'F'},
-  {wk:10,dow:0,st:'VIC',tr:'Caulfield',nm:'Moonee Valley Champagne Stakes',c:'G3',d:1200,p:200000,wt:'SW',age:3,sex:'F'},
-  {wk:10,dow:0,st:'VIC',tr:'Caulfield',nm:'Japan Racing Association Cup',c:'G3',d:2040,p:200000,wt:'Q',minAge:3,hcp:true},
   {wk:10,dow:0,st:'VIC',tr:'Caulfield',nm:'Testa Rossa Stakes',c:'L',d:1400,p:175000,wt:'SWP'},
   {wk:10,dow:0,st:'VIC',tr:'Caulfield',nm:'Jim Moloney Stakes',c:'L',d:1400,p:175000,wt:'SWP',age:3,sex:'F'},
   {wk:10,dow:4,st:'WA',tr:'Kalgoorlie',nm:'Hannans Handicap',c:'L',d:1400,p:150000,wt:'H',minAge:3,hcp:true,pa:-6,tier:'country'},
@@ -125,7 +127,7 @@ const GRP19=[
   {wk:12,dow:3,st:'VIC',tr:'Caulfield',nm:'Coongy Handicap',c:'G3',d:2000,p:240000,wt:'H',minAge:3,hcp:true},
   {wk:12,dow:3,st:'VIC',tr:'Caulfield',nm:'Debutant Stakes',c:'L',d:1000,p:200000,wt:'SW',age:2},
   {wk:12,st:'NSW',tr:'Royal Randwick',nm:'The Everest',c:'G1',d:1200,p:20000000,wt:'WFA',wfa:true,slot:600000,field:12},
-  {wk:12,st:'NSW',tr:'Royal Randwick',nm:'George Main Stakes',c:'G1',d:1609,p:5000000,wt:'WFA',minAge:3,wfa:true},
+  {wk:12,st:'NSW',tr:'Royal Randwick',nm:'King Charles III Stakes',c:'G1',d:1609,p:5000000,wt:'WFA',minAge:3,wfa:true},
   {wk:12,st:'NSW',tr:'Royal Randwick',nm:'City Tatt\'s Lightning',c:'G2',d:1200,p:2000000,wt:'WFA',minAge:3,wfa:true,pa:4},
   {wk:12,st:'NSW',tr:'Royal Randwick',nm:'The Silver Eagle',c:'L',d:1300,p:1000000,wt:'SWP',age:4,pa:4},
   {wk:12,st:'NSW',tr:'Royal Randwick',nm:'ATC St Leger Stakes',c:'G3',d:2600,p:500000,wt:'SWP',minAge:3,pa:2},
@@ -146,19 +148,20 @@ const GRP19=[
   {wk:12,st:'WA',tr:'Ascot',nm:'R.S. Crawford Stakes',c:'L',d:1200,p:125000,wt:'SWP',minAge:3,pa:-3},
   {wk:13,dow:3,st:'VIC',tr:'Geelong',nm:'Geelong Cup',c:'G3',d:2400,p:500000,wt:'H',minAge:3,hcp:true,tier:'provincial'},
   {wk:13,dow:3,st:'VIC',tr:'Geelong',nm:'Derby Trial Stakes',c:'L',d:2200,p:200000,wt:'SWP',age:3,pa:-2,tier:'provincial'},
+  {wk:13,dow:5,st:'VIC',tr:'Moonee Valley',nm:'Moonee Valley Gold Cup',c:'G2',d:2500,p:750000,wt:'SWP',minAge:4,pa:2,night:true},
   {wk:13,st:'NSW',tr:'Royal Randwick',nm:'Spring Champion Stakes',c:'G1',d:2000,p:2000000,wt:'SW',age:3},
   {wk:13,st:'NSW',tr:'Royal Randwick',nm:'The Invitation',c:'G2',d:1400,p:2000000,wt:'SWP',minAge:3,sex:'F',pa:4},
   {wk:13,st:'NSW',tr:'Royal Randwick',nm:'Stan Fox Stakes',c:'G3',d:1600,p:1000000,wt:'SW',age:3,pa:3},
   {wk:13,st:'NSW',tr:'Royal Randwick',nm:'Craven Plate',c:'G2',d:1800,p:750000,wt:'WFA',minAge:3,wfa:true,pa:2},
   {wk:13,st:'NSW',tr:'Royal Randwick',nm:'Brian Crowley Stakes',c:'L',d:1200,p:200000,wt:'SWP',age:3},
-  {wk:13,st:'VIC',tr:'Flemington',nm:'W.S. Cox Plate',c:'G1',d:2040,p:6000000,wt:'WFA',minAge:3,wfa:true,intl:2,field:14},
-  {wk:13,st:'VIC',tr:'Flemington',nm:'Moonee Valley Gold Cup',c:'G2',d:2500,p:750000,wt:'SWP',minAge:4,pa:2},
-  {wk:13,st:'VIC',tr:'Flemington',nm:'Moonee Valley Vase',c:'G2',d:2040,p:400000,wt:'SW',age:3,pa:1},
-  {wk:13,st:'VIC',tr:'Flemington',nm:'Crystal Mile',c:'G2',d:1600,p:400000,wt:'SWP',minAge:3,pa:1},
-  {wk:13,st:'VIC',tr:'Flemington',nm:'Ian McEwen Trophy',c:'G2',d:1200,p:300000,wt:'WFA',minAge:3,wfa:true},
-  {wk:13,st:'VIC',tr:'Flemington',nm:'Tesio Stakes',c:'G3',d:2040,p:300000,wt:'H',minAge:4,sex:'F',hcp:true,pa:1},
-  {wk:13,st:'VIC',tr:'Flemington',nm:'Red Anchor Stakes',c:'G3',d:1200,p:240000,wt:'SWP',age:3},
-  {wk:13,st:'VIC',tr:'Flemington',nm:'William Crocket Stakes',c:'L',d:1200,p:200000,wt:'SWP',age:3,sex:'F'},
+  {wk:13,st:'VIC',tr:'Moonee Valley',nm:'Japan Racing Association Cup',c:'G3',d:2040,p:200000,wt:'Q',minAge:3,hcp:true},
+  {wk:13,st:'VIC',tr:'Moonee Valley',nm:'W.S. Cox Plate',c:'G1',d:2040,p:6000000,wt:'WFA',minAge:3,wfa:true,intl:2,field:14},
+  {wk:13,st:'VIC',tr:'Moonee Valley',nm:'Moonee Valley Vase',c:'G2',d:2040,p:400000,wt:'SW',age:3,pa:1},
+  {wk:13,st:'VIC',tr:'Moonee Valley',nm:'Crystal Mile',c:'G2',d:1600,p:400000,wt:'SWP',minAge:3,pa:1},
+  {wk:13,st:'VIC',tr:'Moonee Valley',nm:'Ian McEwen Trophy',c:'G2',d:1200,p:300000,wt:'WFA',minAge:3,wfa:true},
+  {wk:13,st:'VIC',tr:'Moonee Valley',nm:'Tesio Stakes',c:'G3',d:2040,p:300000,wt:'H',minAge:4,sex:'F',hcp:true,pa:1},
+  {wk:13,st:'VIC',tr:'Moonee Valley',nm:'Red Anchor Stakes',c:'G3',d:1200,p:240000,wt:'SWP',age:3},
+  {wk:13,st:'VIC',tr:'Moonee Valley',nm:'William Crocket Stakes',c:'L',d:1200,p:200000,wt:'SWP',age:3,sex:'F'},
   {wk:13,st:'WA',tr:'Ascot',nm:'Belgravia Stakes',c:'L',d:1200,p:125000,wt:'SWP',age:3,pa:-3},
   {wk:14,dow:0,st:'VIC',tr:'Sale',nm:'Sale Cup',c:'L',d:1600,p:200000,wt:'H',minAge:3,hcp:true,cup:true,pa:-7},
   {wk:14,dow:0,st:'WA',tr:'Northam',nm:'Northam Cup',c:'L',d:1600,p:150000,wt:'H',minAge:3,hcp:true,pa:-4,tier:'provincial'},
@@ -194,13 +197,13 @@ const GRP19=[
   {wk:15,st:'NSW',tr:'Rosehill Gardens',nm:'Five Diamonds',c:'G3',d:1800,p:2000000,wt:'SWP',age:5,pa:4},
   {wk:15,st:'NSW',tr:'Rosehill Gardens',nm:'Golden Gift',c:'L',d:1100,p:1000000,wt:'SW',age:2,pa:4},
   {wk:15,st:'NSW',tr:'Rosehill Gardens',nm:'Breeders Classic',c:'G2',d:1400,p:500000,wt:'SW',minAge:3,sex:'F',pa:1},
-  {wk:15,st:'VIC',tr:'Flemington',nm:'Cantala Stakes',c:'G1',d:1600,p:3000000,wt:'WFA',minAge:3,wfa:true},
-  {wk:15,st:'VIC',tr:'Flemington',nm:'Victoria Racing Club Stakes',c:'G1',d:1200,p:3000000,wt:'WFA',minAge:3,wfa:true},
-  {wk:15,st:'VIC',tr:'Flemington',nm:'L.K.S. Mackinnon Stakes',c:'G1',d:2000,p:3000000,wt:'WFA',minAge:3,wfa:true,intl:2},
+  {wk:15,st:'VIC',tr:'Flemington',nm:'Champions Mile',c:'G1',d:1600,p:3000000,wt:'WFA',minAge:3,wfa:true},
+  {wk:15,st:'VIC',tr:'Flemington',nm:'Champions Sprint',c:'G1',d:1200,p:3000000,wt:'WFA',minAge:3,wfa:true},
+  {wk:15,st:'VIC',tr:'Flemington',nm:'Champions Stakes',c:'G1',d:2000,p:3000000,wt:'WFA',minAge:3,wfa:true,intl:2},
   {wk:15,st:'VIC',tr:'Flemington',nm:'Matriarch Stakes',c:'G2',d:2000,p:300000,wt:'SWP',minAge:4,sex:'F'},
   {wk:15,st:'VIC',tr:'Flemington',nm:'VRC Queen Elizabeth Stakes',c:'G3',d:2600,p:300000,wt:'Q',hcp:true,pa:1},
   {wk:15,st:'VIC',tr:'Flemington',nm:'Always Welcome Stakes',c:'L',d:1200,p:200000,wt:'H',hcp:true},
-  {wk:15,st:'VIC',tr:'Flemington',nm:'The Banner',c:'L',d:1000,p:400000,wt:'SW',age:2,saleGrad:'premier',pa:2},
+  {wk:15,st:'VIC',tr:'Flemington',nm:'Inglis Banner',c:'L',d:1000,p:400000,wt:'SW',age:2,saleGrad:'premier',pa:2},
   {wk:15,st:'WA',tr:'Ascot',nm:'Ascot Gold Cup',c:'L',d:1800,p:125000,wt:'H',minAge:3,hcp:true,pa:-3},
   {wk:15,st:'WA',tr:'Ascot',nm:'Fairetha Stakes',c:'L',d:1400,p:125000,wt:'SWP',age:3,sex:'C',pa:-3},
   {wk:15,st:'WA',tr:'Ascot',nm:'Lee Steere Stakes',c:'G2',d:1400,p:300000,wt:'WFA',minAge:3,wfa:true,pa:-1},
@@ -251,10 +254,10 @@ const GRP19=[
   {wk:19,st:'VIC',tr:'Ballarat',nm:'Ballarat Cup',c:'L',d:2000,p:500000,wt:'H',hcp:true,cup:true,pa:-3},
   {wk:19,st:'WA',tr:'Ascot',nm:'Kingston Town Classic',c:'G1',d:1800,p:1500000,wt:'WFA',minAge:3,wfa:true},
   {wk:19,st:'WA',tr:'Ascot',nm:'G.A. Towton Cup',c:'L',d:2200,p:125000,wt:'H',minAge:3,hcp:true,pa:-3},
-  {wk:20,dow:3,st:'NSW',tr:'Wyong',nm:'Wyong 2YO Classic',c:'L',d:1100,p:200000,wt:'SW',age:2,saleGrad:'gc',pa:-2,tier:'provincial'},
+  {wk:20,dow:3,st:'NSW',tr:'Wyong',nm:'Magic Millions Wyong 2YO Classic',c:'L',d:1100,p:200000,wt:'SW',age:2,saleGrad:'gc',pa:-2,tier:'provincial'},
   {wk:20,dow:3,st:'TAS',tr:'Launceston',nm:'Premium Stakes',c:'L',d:1400,p:125000,wt:'WFA',wfa:true,pa:-5},
   {wk:20,st:'NSW',tr:'Royal Randwick',nm:'Villiers Stakes',c:'G2',d:1600,p:2000000,wt:'Q',minAge:3,hcp:true,pa:4},
-  {wk:20,st:'NSW',tr:'Royal Randwick',nm:'The Nursery',c:'L',d:1000,p:400000,wt:'SW',age:2,saleGrad:'easter',pa:2},
+  {wk:20,st:'NSW',tr:'Royal Randwick',nm:'Inglis Nursery',c:'L',d:1000,p:400000,wt:'SW',age:2,saleGrad:'easter',pa:2},
   {wk:20,st:'NSW',tr:'Royal Randwick',nm:'Christmas Cup',c:'L',d:2400,p:200000,wt:'Q',minAge:3,hcp:true},
   {wk:20,st:'NSW',tr:'Royal Randwick',nm:'Razor Sharp Handicap',c:'L',d:1200,p:200000,wt:'Q',minAge:3,hcp:true},
   {wk:20,st:'QLD',tr:'Eagle Farm',nm:'Tails Quality',c:'L',d:1500,p:160000,wt:'Q',hcp:true,pa:-1},
@@ -295,12 +298,12 @@ const GRP19=[
   {wk:24,st:'WA',tr:'Ascot',nm:'Ruabon Sprint',c:'L',d:1100,p:125000,wt:'H',hcp:true,pa:-3},
   {wk:25,dow:3,st:'TAS',tr:'Launceston',nm:'Launceston Guineas',c:'L',d:2000,p:125000,wt:'SWP',age:3,pa:-5},
   {wk:25,st:'NSW',tr:'Rosehill Gardens',nm:'Tattersalls Club Cup',c:'L',d:2000,p:200000,wt:'Q',minAge:3,hcp:true},
-  {wk:25,st:'QLD',tr:'Gold Coast',nm:'Gold Coast 2YO Classic',c:'L',d:1200,p:3000000,wt:'SW',age:2,saleGrad:'gc',field:16,tier:'provincial'},
-  {wk:25,st:'QLD',tr:'Gold Coast',nm:'Gold Coast 3YO Guineas',c:'L',d:1400,p:3000000,wt:'SWP',age:3,saleGrad:'gc',field:16,pa:-4,tier:'provincial'},
-  {wk:25,st:'QLD',tr:'Gold Coast',nm:'Gold Coast Sale Cup',c:'L',d:1400,p:2000000,wt:'Q',minAge:3,hcp:true,saleGrad:'gc',pa:1,tier:'provincial'},
+  {wk:25,st:'QLD',tr:'Gold Coast',nm:'Magic Millions 2YO Classic',c:'L',d:1200,p:3000000,wt:'SW',age:2,saleGrad:'gc',field:16,tier:'provincial'},
+  {wk:25,st:'QLD',tr:'Gold Coast',nm:'Magic Millions 3YO Guineas',c:'L',d:1400,p:3000000,wt:'SWP',age:3,saleGrad:'gc',field:16,pa:-4,tier:'provincial'},
+  {wk:25,st:'QLD',tr:'Gold Coast',nm:'Magic Millions Cup',c:'L',d:1400,p:2000000,wt:'Q',minAge:3,hcp:true,saleGrad:'gc',pa:1,tier:'provincial'},
   {wk:26,dow:0,st:'TAS',tr:'Hobart',nm:'Elwick Stakes',c:'L',d:1100,p:125000,wt:'SW',age:2,pa:-5},
   {wk:26,dow:5,st:'QLD',tr:'Gold Coast',nm:'Goldmarket Handicap',c:'L',d:1100,p:160000,wt:'Q',hcp:true,pa:-3,tier:'provincial'},
-  {wk:26,dow:5,st:'VIC',tr:'Pakenham',nm:'Stanley Wootton Stakes',c:'G2',d:1200,p:350000,wt:'WFA',minAge:3,wfa:true,pa:-2,tier:'provincial'},
+  {wk:26,dow:5,st:'VIC',tr:'Moonee Valley',nm:'Stanley Wootton Stakes',c:'G2',d:1200,p:350000,wt:'WFA',minAge:3,wfa:true,night:true},
   {wk:26,st:'NSW',tr:'Royal Randwick',nm:'Carrington Stakes',c:'L',d:1400,p:200000,wt:'Q',minAge:3,hcp:true},
   {wk:26,st:'QLD',tr:'Sunshine Coast',nm:'Sunshine Coast Cup',c:'L',d:1400,p:160000,wt:'Q',hcp:true,pa:-3,tier:'provincial'},
   {wk:26,st:'SA',tr:'Morphettville',nm:'Durbridge Stakes',c:'L',d:1100,p:120000,wt:'WFA',wfa:true,pa:-3},
@@ -319,7 +322,7 @@ const GRP19=[
   {wk:27,st:'VIC',tr:'Caulfield',nm:'Geoffrey Belmaine Stakes',c:'G3',d:1200,p:200000,wt:'SWP',minAge:4,sex:'F'},
   {wk:28,dow:0,st:'WA',tr:'Bunbury',nm:'South West Breeders\' Classic',c:'L',d:1200,p:125000,wt:'SWP',age:3,pa:-5,tier:'provincial'},
   {wk:28,dow:5,st:'TAS',tr:'Hobart',nm:'Tasmanian Derby',c:'L',d:2200,p:150000,wt:'SW',age:3,pa:-4},
-  {wk:28,st:'NSW',tr:'Royal Randwick',nm:'The Classic',c:'L',d:1100,p:2000000,wt:'SW',age:2,saleGrad:'classic',pa:4},
+  {wk:28,st:'NSW',tr:'Royal Randwick',nm:'Inglis Classic',c:'L',d:1100,p:2000000,wt:'SW',age:2,saleGrad:'classic',pa:4},
   {wk:28,st:'NSW',tr:'Royal Randwick',nm:'Eskimo Prince Stakes',c:'G3',d:1200,p:250000,wt:'SWP',age:3},
   {wk:28,st:'NSW',tr:'Royal Randwick',nm:'Lonhro Plate',c:'L',d:1000,p:200000,wt:'SWP',age:2},
   {wk:28,st:'SA',tr:'Morphettville',nm:'Birthday Cup',c:'L',d:2000,p:120000,wt:'Q',hcp:true,pa:-3},
@@ -334,6 +337,7 @@ const GRP19=[
   {wk:29,dow:0,st:'TAS',tr:'Hobart',nm:'Hobart Cup',c:'G3',d:2400,p:250000,wt:'H',hcp:true},
   {wk:29,dow:0,st:'TAS',tr:'Hobart',nm:'Strutt Stakes',c:'L',d:2020,p:125000,wt:'SWP',age:3,sex:'F',pa:-5},
   {wk:29,dow:0,st:'TAS',tr:'Hobart',nm:'Bow Mistress Trophy',c:'G3',d:1200,p:150000,wt:'WFA',sex:'F',wfa:true,pa:-5},
+  {wk:29,dow:5,st:'VIC',tr:'Moonee Valley',nm:'Moonee Valley Night Cup',c:'L',d:2500,p:200000,wt:'H',hcp:true,night:true},
   {wk:29,st:'NSW',tr:'Royal Randwick',nm:'Apollo Stakes',c:'G1',d:1400,p:750000,wt:'WFA',minAge:3,wfa:true,pa:-1},
   {wk:29,st:'NSW',tr:'Royal Randwick',nm:'Expressway Stakes',c:'G2',d:1200,p:300000,wt:'SWP',minAge:3},
   {wk:29,st:'NSW',tr:'Royal Randwick',nm:'Light Fingers Stakes',c:'G2',d:1200,p:300000,wt:'SW',age:3,sex:'F'},
@@ -344,11 +348,10 @@ const GRP19=[
   {wk:29,st:'VIC',tr:'Flemington',nm:'Desirable Stakes',c:'G3',d:1400,p:200000,wt:'SWP',age:3,sex:'F'},
   {wk:29,st:'VIC',tr:'Flemington',nm:'Talindert Stakes',c:'G3',d:1100,p:200000,wt:'SWP',age:2},
   {wk:29,st:'VIC',tr:'Flemington',nm:'VRC March Stakes',c:'L',d:1400,p:175000,wt:'H',hcp:true},
-  {wk:29,st:'WA',tr:'Ascot',nm:'Perth 3YO Trophy',c:'L',d:1200,p:250000,wt:'SW',age:3,saleGrad:'gc',pa:-1},
-  {wk:29,st:'WA',tr:'Ascot',nm:'Perth 2YO Classic',c:'L',d:1200,p:250000,wt:'SW',age:2,saleGrad:'gc',pa:-1},
+  {wk:29,st:'WA',tr:'Ascot',nm:'Magic Millions 3YO Trophy',c:'L',d:1200,p:250000,wt:'SW',age:3,saleGrad:'gc',pa:-1},
+  {wk:29,st:'WA',tr:'Ascot',nm:'Magic Millions Perth 2YO Classic',c:'L',d:1200,p:250000,wt:'SW',age:2,saleGrad:'gc',pa:-1},
   {wk:30,dow:5,st:'TAS',tr:'Launceston',nm:'Gold Sovereign Stakes',c:'L',d:1200,p:150000,wt:'SW',age:2,pa:-4},
   {wk:30,dow:5,st:'TAS',tr:'Launceston',nm:'Tasmanian Oaks',c:'L',d:2100,p:150000,wt:'SW',age:3,sex:'F',pa:-4},
-  {wk:30,dow:5,st:'VIC',tr:'Pakenham',nm:'Moonee Valley Night Cup',c:'L',d:2500,p:200000,wt:'H',hcp:true,pa:-2,tier:'provincial'},
   {wk:30,st:'NSW',tr:'Rosehill Gardens',nm:'Hobartville Stakes',c:'G2',d:1400,p:400000,wt:'SW',age:3,pa:1},
   {wk:30,st:'NSW',tr:'Rosehill Gardens',nm:'Millie Fox Stakes',c:'G2',d:1300,p:300000,wt:'SWP',minAge:3,sex:'F'},
   {wk:30,st:'NSW',tr:'Rosehill Gardens',nm:'Silver Slipper Stakes',c:'G2',d:1100,p:300000,wt:'SW',age:2},
@@ -370,7 +373,6 @@ const GRP19=[
   {wk:31,dow:3,st:'TAS',tr:'Launceston',nm:'Launceston Cup',c:'L',d:2400,p:250000,wt:'H',hcp:true},
   {wk:31,dow:3,st:'TAS',tr:'Launceston',nm:'Mowbray Stakes',c:'L',d:1600,p:150000,wt:'WFA',wfa:true,pa:-4},
   {wk:31,dow:3,st:'TAS',tr:'Launceston',nm:'Vamos Stakes',c:'G3',d:1400,p:150000,wt:'WFA',sex:'F',wfa:true,pa:-5},
-  {wk:31,dow:5,st:'VIC',tr:'Cranbourne',nm:'Moonee Valley Quality',c:'L',d:1200,p:175000,wt:'H',hcp:true,pa:-2,tier:'provincial'},
   {wk:31,st:'NSW',tr:'Royal Randwick',nm:'Chipping Norton Stakes',c:'G1',d:1600,p:1000000,wt:'WFA',minAge:3,wfa:true},
   {wk:31,st:'NSW',tr:'Royal Randwick',nm:'Surround Stakes',c:'G1',d:1400,p:750000,wt:'SW',age:3,sex:'F'},
   {wk:31,st:'NSW',tr:'Royal Randwick',nm:'Skyline Stakes',c:'G2',d:1200,p:300000,wt:'SW',age:2,sex:'C'},
@@ -433,12 +435,13 @@ const GRP19=[
   {wk:34,st:'SA',tr:'Morphettville',nm:'Dequetteville Stakes',c:'L',d:1050,p:120000,wt:'SW',age:2,sex:'F',pa:-3},
   {wk:34,st:'SA',tr:'Morphettville',nm:'Clare Lindop Stakes',c:'L',d:1600,p:120000,wt:'SWP',age:3,sex:'F',pa:-3},
   {wk:34,st:'SA',tr:'Morphettville',nm:'Matrice Stakes',c:'L',d:1200,p:120000,wt:'SWP',minAge:3,pa:-3},
-  {wk:34,st:'VIC',tr:'Caulfield',nm:'William Reid Stakes',c:'G1',d:1200,p:1000000,wt:'WFA',minAge:3,wfa:true},
-  {wk:34,st:'VIC',tr:'Caulfield',nm:'Alister Clark Stakes',c:'G2',d:2000,p:500000,wt:'SW',age:3,pa:1},
-  {wk:34,st:'VIC',tr:'Caulfield',nm:'Sunline Stakes',c:'G2',d:1600,p:300000,wt:'WFA',minAge:3,sex:'F',wfa:true},
-  {wk:34,st:'VIC',tr:'Caulfield',nm:'Moonee Valley Fillies Classic',c:'G2',d:2000,p:300000,wt:'SW',age:3,sex:'F'},
-  {wk:34,st:'VIC',tr:'Caulfield',nm:'Typhoon Tracy Stakes',c:'G3',d:1200,p:200000,wt:'SWP',age:3,sex:'F'},
-  {wk:34,st:'VIC',tr:'Caulfield',nm:'St Albans Stakes',c:'L',d:1200,p:175000,wt:'SW',age:2},
+  {wk:34,st:'VIC',tr:'Moonee Valley',nm:'Moonee Valley Quality',c:'L',d:1200,p:175000,wt:'H',hcp:true},
+  {wk:34,st:'VIC',tr:'Moonee Valley',nm:'William Reid Stakes',c:'G1',d:1200,p:1000000,wt:'WFA',minAge:3,wfa:true},
+  {wk:34,st:'VIC',tr:'Moonee Valley',nm:'Alister Clark Stakes',c:'G2',d:2040,p:500000,wt:'SW',age:3,pa:1},
+  {wk:34,st:'VIC',tr:'Moonee Valley',nm:'Sunline Stakes',c:'G2',d:1600,p:300000,wt:'WFA',minAge:3,sex:'F',wfa:true},
+  {wk:34,st:'VIC',tr:'Moonee Valley',nm:'Moonee Valley Fillies Classic',c:'G2',d:1600,p:300000,wt:'SW',age:3,sex:'F'},
+  {wk:34,st:'VIC',tr:'Moonee Valley',nm:'Typhoon Tracy Stakes',c:'G3',d:1200,p:200000,wt:'SWP',age:3,sex:'F'},
+  {wk:34,st:'VIC',tr:'Moonee Valley',nm:'St Albans Stakes',c:'L',d:1000,p:175000,wt:'SW',age:2},
   {wk:34,st:'WA',tr:'Ascot',nm:'J.C. Roberts Stakes',c:'L',d:1800,p:125000,wt:'SWP',age:3,sex:'C',pa:-3},
   {wk:34,st:'WA',tr:'Ascot',nm:'Grandstand Cup',c:'L',d:1500,p:125000,wt:'H',hcp:true,pa:-3},
   {wk:34,st:'WA',tr:'Ascot',nm:'Natasha Stakes',c:'L',d:2200,p:125000,wt:'SWP',age:3,sex:'F',pa:-3},
@@ -639,7 +642,7 @@ const GRP19=[
   {wk:52,st:'VIC',tr:'Caulfield',nm:'Bletchingly Stakes',c:'G3',d:1200,p:200000,wt:'WFA',wfa:true},
   {wk:52,st:'WA',tr:'Belmont Park',nm:'Belmont Classic',c:'L',d:2200,p:125000,wt:'SW',age:3,pa:-3}
 ];
-/* the game's earlier names for these races: old name -> [registered name, same distance?] */
+/* the game's earlier names for these races: old name -> [name now, same distance?] */
 const GRP19OLD={
   'Memsie Stakes':['Memsie Stakes',1],
   'Golden Rose':['Golden Rose Stakes',1],
@@ -657,8 +660,8 @@ const GRP19OLD={
   'Coolmore Stud Stakes':['Ascot Vale Stakes',1],
   'Melbourne Cup':['Melbourne Cup',1],
   'VRC Oaks':['VRC Oaks',1],
-  'Champions Sprint':['Victoria Racing Club Stakes',1],
-  'Champions Stakes':['L.K.S. Mackinnon Stakes',1],
+  'Champions Sprint':['Champions Sprint',1],
+  'Champions Stakes':['Champions Stakes',1],
   'Railway Stakes':['Railway Stakes',1],
   'Winterbottom Stakes':['Winterbottom Stakes',1],
   'Northerly Stakes':['Kingston Town Classic',1],
@@ -671,10 +674,10 @@ const GRP19OLD={
   'Flight Stakes':['Flight Stakes',1],
   'Spring Champion Stakes':['Spring Champion Stakes',1],
   'Toorak Handicap':['Toorak Handicap',1],
-  'King Charles III Stakes':['George Main Stakes',0],
+  'King Charles III Stakes':['King Charles III Stakes',0],
   'Thousand Guineas':['The Thousand Guineas',1],
   'Empire Rose Stakes':['Empire Rose Stakes',1],
-  'VRC Champions Mile':['Cantala Stakes',1],
+  'VRC Champions Mile':['Champions Mile',1],
   'C.F. Orr Stakes':['C.F. Orr Stakes',1],
   'Surround Stakes':['Surround Stakes',1],
   'Chipping Norton Stakes':['Chipping Norton Stakes',1],
@@ -701,8 +704,8 @@ const GRP19OLD={
   'Tattersall\'s Tiara':['Tattersall\'s Tiara',1],
   'The Sunlight':['Sunlight Plate',0],
   'The Quokka':['The Quokka',1],
-  'Gold Coast 2YO Classic':['Gold Coast 2YO Classic',1],
-  'Gold Coast 3YO Guineas':['Gold Coast 3YO Guineas',1],
+  'Gold Coast 2YO Classic':['Magic Millions 2YO Classic',1],
+  'Gold Coast 3YO Guineas':['Magic Millions 3YO Guineas',1],
   'Hobart Cup':['Hobart Cup',0],
   'Lightning Stakes':['VRC Lightning Stakes',1],
   'Launceston Cup':['Launceston Cup',1],
@@ -733,6 +736,25 @@ const GRP19OLD={
   'Warrnambool Cup':['Warrnambool Cup',1],
   'Grafton Cup':['Grafton Cup',1],
   'The Big Dance':['Big Dance',1]
+};
+/* the names and distances of the first version of this programme -> now (saves that already took it) */
+const GRP20REN={
+  'George Main Stakes':['King Charles III Stakes',1],
+  'Cantala Stakes':['Champions Mile',1],
+  'Victoria Racing Club Stakes':['Champions Sprint',1],
+  'L.K.S. Mackinnon Stakes':['Champions Stakes',1],
+  'The Banner':['Inglis Banner',1],
+  'Wyong 2YO Classic':['Magic Millions Wyong 2YO Classic',1],
+  'The Nursery':['Inglis Nursery',1],
+  'Gold Coast 2YO Classic':['Magic Millions 2YO Classic',1],
+  'Gold Coast 3YO Guineas':['Magic Millions 3YO Guineas',1],
+  'Gold Coast Sale Cup':['Magic Millions Cup',1],
+  'The Classic':['Inglis Classic',1],
+  'Perth 3YO Trophy':['Magic Millions 3YO Trophy',1],
+  'Perth 2YO Classic':['Magic Millions Perth 2YO Classic',1],
+  'Alister Clark Stakes':['Alister Clark Stakes',0],
+  'Moonee Valley Fillies Classic':['Moonee Valley Fillies Classic',0],
+  'St Albans Stakes':['St Albans Stakes',0]
 };
 
 /* ---- swap the game's stakes races for the official list (runs once, when the game loads) ---- */
@@ -817,10 +839,10 @@ function trim19(races){
 /* ---- saves: race names, targets, slots, records and this week's card move to the official programme ---- */
 let G19DID=false;
 const grp19Done=()=>{const d=G19DID;G19DID=false;return d;};
-const grp19Mark=()=>{G.flags=G.flags||{};G.flags.grp19=1;};
+const grp19Mark=()=>{G.flags=G.flags||{};G.flags.grp19=1;G.flags.grp20=1;};
 function grp19Load(){
-  if(!G||!G.horses)return false;G.flags=G.flags||{};if(G.flags.grp19)return false;
-  const OLD=GRP19OLD,nn=x=>OLD[x]?OLD[x][0]:x,feat=nm=>CONFIG.features.find(f=>f.nm===nm);
+  if(!G||!G.horses)return false;G.flags=G.flags||{};if(G.flags.grp20)return false;
+  const first=!G.flags.grp19,OLD=first?GRP19OLD:GRP20REN,nn=x=>OLD[x]?OLD[x][0]:x,feat=nm=>CONFIG.features.find(f=>f.nm===nm);
   const rn=o=>{if(o&&o.nm&&OLD[o.nm])o.nm=OLD[o.nm][0];};
   (G.trophies||[]).forEach(rn);(G.honours||[]).forEach(rn);(G.hl||[]).forEach(rn);
   for(const h of [...(G.horses||[]),...(G.elite||[])]){(h.hist||[]).forEach(rn);(h.last||[]).forEach(rn);}
@@ -836,7 +858,8 @@ function grp19Load(){
       if(absWeek(t.season,t.wk)<now)moved.push(`${h.name}: ${theR(n)} is now in week ${f.wk}, so it has been missed this season`);return;}
     if(a===now)return;
     // an everyday Listed race that has gone: an official stakes race that week at a similar trip, or the same race in its new grade
-    const card=cardAt(a);if(findTargetRace(t,card))return;
+    const card=cardAt(a),fr=findTargetRace(t,card);if(fr){if(fr.tr!==t.tr||fr.dow!==(t.dow??fr.dow))Object.assign(t,{tr:fr.tr,dow:fr.dow,rid:fr.id});return;}
+    if(!first)return;
     const same=card.find(r=>r.id===t.rid&&r.tr===t.tr&&r.d===t.d)||card.find(r=>!r.feature&&r.tr===t.tr&&r.d===t.d&&r.dow===(t.dow??r.dow));
     const stk=gap=>card.filter(r=>r.feature&&!r.overseas&&STAKES.includes(r.cls)&&r.st===t.st&&Math.abs(r.d-t.d)<=gap&&!ageSexWhy(h,r)&&!r.slot&&!r.saleGrad&&!r.rest&&!r.cup&&(r.cls!=='G1'||t.cls==='G1'))
       .sort((x,y)=>(x.cls!==t.cls)-(y.cls!==t.cls)||Math.abs(x.d-t.d)-Math.abs(y.d-t.d))[0];
@@ -850,17 +873,18 @@ function grp19Load(){
       if(s)h.target={rid:s.rid,season:s.season,wk:s.wk,nm:s.nm,tr:s.tr,st:s.st,d:s.d,cls:s.cls,prize:s.prize,dow:s.dow};
       else{h.campaign=null;h.target=null;if(h.plan==='target')h.plan='auto';}}
     else if(fix(h.target,h)===false){h.target=null;if(h.plan==='target')h.plan='auto';}}
-  card19();
+  card19(OLD);
   for(const h of G.horses){if(h.trainer!=='me')continue;   // targets this week point at this week's races again
     for(const t of [h.target,h.campaign&&h.campaign.steps[h.campaign.i]])if(t&&absWeek(t.season,t.wk)===now){const r=G.card.find(x=>x.nm===t.nm&&x.tr===t.tr)||G.card.find(x=>x.nm===t.nm);if(r)t.rid=r.id;}}
-  news('The calendar now runs on the official Group and Listed programme: registered race names with no sponsors, real dates and tracks, and real conditions (weight-for-age, set weights and penalties, quality handicaps and handicaps).');
+  news(first?'The calendar now runs on the official Group and Listed programme: registered race names, real dates and tracks, and real conditions (weight-for-age, set weights and penalties, quality handicaps and handicaps).'
+    :'The King Charles III Stakes, the Champions Stakes, Sprint and Mile, and the Magic Millions and Inglis races are back under those names, and the Cox Plate and the other races run at Moonee Valley in 2024/25 are back at the Valley.');
   if(moved.length)news(`Moved races: ${moved.join('; ')}.`);
   if(gone.length)news(`These targets were everyday Listed races that are no longer on the calendar, so they need a new race: ${gone.join(', ')}.`);
-  G.flags.grp19=1;G19DID=true;return true;
+  G.flags.grp19=1;G.flags.grp20=1;G19DID=true;return true;
 }
-function card19(){   // this week's races take their new names and conditions; races that moved weeks come off
+function card19(OLD){   // this week's races take their new names and conditions; races that moved weeks come off
   if(!G.card||!G.card.length)return;let fresh;try{fresh=genCardFor(G.season,G.week);}catch(e){return;}
-  const OLD=GRP19OLD,done=r=>G.done&&G.done[r.id],key=r=>r.st+'|'+r.tr+'|'+r.dow,ran=new Set(G.card.filter(done).map(key)),off=new Set();
+  const done=r=>G.done&&G.done[r.id],key=r=>r.st+'|'+r.tr+'|'+r.dow,ran=new Set(G.card.filter(done).map(key)),off=new Set();
   for(const r of G.card){if(!r.feature||r.overseas||r.hkDom||done(r)||ran.has(key(r)))continue;
     const n=OLD[r.nm]?OLD[r.nm][0]:r.nm,fr=fresh.find(x=>x.feature&&!x.overseas&&x.nm===n);
     if(fr){const mv=fr.tr!==r.tr||fr.dow!==r.dow;
@@ -869,7 +893,7 @@ function card19(){   // this week's races take their new names and conditions; r
       if(G.ff)delete G.ff[r.id];
       for(const nm of G.noms.filter(x=>x.rid===r.id)){const h=G.horses.find(x=>x.id===nm.hid);const why=h&&ageSexWhy(h,r);
         if(why){G.noms=G.noms.filter(x=>x!==nm);news(`${h.name} comes out of ${theR(r.nm)}: ${why.toLowerCase()}.`);}}}
-    else if(OLD[r.nm])off.add(r);}
+    else if(OLD[r.nm]||CONFIG.features.some(f=>f.nm===n&&f.wk!==G.week))off.add(r);}
   for(const r of off){for(const nm of G.noms.filter(x=>x.rid===r.id)){const h=G.horses.find(x=>x.id===nm.hid);if(h)news(`${h.name} comes out of ${theR(r.nm)}: the race has moved to another week.`);}
     G.noms=G.noms.filter(x=>x.rid!==r.id);}
   G.card=G.card.filter(r=>!off.has(r));
