@@ -17,6 +17,7 @@ self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET') return;
   const u = new URL(r.url);
+  if (u.pathname.endsWith('/version.txt')) return;   // the new-version check always asks the network
   // the game page: newest version when online, the cached copy when offline
   if (r.mode === 'navigate' || (u.origin === location.origin && u.pathname.endsWith('/index.html'))) {
     e.respondWith(fetch(r).then(res => {

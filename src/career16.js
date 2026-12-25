@@ -67,9 +67,12 @@ function restWhy(r){
   const b=baseOf(),st=r.restSt||'NSW',ok=r.rest==='nonmetro'?b.tier!=='metro':b.tier===r.rest;
   if(b.st!==st||!ok)return `${st} ${REST_NM[r.rest]||r.rest}-trained horses only (you train at ${b.tr})`;return null;}
 // which restricted races a base can run in
-function restFor(st,tier){const out=CONFIG.features.filter(f=>f.rest&&(f.restSt||'NSW')===st&&(f.rest===tier||(f.rest==='nonmetro'&&tier!=='metro'))&&(!f.from||G&&G.season>=f.from||!G));
-  const wk=st==='NSW'?(tier==='country'?['Highways (most Saturdays in Sydney)']:tier==='provincial'?['Midways (every second Saturday in Sydney)']:[]):[];
-  return [...wk,...out.map(f=>`the ${f.nm.replace(/^The /,'')} (${moneyK(f.p)}, ${f.tr})`)];}
+function restFor(st,tier){ // the weekly races first, then each series once (its heats aren't listed one by one), then single races
+  const feats=CONFIG.features.filter(f=>f.rest&&(f.restSt||'NSW')===st&&(f.rest===tier||(f.rest==='nonmetro'&&tier!=='metro'))&&(!f.from||G&&G.season>=f.from||!G));
+  const city=CONFIG.states[st].city,wk=tier==='country'?[st==='NSW'?'Highways (most Saturdays in Sydney)':`Country Showcase races (most Saturdays in ${city})`]:tier==='provincial'?[st==='NSW'?'Midways (every second Saturday in Sydney)':`Provincial Showcase races (every second Saturday in ${city})`]:[];
+  const out=[];for(const f of feats){const sr=seriesOf({nm:f.nm});if(sr&&!sr.final)continue;
+    out.push(sr?`the ${sr.S.nm} (heats, then a ${moneyK(f.p)} final at ${f.tr})`:`the ${f.nm.replace(/^The /,'')} (${moneyK(f.p)}, ${f.tr})`);}
+  return [...wk,...out];}
 function moveBase(tier,tr){
   const b=baseOf(),S=CONFIG.states[b.st];if(G.hk)return 'You train in Hong Kong';
   if(!S.tracks[tier]||!S.tracks[tier].includes(tr))return 'No such track';if(b.tier===tier&&b.tr===tr)return 'You are already there';

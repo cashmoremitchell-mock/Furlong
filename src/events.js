@@ -9,7 +9,7 @@ function startNewGame(){
   const s=UI.start;s.trainer=($('#sTrainer')||{}).value||s.trainer;s.stable=($('#sStable')||{}).value||s.stable;
   const slot=s.slot||freeSlot()||1;UI.rollback=UI.rollback||{};UI.rollback[slot]=true;
   newGame({slot,state:s.state,tier:s.tier||'metro',track:s.track,diff:s.diff||'normal',trainer:s.trainer.trim()||'You',stable:s.stable.trim()||'Paddock Lane Racing',silks:{...s.silks}});
-  UI.tab='home';UI.view=null;UI.rd={};saveGame();render();window.scrollTo(0,0);
+  (G.flags=G.flags||{}).wnSeen=WHATS_NEW[0][0];UI.tab='home';UI.view=null;UI.rd={};saveGame();render();window.scrollTo(0,0);
   toast(`Welcome to ${G.stable}. Set training, then enter some races.`);
 }
 const ACT={

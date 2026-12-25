@@ -16,7 +16,7 @@ OUT = os.path.join(ROOT, 'site' if WEB else 'dist')
 # same name replaces an earlier one. Add new modules at the end of their group.
 ORDER = ['config', 'engine',
          'career', 'career2', 'career3', 'career4', 'career5', 'career6', 'career7', 'career8',
-         'career9', 'career10', 'career11', 'career12', 'career13', 'career14', 'career15', 'career16', 'career17',
+         'career9', 'career10', 'career11', 'career12', 'career13', 'career14', 'career15', 'career16', 'career17', 'career18',
          'view3d', 'view3d2', 'view3d3', 'view3d4', 'view3d5', 'view3d6', 'view3d7', 'view3d8', 'view3d9',
          'ui', 'ui2', 'ui3', 'ui4', 'ui5', 'ui6', 'ui7', 'ui8', 'ui9', 'ui10', 'ui11', 'ui12',
          'ui13', 'ui14', 'ui15', 'ui16', 'ui17',
@@ -46,9 +46,19 @@ def main():
                 '<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n')
         shell = shell.replace('<title>Furlong</title>', '<title>Furlong</title>\n' + head, 1)
         # the offline cache, and a request that the browser keeps this site's saves even when space runs low
+        ver = hashlib.sha256((shell + css + js).encode('utf-8')).hexdigest()[:12]
+        # when a newer version is live, say so: phones keep a home-screen app open for days without reloading it
+        upd = ("<script>(function(){var V='" + ver + "';function chk(){if(document.hidden)return;"
+               "fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();"
+               "if(!t||t===V||document.getElementById('updBar'))return;var b=document.createElement('button');b.id='updBar';"
+               "b.textContent='A new version of Furlong is out. Tap to load it';"
+               "b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:9999;padding:14px 16px;border:0;border-radius:12px;"
+               "background:#ff6a3d;color:#0b241d;font:700 15px system-ui,-apple-system,sans-serif;box-shadow:0 6px 24px #0008';"
+               "b.onclick=function(){location.reload()};document.body.appendChild(b);}).catch(function(){})}"
+               "document.addEventListener('visibilitychange',chk);setInterval(chk,10*60*1000);setTimeout(chk,8000);})();</script>\n")
         tail = ("<script>if('serviceWorker' in navigator)addEventListener('load',()=>"
                 "navigator.serviceWorker.register('sw.js').catch(()=>{}));"
-                "try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{});}catch(e){}</script>\n")
+                "try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{});}catch(e){}</script>\n" + upd)
     out = (shell + '\n<style>\n' + css + '</style>\n<script>\n(()=>{\n"use strict";\n' + js +
            '\n})();\n</script>\n' + tail + '</body>\n</html>\n')
 
@@ -70,6 +80,8 @@ def main():
             sw = f.read().replace('__VERSION__', h.hexdigest()[:12])
         with open(os.path.join(OUT, 'sw.js'), 'w', encoding='utf-8') as f:
             f.write(sw)
+        with open(os.path.join(OUT, 'version.txt'), 'w', encoding='utf-8') as f:
+            f.write(ver + '\n')
     print(f'{os.path.relpath(OUT, ROOT)}/index.html: {len(out):,} bytes')
 
 

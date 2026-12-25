@@ -3,8 +3,8 @@
 /* ---- new game: which track to open the stable at ---- */
 function baseStartHtml(s){
   const S=CONFIG.states[s.state],tier=s.tier||'metro',list=S.tracks[tier]||[];if(!list.includes(s.track))s.track=list[0];
-  const nswNote=t=>{const L=restFor(s.state,t);return L.length?L.slice(0,2).join(' and ').replace(/ \([^)]*Sydney\)/,''):'';};
-  return `<h3 style="font-size:20px;margin:16px 0 4px">Open your stable at</h3><p class="note" style="margin:0">Country and provincial yards start with less money but cost less to run, and get restricted races of their own${s.state==='TAS'?' (none in Tasmania)':''}.</p>
+  const nswNote=t=>{const L=restFor(s.state,t);return L.length?L.slice(0,2).map(x=>x.replace(/ \([^)]*\)/g,'')).join(' and '):'';};
+  return `<h3 style="font-size:20px;margin:16px 0 4px">Open your stable at</h3><p class="note" style="margin:0">Country and provincial yards start with less money but cost less to run, and get races of their own: weekly races in town and a series with heats and a final at a metro track.</p>
   <div class="tiers">${['metro','provincial','country'].map(t=>{const B=BASE_T[t],n=nswNote(t);return `<button class="stc" aria-pressed="${tier===t}" data-act="pickTier" data-v="${t}"><b>${B.nm}</b><span>${moneyK(Math.round(S.startMoney*B.money*(DIFFS[s.diff||'normal']||DIFFS.normal).money))} to start · costs ${t==='metro'?'full':Math.round(B.cost*100)+'%'}</span><span>${n?'Eligible for '+n:t==='metro'?'Best owners, toughest rivals':'Cheaper, smaller owners'}</span></button>`;}).join('')}</div>
   <div class="trkpick">${list.map(tr=>`<button class="pill2" aria-pressed="${s.track===tr}" data-act="pickTrack" data-v="${esc(tr)}">${esc(tr)}</button>`).join('')}</div>`;
 }
@@ -172,6 +172,9 @@ function slotDealSheet(id){
 
 /* ---- help: how everything works, and what's new ---- */
 const WHATS_NEW=[
+  ['Country and provincial series in every state','Each state now has heats at its country and provincial tracks, and the first two in each heat qualify for a final in town: Victoria\u2019s Country Series and a Provincial Series, the Battle of the Bush and a Provincial Series in Queensland, NSW\u2019s Provincial Championships, SA\u2019s country sprint, mile and provincial series, WA\u2019s two championships and two new Tasmanian series. Only horses from that state\u2019s country or provincial yards can run.'],
+  ['Showcase races','Outside NSW, every Saturday metro card now has a Country Showcase most weeks and a Provincial Showcase every second week, like the Highways and Midways in Sydney.'],
+  ['What\u2019s new on the website','On the website, a banner now tells you when a new version is out, and this list shows what changed once it loads.'],
   ['Real jockeys and trainers','Every jockey and rival stable now carries a real name, state by state: James McDonald, Craig Williams, Chris Waller, Ciaron Maher and the rest, plus Hong Kong and the riders and trainers abroad. Their form and results in your game are simulated.'],
   ['Godolphin, Coolmore and Yulong','Three more breeding operations can hire you as their private trainer, each in its own colours. Coolmore horses race in any of its three sets.'],
   ['Tracks abroad rebuilt','ParisLongchamp, Leopardstown, Churchill Downs, Tokyo, Chukyo, Meydan and Ellerslie each have their real layout, stands and winning post. The Kentucky Derby is on dirt, rated Fast, Good, Muddy or Sloppy. The Breeders\u2019 Cup races are on the turf course inside it, and Meydan races under lights.'],
@@ -208,12 +211,18 @@ function helpHtml(){
   return `<div class="card wnew"><b style="font-size:18px">What's new</b><ul>${WHATS_NEW.map(([t,d])=>`<li><b>${esc(t)}.</b> ${esc(d)}</li>`).join('')}</ul></div>
   <div class="helps">${helpTopics().map(([k,t,body])=>`<details class="help" ${open===k?'open':''}><summary>${esc(t)}</summary><div class="hbody">${body}</div></details>`).join('')}</div>`;
 }
-function whatsNewSheet(){
-  (G.flags=G.flags||{}).wn18=1;
-  openSheet(`${sheetHead("What's new in Furlong")}<ul class="wnl">${WHATS_NEW.map(([t,d])=>`<li><b>${esc(t)}.</b> ${esc(d)}</li>`).join('')}</ul>
-  <div class="row" style="margin-top:10px"><button class="btn pri" data-act="close">Got it</button><button class="btn" data-act="helpGo">Open Help</button></div>`);
+function wnSeenTitle(){const f=G.flags||{};if(f.wnSeen)return f.wnSeen;if(f.wn18)return 'Real jockeys and trainers';if(f.wn17)return 'Tracks abroad rebuilt';return null;}
+function whatsNewSheet(all){
+  const seen=wnSeenTitle(),k=WHATS_NEW.findIndex(x=>x[0]===seen),items=all||k<0?WHATS_NEW.slice(0,all?WHATS_NEW.length:8):WHATS_NEW.slice(0,k);
+  (G.flags=G.flags||{}).wnSeen=WHATS_NEW[0][0];try{saveGame();}catch(e){}
+  openSheet(`${sheetHead("What's new in Furlong")}<ul class="wnl">${(items.length?items:WHATS_NEW.slice(0,3)).map(([t,d])=>`<li><b>${esc(t)}.</b> ${esc(d)}</li>`).join('')}</ul>
+  <div class="row" style="margin-top:10px"><button class="btn pri" data-act="close">Got it</button><button class="btn" data-act="helpGo">Everything in Help</button></div>`);
 }
-function whatsNewCheck(){if(G&&!(G.flags||{}).wn18&&(G.week>3||G.horses.length>4||(G.trophies||[]).length))setTimeout(()=>{if(!document.querySelector('#sheetHost .sheet'))whatsNewSheet();},900);else if(G){(G.flags=G.flags||{}).wn18=1;}return false;}
+// shows what changed since you last looked, on the website and in Claude alike; a brand-new career just starts from here
+function whatsNewCheck(){if(!G)return false;G.flags=G.flags||{};const top=WHATS_NEW[0][0];if(wnSeenTitle()===top){G.flags.wnSeen=top;return false;}
+  const fresh=G.week<=2&&G.season===CONFIG.startSeason&&!(G.stats&&G.stats.s)&&!(G.trophies||[]).length;
+  if(fresh){G.flags.wnSeen=top;return false;}
+  setTimeout(()=>{if(!document.querySelector('#sheetHost .sheet'))whatsNewSheet();},900);return false;}
 
 /* ---- overseas trip planner: how each horse fits the race (trip and grade) ---- */
 // trip fit on the race model's own curve (suitScore): the score falls off faster going further than going shorter

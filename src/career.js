@@ -175,7 +175,7 @@ function genCardFor(season,wk){
         races.push({id:`${season}-${wk}-m${mi++}`,season,wk,dow:M.dow,st,tier,tr,mid:!!M.mid,nm:`${C.name} ${d}m`,cls,d,...gg,dir:trackDir(st,tr),
           prize:Math.round(((CONFIG.prize[tier][cls]||50000)*(tier==='metro'?(M.mid?.6:1):.82)*S.prizeMult*DF().prize)/500)*500,par:racePar(bmCap(cls,C.par+CONFIG.tierPar[tier]+S.strength-(M.mid?1:0)),{},wk),age:null,
           field:ri(CONFIG.card[tier].field[0],CONFIG.card[tier].field[1]),hcp:true,order:M.dow*1000+{provincial:2,metro:3}[tier]*100+m.k+20+i});});}});
-  restCard(season,wk,races,metroM);hkCard(season,wk,races);
+  restCard(season,wk,races,metroM);restCardAll(season,wk,races,metroM);hkCard(season,wk,races);
   rndSrc=mulberry(hash(G.seed+':n:'+season+':'+wk));let ni=0;
   if(wk>=CONFIG.nightWeeks[0]&&wk<=CONFIG.nightWeeks[1])for(const N of CONFIG.night||[]){const S=CONFIG.states[N.st],C=CONFIG.card.metro,g0=genGoing(wk,N.st),fx=races.find(x=>x.st===N.st&&x.tr===N.tr&&x.dow===N.dow),gg=fx?{going:fx.going,goingN:fx.goingN}:g0;
     const slots=[...N.slots];if(wk%4===0)slots.push('L');
