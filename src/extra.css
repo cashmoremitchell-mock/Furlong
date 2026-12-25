@@ -486,3 +486,6 @@ details.help .hbody p{margin:0 0 8px}details.help .hbody ul{margin:0 0 6px;paddi
 .pill.gr-g2{background:#c7ccd2;color:#13181c}
 .pill.gr-g3{background:#b7793f;color:#fff7ee}
 .pill.gr-l{background:#2f7a60;color:#f3efe3}
+/* ---- work focus chips: wrap inside the card, never squeeze the words (the stable filter row above still scrolls) ---- */
+.focus .fchips{flex-wrap:wrap;overflow:visible;margin:8px 0;padding:0}
+.fchips button{flex:0 0 auto;white-space:nowrap}
