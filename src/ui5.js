@@ -8,7 +8,7 @@ function campaignSheet(id,pick){
     const [a,rid]=pick,goal=cardAt(a).find(r=>r.id===rid);if(!goal)return;
     const steps=planCampaign(h,a,goal),why=targetWhy(h,goal);UI.campDraft={hid:id,steps};
     openSheet(`${sheetHead('Campaign: '+esc(goal.nm))}
-    <p class="note" style="margin-top:0">${steps.length>1?`${steps.length-1} lead-up run${steps.length>2?'s':''} about three weeks apart, then the big one. Each run is set as a target, so training peaks for it, and the stable enters it for you in race week.${a-nowAbs()>12?' Until its build-up starts, about 8 weeks before the first run, it keeps racing as normal.':''}`:`It's too close for lead-up runs, so ${esc(h.name)} goes straight to the ${esc(goal.nm)}.`}</p>
+    <p class="note" style="margin-top:0">${steps.length>1?`${steps.length-1} lead-up run${steps.length>2?'s':''} about three weeks apart, then the big one. Lead-ups stay where the horse is, moving at most once to the big race's state. Each run is set as a target, so training peaks for it, and the stable enters it for you in race week.${a-nowAbs()>12?' Until its build-up starts, about 8 weeks before the first run, it keeps racing as normal.':''}`:`It's too close for lead-up runs, so ${esc(h.name)} goes straight to the ${esc(goal.nm)}.`}</p>
     ${campTimeline(h,steps,-1,null,true)}
     ${why?`<p class="note gold">${esc(why)} today. It has to earn that in its lead-ups, or it will skip the ${esc(goal.nm)}.</p>`:''}
     ${h.campaign?`<p class="note">This replaces its current campaign.</p>`:''}
