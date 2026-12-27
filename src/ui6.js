@@ -60,15 +60,19 @@ function highlightsHtml(){
 
 /* ---- private offers ---- */
 function findAnyHorse(id){let h=G.horses.find(x=>x.id===id)||G.elite.find(x=>x.id===id);if(h)return h;for(const d of Object.values(UI.rd||{}))for(const e of (d.field||[]))if(e.h.id===id)return e.h;return null;}
-function offerSheet(id){
+function offerSheet(id,buyer){
   const h=findAnyHorse(id);if(!h||h.trainer==='me')return;const ask=askOf(h),tr=G.rivals.find(x=>x.id===h.trainer),bd=Math.round((h.bestDist||1400)/100)*100;
   const opts=[.8,.9,1,1.15,1.3].map(f=>Math.round(ask*f/1000)*1000),word=p=>p>=.95?'They will take it':p>=.6?'Likely':p>=.3?'Maybe':p>0?'Unlikely':'No chance';
-  UI.offer={id,opts};
+  const reqs=ownerReqsFor(h);buyer=buyer||(UI.offer&&UI.offer.id===id&&UI.offer.buyer)||'me';const oq=buyer!=='me'?reqs.find(o=>o.id===buyer):null;if(!oq)buyer='me';
+  const funds=oq?oq.budget:G.money,short=oq?' · over their budget':' · not enough in the bank';
+  UI.offer={id,opts,buyer};
   openSheet(`${sheetHead('Make an offer')}
   <div class="row">${silksSvg(h.silks,34)}<div><b style="font:700 24px 'Saira Condensed','Arial Narrow',sans-serif">${esc(h.name)}</b><div class="mute">${h.age}yo ${SEXN[h.sex]} · trained by ${esc(tr?tr.name:'another stable')} in ${esc(locName(h.loc))}</div></div></div>
   <div class="kpis"><div>${h.rt||'—'}<small>Rating</small></div><div>${h.rec.s}: ${h.rec.w}-${h.rec.p}-${h.rec.t}<small>Record</small></div><div>${esc(h.form||'—')}<small>Form</small></div><div>~${bd}m<small>Best trip</small></div><div>${moneyK(ask)}<small>Their asking price</small></div></div>
+  ${reqs.length?`<h3 class="h3" style="margin:12px 0 6px">Who's buying?</h3><div class="chips wrapc"><button class="chip2" data-act="offerBuyer" data-v="me" aria-pressed="${buyer==='me'}">You · ${moneyK(G.money)}</button>${reqs.map(o=>`<button class="chip2" data-act="offerBuyer" data-v="${o.id}" aria-pressed="${buyer===o.id}">${esc(o.name)} · up to ${moneyK(o.budget)}</button>`).join('')}</div>
+  ${oq?`<p class="note" style="margin:6px 0">${esc(oq.name)} pays for it and you train it: you earn 5% commission plus training fees, and their enquiry is filled.</p>`:''}`:''}
   <p class="note">The price moves with its rating and recent form. Its owners will think about one offer a month. You won't know its habits or exact ability until it's in your stable.</p>
   ${!canOffer(h)?`<div class="empty">They turned down an offer recently. Try again in ${4-(nowAbs()-h.offerWk)} week${4-(nowAbs()-h.offerWk)===1?'':'s'}.</div>`
   :!hasRoom()?`<div class="empty">Your stable is full. Free up a box first.</div>`
-  :`<div class="opts">${opts.map((v,k)=>{const p=offerChance(h,v);return `<button class="opt" data-act="offerGo" data-k="${k}" ${G.money<v?'disabled':''}><b>${moneyK(v)}</b><span>${word(p)}${G.money<v?' · not enough in the bank':''}</span></button>`;}).join('')}</div>`}`);
+  :`<div class="opts">${opts.map((v,k)=>{const p=offerChance(h,v);return `<button class="opt" data-act="offerGo" data-k="${k}" ${funds<v?'disabled':''}><b>${moneyK(v)}</b><span>${word(p)}${funds<v?short:''}</span></button>`;}).join('')}</div>`}`);
 }

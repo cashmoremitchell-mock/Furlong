@@ -93,11 +93,14 @@ const ACT={
   reel:d=>{closeSheet();openReel(+d.v,d.rec==='1');},
   reelSkip:()=>{if(RV&&RV.mode==='reel'){if(RV.ci+1<RV.clips.length)reelLoad(RV.ci+1);else{RV.phase='end';RV.pt=0;raceCtrls();}}},
   offer:d=>offerSheet(d.id),
-  offerGo:d=>{const o=UI.offer;if(!o)return;const h=findAnyHorse(o.id),amt=o.opts[+d.k];if(!h||G.money<amt)return;const res=makeOffer(h,amt);
-    if(res.ok){buyFromRival(h,amt);saveGame();closeSheet();render();toast(`${h.name} is yours for ${moneyK(amt)}.`);}
-    else if(res.counter){o.counter=res.counter;saveGame();openSheet(`${sheetHead('Counter-offer')}<p>${esc(h.name)}'s owners said no to ${moneyK(amt)}, but they would take <b class="gold">${moneyK(res.counter)}</b>.</p><div class="row"><button class="btn pri" data-act="counterYes" ${G.money<res.counter?'disabled':''}>Pay ${moneyK(res.counter)}</button><button class="btn ghost" data-act="close">Walk away</button></div>`);}
+  offerBuyer:d=>{if(UI.offer)offerSheet(UI.offer.id,d.v);},
+  offerGo:d=>{const o=UI.offer;if(!o)return;const h=findAnyHorse(o.id),amt=o.opts[+d.k],how=offerHow(o);if(!h||offerFunds(o)<amt)return;const res=makeOffer(h,amt);
+    if(res.ok){buyFromRival(h,amt,how);saveGame();closeSheet();render();toast(how.mode==='owner'?`${h.name} is bought for ${h.owner} at ${moneyK(amt)}, and comes to you.`:`${h.name} is yours for ${moneyK(amt)}.`);}
+    else if(res.counter){o.counter=res.counter;saveGame();openSheet(`${sheetHead('Counter-offer')}<p>${esc(h.name)}'s owners said no to ${moneyK(amt)}, but they would take <b class="gold">${moneyK(res.counter)}</b>.</p><div class="row"><button class="btn pri" data-act="counterYes" ${offerFunds(o)<res.counter?'disabled':''}>${how.mode==='owner'?'Buy for '+esc(((G.ownerReqs.find(x=>x.id===how.ownerId))||{}).name||'them')+' at ':'Pay '}${moneyK(res.counter)}</button><button class="btn ghost" data-act="close">Walk away</button></div>`);}
     else{saveGame();closeSheet();toast(`${h.name}'s owners turned down ${moneyK(amt)}.`);}},
-  counterYes:()=>{const o=UI.offer,h=o&&findAnyHorse(o.id);if(!h||!o.counter||G.money<o.counter||!hasRoom())return;buyFromRival(h,o.counter);saveGame();closeSheet();render();toast(`${h.name} is yours for ${moneyK(o.counter)}.`);},
+  counterYes:()=>{const o=UI.offer,h=o&&findAnyHorse(o.id);if(!h||!o.counter||offerFunds(o)<o.counter||!hasRoom())return;const how=offerHow(o);buyFromRival(h,o.counter,how);saveGame();closeSheet();render();toast(how.mode==='owner'?`${h.name} is bought for ${h.owner} at ${moneyK(o.counter)}, and comes to you.`:`${h.name} is yours for ${moneyK(o.counter)}.`);},
+  ownerShop:d=>ownerShopSheet(d.v),
+  offerFor:d=>offerSheet(d.id,d.v),
   focus:d=>{const h=hById(d.id);if(!h)return;if(planOf(h)==='manual'&&d.v)h.training=d.v;else h.focus=d.v||null;saveGame();render();},
   train:d=>{const h=hById(d.id);if(!h)return;if(h.status==='spelling'&&h.brk){if(!canCutBreak(h)){toast(`${h.name} is spelling: back in work in ${h.brk.left} week${h.brk.left===1?'':'s'}.`);return;}endBreak(h,true);}h.plan='manual';h.training=d.v;saveGame();render();},
   brk:d=>{const h=hById(d.id);if(!h)return;startBreak(h,d.k,+d.v);saveGame();render();toast(`${h.name}: ${d.k==='letup'?'let-up':d.k==='farm'?'pre-training farm':'spell'} for ${d.v} week${+d.v===1?'':'s'}.`);},

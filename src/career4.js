@@ -138,11 +138,12 @@ function makeOffer(h,amt){
   const ask=askOf(h);if(amt>=ask*.85&&chance(.6))return {ok:false,counter:Math.round(ask*(.97+rnd()*.1)/1000)*1000};
   return {ok:false};
 }
-function buyFromRival(h,price){
+function buyFromRival(h,price,how){
   const from=(G.rivals.find(x=>x.id===h.trainer)||{name:'its trainer'}).name;
   if(h.elite){G.elite=G.elite.filter(x=>x!==h);h.elite=false;}
   h.hist=h.hist||[];h.recD=h.recD||{};h.recT=h.recT||{};h.recG=h.recG||{};h.wins=h.wins||{};h.earn=h.earn||0;
   h.known=Object.fromEntries(KEYS.map(k=>[k,k==='tal'?.45:k==='dir'||k==='travel'?.1:.3]));h.err=Object.fromEntries(KEYS.map(k=>[k,rnd()*2-1]));
   h.quirks=h.quirks||rollQuirks();h.status='training';h.injury=null;h.training='gallop';h.cond=Math.max(55,h.cond||60);h.fatigue=Math.min(h.fatigue||0,.3);
-  acquire(h,price,{mode:'own',share:1});G.news.shift();news(`${from} sells ${h.name} to ${G.stable} for ${moneyK(price)}.`);
+  how=how||{mode:'own',share:1};const buyer=how.mode==='owner'?((G.ownerReqs.find(x=>x.id===how.ownerId)||{}).name||'an owner'):null;
+  acquire(h,price,how);G.news.shift();news(buyer?`${from} sells ${h.name} to ${buyer} for ${moneyK(price)}. It moves to ${G.stable}.`:`${from} sells ${h.name} to ${G.stable} for ${moneyK(price)}.`);
 }

@@ -529,3 +529,6 @@ details.help .hbody p{margin:0 0 8px}details.help .hbody ul{margin:0 0 6px;paddi
 .salehd{display:flex;align-items:center;gap:10px}.salehd .saleic{font-size:28px;line-height:1}.salehd small{display:block;color:var(--gold2);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:11px}.salehd b{font-size:19px}
 .salecard .row{align-items:center;justify-content:space-between}
 #tabs button{position:relative}#tabs button.dot::after{content:'';position:absolute;top:6px;left:calc(50% + 9px);width:9px;height:9px;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 2px var(--bg,#0d2a20)}
+/* ---- who's buying ---- */
+.chips.wrapc{margin:4px 0 8px}.chip2{border:1px solid var(--line);border-radius:99px;padding:8px 12px;font:600 14px Figtree,sans-serif;background:var(--card);color:var(--ink);text-align:left}
+.chip2[aria-pressed="true"]{background:var(--gold2);border-color:var(--gold2);color:#1a120b}

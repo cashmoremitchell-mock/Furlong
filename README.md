@@ -24,6 +24,7 @@ Every push to `main` builds, checks and tests the game, then publishes `site/` t
 | `src/config.js` | Tracks, race programme, prize money, classes and costs |
 | `src/career19.js` | The Group and Listed programme from Racing Australia's 2026/27 list: registered race names, dates, conditions and weights, with Moonee Valley's races at the Valley |
 | `src/career20.js` | Real track sizes and layouts for 28 more tracks, and Canberra, Albury, Wagga Wagga, Grafton and Oakbank as full tracks |
+| `src/ui29.js` | Buying from other trainers for owners who have enquired: who's buying on offers, a shortlist per enquiry |
 | `src/ui28.js` | Sales on Home: a card while a sale is on, the next four weeks' sales, a dot on the Sales tab |
 | `src/ui27.js` | Help and What's new for the Karaka and Ready2Race sales |
 | `src/ui26.js` | Stable boxes card on the Facilities page, full-stable messages |
