@@ -524,3 +524,8 @@ details.help .hbody p{margin:0 0 8px}details.help .hbody ul{margin:0 0 6px;paddi
 .tvrace .s{font-size:14px}.tvrace .s.gold{font-size:13px}
 /* ---- stable boxes ---- */
 .boxcard{display:grid;gap:6px}.boxrow{display:flex;justify-content:space-between;align-items:center;gap:10px}.boxrow .btn,.boxrow .pill{flex:none;white-space:nowrap}
+/* ---- sales on Home ---- */
+.salecard{background:linear-gradient(135deg,rgba(255,106,61,.16),rgba(255,106,61,.04));border:1px solid rgba(255,106,61,.45);border-radius:14px;padding:12px 14px;display:grid;gap:4px}
+.salehd{display:flex;align-items:center;gap:10px}.salehd .saleic{font-size:28px;line-height:1}.salehd small{display:block;color:var(--gold2);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:11px}.salehd b{font-size:19px}
+.salecard .row{align-items:center;justify-content:space-between}
+#tabs button{position:relative}#tabs button.dot::after{content:'';position:absolute;top:6px;left:calc(50% + 9px);width:9px;height:9px;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 2px var(--bg,#0d2a20)}

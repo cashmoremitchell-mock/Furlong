@@ -65,7 +65,7 @@ function header(){
   $('#tMoney').textContent=moneyK(G.money);$('#tMoney').className=G.money<0?'bad':'';
   $('#tRep').textContent=Math.round(G.rep);{const li=levelInfo();$('#tLv').textContent=li.L;$('#tLvBar').style.width=li.pct+'%';}
   document.querySelectorAll('.nic[data-ic]').forEach(el=>{if(!el.firstChild)el.innerHTML=icon(el.dataset.ic,22);});
-  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===UI.tab&&!UI.view?'page':b.dataset.v===UI.tab?'page':'false'));
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===UI.tab&&!UI.view?'page':b.dataset.v===UI.tab?'page':'false'));try{tabDots();}catch(e){}
 }
 function render(){
   header();
