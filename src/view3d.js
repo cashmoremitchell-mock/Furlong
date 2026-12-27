@@ -319,7 +319,7 @@ function updateScene(fs,dt){
   for(let i=0;i<n;i++){
     const d=fs.d[i],L=fs.L[i],P=rail(uOfD(d)),h=horses3[i],x=P.x+P.nx*L,z=P.z+P.nz*L;
     h.g.visible=true;h.g.position.set(x,0,z);h.g.rotation.y=Math.atan2(-P.tz,P.tx);
-    h.anim(d/6.4*Math.PI*2+h.off,fs.moving);
+    h.anim(d/6.4*Math.PI*2+h.off,fs.moving||fs.phase==='photo'||fs.phase==='protest');   // a photo freezes them mid-stride, not standing
     h.tag.visible=RV.tags&&fs.phase!=='photo'&&!fs.still&&(RV.cam!=='chase'||i===RV.follow);
     pos.push({i,d,L,x,z});
   }

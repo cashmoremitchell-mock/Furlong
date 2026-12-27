@@ -36,6 +36,12 @@ async function openRace(rid,mode,rewatch){
 }
 function loopStart(){if(!rafId){lastNow=performance.now();rafId=requestAnimationFrame(loop);}}
 function liveFS(){const H=RV.R.horses;return {d:H.map(h=>h.d),L:H.map(h=>h.L),moving:RV.R.rt>0,phase:RV.phase==='live'?'live':RV.phase};}
+/* the photo is taken as the winner's nose touches the line: a horse's position is the middle of its body, and its nose runs about
+   two metres ahead of that at full stretch, so the old frame (body on the line) showed it nearly a length past the post */
+const PHOTO_NOSE=1.95;
+function photoTime(w){const F=RV.frames,line=RV.D-PHOTO_NOSE;
+  if(F&&F.length>1)for(let k=1;k<F.length;k++){const a=F[k-1].d[w],b=F[k].d[w];if(b>=line&&a<line){const t=(line-a)/(b-a||1);return F[k-1].rt+(F[k].rt-F[k-1].rt)*t;}}
+  return RV.R&&RV.R.horses[w].fin!=null?RV.R.horses[w].fin:tLeaderAt(RV.D);}
 function frameAt(rt){
   const F=RV.frames;if(!F.length)return {d:RV.field.map(()=>0),L:RV.field.map(()=>1),moving:false};
   let lo=0,hi=F.length-1;if(rt<=F[0].rt)return {d:[...F[0].d],L:[...F[0].L],moving:false};if(rt>=F[hi].rt)return {d:[...F[hi].d],L:[...F[hi].L],moving:true};
@@ -89,8 +95,8 @@ function nextPost(force){
   if(force)RV.post=force;
   const p=RV.post.shift()||'results';RV.phase=p;RV.pt=0;RV.snap=true;
   if(p==='replay'){RV.tA=tLeaderAt(RV.D-110);const w=RV.result.order[0];RV.tB=(RV.R?RV.R.horses[w].fin:tLeaderAt(RV.D))+.9;}
-  if(p==='protest'&&RV.tw==null){const w=RV.result.fpp??RV.result.order[0];RV.tw=RV.R&&RV.R.horses[w].fin!=null?RV.R.horses[w].fin:tLeaderAt(RV.D);}
-  if(p==='photo'){const w=RV.result.fpp??RV.result.order[0];RV.tw=RV.R&&RV.R.horses[w].fin!=null?RV.R.horses[w].fin:tLeaderAt(RV.D);}
+  if(p==='protest'&&RV.tw==null){const w=RV.result.fpp??RV.result.order[0];RV.tw=photoTime(w);}
+  if(p==='photo'){const w=RV.result.fpp??RV.result.order[0];RV.tw=photoTime(w);}
   raceCtrls();
 }
 function closeRace(toResult){
