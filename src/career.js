@@ -481,7 +481,7 @@ function acquire(h,price,how){ // how: {mode:'own'|'syn'|'owner', share, ownerId
   if(how.mode==='owner'){const o=G.ownerReqs.find(x=>x.id===how.ownerId);h.share=0;h.owner=o?o.name:'Owner';mood(h.owner,8);hbook(h,`Commission (5%) buying ${h.name} for ${h.owner}`,price*.05);G.ownerReqs=G.ownerReqs.filter(x=>x.id!==how.ownerId);}
   else{const sh=how.share??1;h.share=sh;hbook(h,`Bought ${h.name}`,-price);if(sh<1){hbook(h,`Sold ${Math.round((1-sh)*100)}% of ${h.name} to owners`,price*(1-sh)*1.05);h.owner=`${h.name} Syndicate`;mood(h.owner,0);}}
   if(h.loc!==G.home&&!regionOf(h.loc)){const t=tripInfo(h.loc,G.home);hbook(h,`${h.name}: transport from ${h.loc}`,-t.cost);h.fatigue=clamp(h.fatigue+travelFatigue(h,t.days));}
-  h.loc=G.home;h.price=price;G.horses.push(h);reserveName(h.name);
+  h.loc=G.home;h.price=price;h.joinedA=nowAbs();G.horses.push(h);reserveName(h.name);
   news(`${G.stable} signs ${h.name} (${h.age}yo ${SEXN[h.sex]}) for ${moneyK(price)}.`);
 }
 

@@ -31,6 +31,7 @@ Every push to `main` builds, checks and tests the game, then publishes `site/` t
 | `src/ui25.js` | What's new notes for the world programme and owners' offers |
 | `src/ui24.js` | The Travel page: string at a glance, trips under way, horses by location, overseas races by country with flags, stables |
 | `src/ui23.js` | The review after skipping ahead: weeks, results, money in and out by kind |
+| `src/career31.js` | Owners warn before leaving (two weeks' notice), majority-owned horses stay, minority shares are paid out, idle time counts from when a horse joins |
 | `src/career30.js` | One-off re-plan of campaigns that hop between states (the planner keeps lead-ups where the horse is, then the target's state) |
 | `src/career29.js` | The Karaka yearling sale (yearlings flown from New Zealand, Karaka Millions 2YO and 3YO for its graduates) and the Inglis Ready2Race breeze-up sale |
 | `src/career28.js` | About 80 more races abroad, Saudi Arabia, new courses, trips booked across the turn of the season, owners' offers paced by reputation, stable boxes (club allowance by base and reputation, built and paid for) |

@@ -229,4 +229,4 @@ function genHitSale(sale){
 function startImport(h,rg){const c=importCost(rg);hbook(h,`${h.name}: flight and quarantine from ${CONFIG.regions[rg].name}`,-c);
   h.loc=G.home;h.status='quarantine';h.training='easy';h.imp={rg,left:importWeeks(rg)};
   news(`${h.name} will fly out of ${CONFIG.regions[rg].name} after pre-export quarantine, then quarantine here: in your stable in about ${h.imp.left} weeks.`);}
-function importsWeekly(){for(const h of G.horses)if(h.imp&&h.trainer==='me'){h.imp.left--;if(h.imp.left<=0){const yr=h.imp.yr;h.imp=null;h.loc=G.home;if(!yr)h.status='training';news(yr?`${h.name} has landed and joins the yearlings at home.`:`${h.name} is out of quarantine and settling into the stable.`);}}}
+function importsWeekly(){for(const h of G.horses)if(h.imp&&h.trainer==='me'){h.imp.left--;if(h.imp.left<=0){const yr=h.imp.yr;h.imp=null;h.loc=G.home;h.joinedA=nowAbs();if(!yr)h.status='training';news(yr?`${h.name} has landed and joins the yearlings at home.`:`${h.name} is out of quarantine and settling into the stable.`);}}}

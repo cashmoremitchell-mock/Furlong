@@ -144,6 +144,6 @@ function buyFromRival(h,price,how){
   h.hist=h.hist||[];h.recD=h.recD||{};h.recT=h.recT||{};h.recG=h.recG||{};h.wins=h.wins||{};h.earn=h.earn||0;
   h.known=Object.fromEntries(KEYS.map(k=>[k,k==='tal'?.45:k==='dir'||k==='travel'?.1:.3]));h.err=Object.fromEntries(KEYS.map(k=>[k,rnd()*2-1]));
   h.quirks=h.quirks||rollQuirks();h.status='training';h.injury=null;h.training='gallop';h.cond=Math.max(55,h.cond||60);h.fatigue=Math.min(h.fatigue||0,.3);
-  how=how||{mode:'own',share:1};const buyer=how.mode==='owner'?((G.ownerReqs.find(x=>x.id===how.ownerId)||{}).name||'an owner'):null;
+  how=how||{mode:'own',share:1};if(how.mode==='own'&&(how.share??1)>=1)h.owner=null;   // yours outright: its old owners are goneconst buyer=how.mode==='owner'?((G.ownerReqs.find(x=>x.id===how.ownerId)||{}).name||'an owner'):null;
   acquire(h,price,how);G.news.shift();news(buyer?`${from} sells ${h.name} to ${buyer} for ${moneyK(price)}. It moves to ${G.stable}.`:`${from} sells ${h.name} to ${G.stable} for ${moneyK(price)}.`);
 }

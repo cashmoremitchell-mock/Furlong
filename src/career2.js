@@ -74,11 +74,11 @@ function ownersList(){const by={};for(const h of G.horses)if(h.trainer==='me'&&h
   return Object.entries(by).map(([name,hs])=>({name,hs,mood:(G.ownerMood||{})[name]??OT(name).base,type:ownerType(name)})).sort((a,b)=>a.mood-b.mood);}
 function ownersWeekly(){
   for(const o of ownersList()){
-    const T=OT(o.name);let d=(T.base-o.mood)*.03;for(const h of o.hs)if(h.status==='training'&&h.cond>=75&&daysSince(h)>=49)d-=1.5*T.idle;
+    const T=OT(o.name);let d=(T.base-o.mood)*.03;for(const h of o.hs)if(h.status==='training'&&h.cond>=75&&idleDays(h)>=49)d-=1.5*T.idle;   // the idle clock starts when it joins you
     mood(o.name,d,'raw');const m=G.ownerMood[o.name];
     if(G.brd&&o.name===brdOf(G.brd.k).nm)continue;   // the contract holds whatever the mood; they judge you at season's end
-    if(m<T.leave){for(const h of o.hs){farewell(h,'moved');G.horses=G.horses.filter(x=>x!==h);G.noms=G.noms.filter(n=>n.hid!==h.id||G.done[n.rid]);}
-      news(`${o.name} has moved ${o.hs.length>1?'their horses':o.hs[0].name} to another stable.`);repAdj(-2,'Owners leaving');delete G.ownerMood[o.name];famousFallout(o.name);}
+    if(ownerWarn(o,T,m))continue;   // no owner leaves without at least two weeks' warning
+    if(m<T.leave){ownerLeaves(o);repAdj(-2,'Owners leaving');delete G.ownerMood[o.name];famousFallout(o.name);}
     else if(m>85&&chance(.07*T.send)&&hasRoom()){const h=offerForm(genHorse({age:ri(2,4),talent:offerTalent('happy')+T.talent,loc:G.home,cond:45}));
       offerHorse(o.name,h,'happy');}
   }
