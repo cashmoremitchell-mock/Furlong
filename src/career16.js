@@ -280,9 +280,12 @@ function closeSat(st,sendHome){
 const r5=x=>Math.round(x*20)/20;
 function slotDealFor(h,r){return h&&r&&(G.slotDeals||[]).find(d=>d.k===raceSlotKey(r)&&d.hid===h.id&&d.st==='agreed')||null;}
 const slotDealOpen=()=>(G.slotDeals||[]).filter(d=>d.st==='offer');
+/* a slot holder only wants a horse that suits the trip: the slot races are sprints, so no stayers (best trip within about 300m of the race) */
+const slotTripOK=(h,d)=>Math.abs((h.bestDist||1400)-d)<=Math.max(250,d*.25);
 function slotDealsWeekly(){
   const L=G.slotDeals=(G.slotDeals||[]).filter(d=>d.season>=G.season-1);
-  for(const d of L){const h=G.horses.find(x=>x.id===d.hid&&x.trainer==='me');
+  for(const d of L){const h=G.horses.find(x=>x.id===d.hid&&x.trainer==='me'),f=slotFeatures().find(x=>x.nm===d.nm);
+    if(d.st==='offer'&&h&&f&&!slotTripOK(h,f.d)){d.st='withdrawn';news(`${d.who} withdraws the slot offer for ${d.hn} in ${theR(d.nm)}: ${f.d}m is too short for ${['F','M'].includes(h.sex)?'her':'him'}.`);continue;}
     if(d.st==='offer'&&(d.until<nowAbs()||!h)){d.st='lapsed';news(`${d.who}'s offer for ${d.hn} in ${theR(d.nm)} has lapsed.`);}
     if(d.st==='agreed'&&!h)d.st='void';}
   if(G.hk)return;
@@ -291,7 +294,7 @@ function slotDealsWeekly(){
     const live=L.filter(d=>d.k===k&&['offer','agreed'].includes(d.st));if(live.length>=2||!chance(.4))continue;
     const r=genCardFor(G.season,f.wk).find(x=>x.nm===f.nm);if(!r||restWhy(r))continue;   // restricted slot races only come calling for the right kind of stable
     const need=r.par-6,mineSlot=(G.noms||[]).filter(n=>n.rid===r.id).map(n=>n.hid);
-    const cand=G.horses.filter(h=>h.trainer==='me').filter(h=>['training','spelling'].includes(h.status)&&h.rt>=need&&(!r.age||h.age===r.age)&&h.age>=2&&(r.sex!=='F'||['F','M'].includes(h.sex))&&!L.some(d=>d.k===k&&d.hid===h.id)&&!mineSlot.includes(h.id)&&((G.slots||{})[k]||{}).pick!==h.id)
+    const cand=G.horses.filter(h=>h.trainer==='me').filter(h=>['training','spelling'].includes(h.status)&&h.rt>=need&&(!r.age||h.age===r.age)&&h.age>=2&&(r.sex!=='F'||['F','M'].includes(h.sex))&&slotTripOK(h,r.d)&&!L.some(d=>d.k===k&&d.hid===h.id)&&!mineSlot.includes(h.id)&&((G.slots||{})[k]||{}).pick!==h.id)
       .sort((a,b)=>b.rt-a.rt);
     if(!cand.length)continue;const h=cand[0],des=h.rt-r.par,used=new Set(L.filter(d=>d.k===k).map(d=>d.who));
     const who=pick(SLOT_HOLDERS.filter(x=>!used.has(x)));if(!who)continue;
