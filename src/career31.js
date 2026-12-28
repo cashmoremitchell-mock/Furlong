@@ -11,9 +11,10 @@ function ownerWarn(o,T,m){G.ownWarn=G.ownWarn||{};const w=G.ownWarn[o.name];
 /* when they go: a horse you own half or more of stays, and their share goes to new partners; otherwise you're paid for your share */
 function ownerLeaves(o){const gone=[],kept=[];let paid=0;if(G.ownWarn)delete G.ownWarn[o.name];
   for(const h of o.hs){const sh=h.share||0;
-    if(sh>=.5){h.owner=`${h.name} Partners`;mood(h.owner,0);kept.push(h.name);continue;}
+    if(sh>=.5){h.owner=`${h.name} Partners`;mood(h.owner,0);kept.push(h.name);stableChange({k:'kept',name:h.name,silks:h.silks,owner:o.name,sh});continue;}
     if(sh>0){const v=Math.round(valueOf(h)*sh*.9);hbook(h,`Sold your ${Math.round(sh*100)}% of ${h.name} to ${o.name}`,v);paid+=v;}
-    farewell(h,'moved');G.horses=G.horses.filter(x=>x!==h);G.noms=G.noms.filter(n=>n.hid!==h.id||G.done[n.rid]);gone.push(h.name);}
+    farewell(h,'moved');G.horses=G.horses.filter(x=>x!==h);G.noms=G.noms.filter(n=>n.hid!==h.id||G.done[n.rid]);gone.push(h.name);
+      stableChange({k:'gone',name:h.name,silks:h.silks,owner:o.name,sh,paid:sh>0?Math.round(valueOf(h)*sh*.9):0});}
   if(gone.length)news(`${o.name} has moved ${gone.join(' and ')} to another stable${paid?`, paying you ${moneyK(paid)} for your share`:''}.`);
   if(kept.length)news(`${o.name} sells out of ${kept.join(' and ')}. You own the most, so ${kept.length>1?'they stay':'it stays'} with you and new partners take their share.`);
-  (G.toasts||(G.toasts=[])).push(gone.length?`${o.name} has taken ${gone.join(' and ')} to another stable.`:`${o.name} has sold out of ${kept.join(' and ')}.`);}
+  }   // no toast: the Stable change alert (ui30) shows it when the week ends

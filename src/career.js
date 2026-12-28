@@ -767,4 +767,4 @@ function condLine(h){
   return 'Needs plenty of work before it races.';
 }
 
-function weeklyExtras(){G.flags=G.flags||{};real17();weekly16();ffWeekly();wrWeekly();weekly13();bigRaceWeek();slotsWeekly();ownersWeekly();famousWeekly();weekly24();weekly25();weekly28();weekly27();wishesWeekly();offersWeekly();importsWeekly();studWeekly();jockeyWeekly();stewWeekly();jSeason();carnWeekly();facWeekly();checkGoals();}
+function weeklyExtras(){G.flags=G.flags||{};real17();fam32Weekly();weekly16();ffWeekly();wrWeekly();weekly13();bigRaceWeek();slotsWeekly();ownersWeekly();famousWeekly();weekly24();weekly25();weekly28();weekly27();wishesWeekly();offersWeekly();importsWeekly();studWeekly();jockeyWeekly();stewWeekly();jSeason();carnWeekly();facWeekly();checkGoals();}

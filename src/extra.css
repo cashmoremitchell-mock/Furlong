@@ -532,3 +532,12 @@ details.help .hbody p{margin:0 0 8px}details.help .hbody ul{margin:0 0 6px;paddi
 /* ---- who's buying ---- */
 .chips.wrapc{margin:4px 0 8px}.chip2{border:1px solid var(--line);border-radius:99px;padding:8px 12px;font:600 14px Figtree,sans-serif;background:var(--card);color:var(--ink);text-align:left}
 .chip2[aria-pressed="true"]{background:var(--gold2);border-color:var(--gold2);color:#1a120b}
+/* stable change alert */
+.schg{border:2px solid var(--bad);border-radius:14px;overflow:hidden;background:rgba(255,125,140,.08)}
+.schg .hd{background:var(--bad);color:#2a0b10;font:800 15px "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px}
+.schg .bd{padding:10px 12px 12px}
+.schg .big{font:700 23px/1.15 "Saira Condensed","Arial Narrow",sans-serif;color:var(--ink);margin:2px 0 4px}
+.schg .r{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.schg .big+.r{border-top:0}
+.schg .r b{font-size:17px;line-height:1.25}.schg .r .s{font-size:14px;color:var(--mute);line-height:1.4;margin-top:2px}
+.schg .row{margin-top:10px}.schg>.bd>.btn{width:100%;margin-top:12px}

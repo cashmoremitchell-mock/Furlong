@@ -43,13 +43,13 @@ function mareMktHtml(){
 }
 /* ---- skip ahead ---- */
 function skipAhead(){
-  const start={offers:new Set((G.offers||[]).map(o=>o.id)),sale:!!(G.sale&&G.sale.lots&&G.sale.lots.some(l=>l.state==='open'))};
+  const start={chg:stableChgNew().length,warn:Object.keys(G.ownWarn||{}),offers:new Set((G.offers||[]).map(o=>o.id)),sale:!!(G.sale&&G.sale.lots&&G.sale.lots.some(l=>l.state==='open'))};
   let n=0,why=skipStop(start);if(why){toast(`Not skipping: ${why}.`);return;}
   const rev={from:{s:G.season,w:G.week},a0:nowAbs(),bank0:G.money,items:[]};
   while(n<26){for(const r of myRaces())if(!G.done[r.id]){prepRace(r.id);ensureBooked(r.id);instantRace(r.id);}
     endWeek();if(G.ledger&&G.ledger[0])rev.items.push(...G.ledger[0].items);UI.rd={};UI.rideIdx={};n++;why=skipStop(start);if(why)break;}   // every week's money, kept as it happens
   Object.assign(rev,{n,why,to:{s:G.season,w:G.week},a1:nowAbs(),bank1:G.money});
-  UI.view=null;UI.tab='home';saveGame();render();window.scrollTo(0,0);skipReview(rev);
+  UI.view=null;UI.tab='home';saveGame();render();window.scrollTo(0,0);if(!stableChgShow({k:'skip',rev}))skipReview(rev);
 }
 /* ---- share card: a picture of a win ---- */
 async function shareCard(rid,hid){
@@ -73,7 +73,7 @@ async function shareCard(rid,hid){
 }
 /* ---- help for the newer systems ---- */
 const HELP21=[
-  ['famous','Well-known owners',`<ul><li>Real owners (MyRacehorse, the Ingham family, Gerry Harvey and more) may ask you to train one of their horses once you reach their level and reputation. At most two new ones approach you a season.</li><li><b>Te Akau Racing</b> calls only after you win in New Zealand, <b>Danny Shum</b> after a win in Hong Kong, and <b>His Majesty The King</b> after a win at Royal Ascot, all with a big reputation.</li><li>They drive a hard bargain: accept at 20% off your training fees, or hold out for full fees and risk them walking away.</li><li>Each has a <b>goal</b> (Owners page). Meet it for a bonus and more horses. If one takes their horses away, they stay away for two seasons.</li><li>They bid at the yearling sales, send mares to your stallions, may offer a homebred yearling, and their colours race for rival stables too.</li></ul>`],
+  ['famous','Well-known owners',`<ul><li>Real owners (MyRacehorse, the Ingham family, Gerry Harvey and more) may ask you to train one of their horses once you reach their level and reputation. At most two new ones approach you a season.</li><li><b>Te Akau Racing</b> calls only after you win in New Zealand, <b>Danny Shum</b> after a win in Hong Kong, and <b>His Majesty The King</b> after a win at Royal Ascot, all with a big reputation.</li><li>They drive a hard bargain: accept at 20% off your training fees, or hold out for full fees and risk them walking away.</li><li>Each has a <b>goal</b> (Owners page). Meet it for a bonus and more horses. If one takes their horses away, they stay away for two seasons.</li><li>An owner only counts as <b>trained for</b> (for goals and the legacy goal) once you take one of their horses. An offer you turn down doesn\u2019t count.</li><li>They bid at the yearling sales, send mares to your stallions, may offer a homebred yearling, and their colours race for rival stables too.</li></ul>`],
   ['sgoals','Season goals',`<ul><li>At the start of each season, pick three goals on Home. Each one you meet pays a bonus (2% of last season's prize money), reputation and XP.</li><li>Premiership goals are judged at season's end; the awards night shows how many you met.</li></ul>`],
   ['estate','Estate and legacy',`<ul><li>From level 15, the <b>Estate</b> (Facilities page) has big projects: an equine hospital, a charity foundation, a stud farm, a private training track, a champion stallion, a racing museum and a private jet.</li><li>Stables over 20 horses pay overheads that grow with size.</li><li><b>Legacy honours</b> (Honours page) are the long chases: the Sydney Triple Crown, the spring treble, a premiership in every state, every well-known owner and every Australian Group 1. The Group 1 checklist (More) lists the ones you haven't won.</li></ul>`],
   ['skip','Skipping ahead and sharing',`<ul><li><b>Skip to next target</b> on Home runs the weeks with instant results until a horse's target race, and stops early for offers, vet calls, sales, season goals and the awards. Afterwards a review shows the weeks that passed, the results, and the money in and out.</li><li>After a win, <b>Share card</b> on the result makes a picture of it to send.</li><li>When you retire a horse you can send it to the Hall of Fame paddock or a riding school. Champions get a farewell card and a lap of honour.</li></ul>`]];

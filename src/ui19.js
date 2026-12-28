@@ -7,10 +7,10 @@ function famousHtml(){
   const st=G.famous||{},how={royal:'a win at Royal Ascot',NZ:'a win in New Zealand',HK:'a win in Hong Kong'};
   const rows=Object.entries(FAMOUS).map(([name,F])=>{const n=G.horses.filter(h=>h.owner===name&&h.trainer==='me').length,s=st[name]||{};
     const lock=[];if(level()<F.lvl)lock.push(`level ${F.lvl}`);if(G.rep<F.rep)lock.push(`reputation ${F.rep}`);
-    const pill=n?`<span class="pill g">${n} with you</span>`:lock.length?'<span class="pill r">Locked</span>':F.unlock?'<span class="pill">Needs a big win</span>':s.met?'<span class="pill">Trained for before</span>':'<span class="pill b">Could call</span>';
+    const pill=n?`<span class="pill g">${n} with you</span>`:lock.length?'<span class="pill r">Locked</span>':F.unlock?'<span class="pill">Needs a big win</span>':famTrained(name)?'<span class="pill">Trained for before</span>':s.met?'<span class="pill">Offered before</span>':'<span class="pill b">Could call</span>';
     const need=lock.length?`Needs ${lock.join(' and ')}${F.unlock?`, then ${how[F.unlock]}`:''}.`:F.unlock&&!n?`Calls after ${how[F.unlock]}.`:'';
     return `<div class="li" style="grid-template-columns:46px 1fr;align-items:center"><div>${silksSvg(F.silks,44,true)}</div><div><div class="t">${esc(name)} ${pill}</div><div class="s">${esc(F.goalTxt||'')}${need?`<br>${need}`:''}</div></div></div>`;}).join('');
-  return `<details style="margin:0 0 12px"><summary class="note" style="margin:0;cursor:pointer"><b>Well-known owners</b> · ${Object.keys(FAMOUS).filter(n=>(st[n]||{}).met||G.horses.some(h=>h.owner===n&&h.trainer==='me')).length} of ${Object.keys(FAMOUS).length} trained for</summary>
+  return `<details style="margin:0 0 12px"><summary class="note" style="margin:0;cursor:pointer"><b>Well-known owners</b> · ${trainedFor()} of ${Object.keys(FAMOUS).length} trained for</summary>
     <p class="note" style="margin:6px 0">Big owners who may ask you to train one of their horses once your stable is established, at most two new approaches a season. Each has a goal: meet it for a bonus and more horses.</p><div class="list">${rows}</div></details>`;
 }
 /* ---- backup files ---- */

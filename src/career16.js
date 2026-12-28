@@ -213,7 +213,7 @@ function brdHorse(S,age){
   G.horses.push(h);reserveName(h.name);return h;}
 function brdMakeRoom(S){ // a delivery always comes in: the operation moves its weakest horse out to make room
   while(!hasRoom()){const out=G.horses.filter(h=>h.trainer==='me'&&h.owner===S.nm&&!G.noms.some(n=>n.hid===h.id)).sort((a,b)=>(abilityOf(a)-abilityOf(b)))[0];if(!out)break;
-    news(`${S.nm} moves ${out.name} out of the stable to make room.`);farewell(out,'moved');G.horses=G.horses.filter(x=>x!==out);}}
+    news(`${S.nm} moves ${out.name} out of the stable to make room.`);stableChange({k:'room',name:out.name,silks:out.silks,owner:S.nm,sh:0,paid:0});farewell(out,'moved');G.horses=G.horses.filter(x=>x!==out);}}
 function brdSend(n,why){const S=brdOf(G.brd.k),got=[];for(let i=0;i<n;i++){brdMakeRoom(S);const age=why==='draft'?2:pick([2,3,3,4]);got.push(brdHorse(S,age));}
   news(`${S.nm} sends ${got.map(h=>`${h.name} (${h.age}yo by ${sireOf(h).name})`).join(', ')}${why==='draft'?': the new crop of two-year-olds goes into work':''}. They're in the stable now.`);return got;}
 function brdBuyOut(h,S){const v=Math.round(valueOf(h)*(h.share||1));if(v)hbook(h,`${S.nm} buys ${h.name}`,v);h.share=0;h.owner=S.nm;h.silks=brdSilks(S);h.brd=S.k;return v;}

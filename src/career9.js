@@ -187,7 +187,7 @@ function offerHorse(name,h,why){
 }
 function acceptOffer(id){
   const o=(G.offers||[]).find(x=>x.id===id);if(!o)return null;if(!hasRoom())return 'Your stable is full';
-  G.offers=G.offers.filter(x=>x!==o);const h=o.h;h.trainer='me';G.horses.push(h);mood(o.name,o.why==='new'?0:3);(G.offerCool=G.offerCool||{})[o.name]=nowAbs()+10;
+  G.offers=G.offers.filter(x=>x!==o);const h=o.h;h.trainer='me';G.horses.push(h);famMark(o.name);mood(o.name,o.why==='new'?0:3);(G.offerCool=G.offerCool||{})[o.name]=nowAbs()+10;
   news(`${h.name} arrives from ${o.name}.`);return null;
 }
 function declineOffer(id,lapsed){

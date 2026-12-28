@@ -75,7 +75,7 @@ function homeHtml(){
   const todo=todoItems(),mine=myHorses(),c=carnOf(G.week),jc=jcarnAt(G.home,G.week);
   const ahead=mine.filter(h=>h.target).map(h=>({h,a:absWeek(h.target.season,h.target.wk)-nowAbs()})).filter(x=>x.a>=1&&x.a<=8).sort((a,b)=>a.a-b.a).slice(0,4);
   const glance=[...mine].filter(h=>h.age>=2&&h.status!=='foal').sort((a,b)=>(b.rt||0)-(a.rt||0)).slice(0,8);
-  return `<section class="hhero">
+  return `${stableChgHtml()}<section class="hhero">
     <div class="trc"><button class="trpic" data-act="lookEdit" aria-label="Change your look">${trainerSvg(L,92)}<span>Edit look</span></button>
       <div class="trinfo"><div class="trnm">${esc(G.trainer)}</div><div class="trst">${esc(G.stable)} · ${esc(baseLabel())}</div><div class="trst2">${esc(lvTitle(li.L))} · ${esc(repTier())}</div>
         <div class="trlv"><span>Level ${li.L}</span><i><b style="width:${li.pct}%"></b></i></div>

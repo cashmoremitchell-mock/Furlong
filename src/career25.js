@@ -79,6 +79,8 @@ function skipStop(start){
   if((G.offers||[]).some(o=>!start.offers.has(o.id)))return 'a horse has been offered to you';
   if(mine.some(h=>h.injury&&(h.injury.decide||h.injury.end)))return 'the vet needs a decision';
   if(G.lastAwards&&!G.lastAwards.seen)return 'the season awards are on';
+  if(stableChgNew().length>(start.chg||0))return 'a horse has left your stable';
+  if(Object.keys(G.ownWarn||{}).some(n=>!(start.warn||[]).includes(n)))return 'an owner has warned they may take a horse';
   if(G.sale&&G.sale.lots&&G.sale.lots.some(l=>l.state==='open')&&!start.sale)return 'a sale is open';
   if(G.sgoals==null||G.sgoals.s!==G.season)return G.week<=2?'it\u2019s time to pick season goals':null;
   return null;}

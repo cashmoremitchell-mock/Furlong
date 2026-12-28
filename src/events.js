@@ -3,7 +3,7 @@ function confirmSheet(title,text,act,data,label){openSheet(`${sheetHead(title)}<
 function finishWeek(){
   for(const r of myRaces())if(!G.done[r.id]){prepRace(r.id);ensureBooked(r.id);instantRace(r.id);}
   tutStep(5);const prev={w:G.week,s:G.season};endWeek();UI.rd={};UI.rideIdx={};UI.view=null;UI.tab='home';saveGame();render();window.scrollTo(0,0);
-  if(!(G.lastAwards&&!G.lastAwards.seen))weekSummary(prev);
+  const nx=G.lastAwards&&!G.lastAwards.seen?null:{k:'week',prev};if(!stableChgShow(nx)&&nx)weekSummary(prev);
 }
 function startNewGame(){
   const s=UI.start;s.trainer=($('#sTrainer')||{}).value||s.trainer;s.stable=($('#sStable')||{}).value||s.stable;
@@ -100,6 +100,8 @@ const ACT={
     else{saveGame();closeSheet();toast(`${h.name}'s owners turned down ${moneyK(amt)}.`);}},
   counterYes:()=>{const o=UI.offer,h=o&&findAnyHorse(o.id);if(!h||!o.counter||offerFunds(o)<o.counter||!hasRoom())return;const how=offerHow(o);buyFromRival(h,o.counter,how);saveGame();closeSheet();render();toast(how.mode==='owner'?`${h.name} is bought for ${h.owner} at ${moneyK(o.counter)}, and comes to you.`:`${h.name} is yours for ${moneyK(o.counter)}.`);},
   ownerShop:d=>ownerShopSheet(d.v),
+  schgOk:()=>{stableChgSeen();saveGame();const nx=UI.afterChg;UI.afterChg=null;closeSheet();render();if(nx&&nx.k==='week')weekSummary(nx.prev);else if(nx&&nx.k==='skip')skipReview(nx.rev);},
+  schgSeen:()=>{stableChgSeen();saveGame();render();},
   offerFor:d=>offerSheet(d.id,d.v),
   focus:d=>{const h=hById(d.id);if(!h)return;if(planOf(h)==='manual'&&d.v)h.training=d.v;else h.focus=d.v||null;saveGame();render();},
   train:d=>{const h=hById(d.id);if(!h)return;if(h.status==='spelling'&&h.brk){if(!canCutBreak(h)){toast(`${h.name} is spelling: back in work in ${h.brk.left} week${h.brk.left===1?'':'s'}.`);return;}endBreak(h,true);}h.plan='manual';h.training=d.v;saveGame();render();},

@@ -65,7 +65,7 @@ const AUS_G1=()=>[...new Set(CONFIG.features.filter(f=>f.c==='G1'&&STATES.includ
 const g1Left=()=>{const w=new Set(G.honours.map(x=>x.nm));return AUS_G1().filter(n=>!w.has(n));};
 const sameHorse=(names)=>{const by={};for(const x of G.honours)if(names.includes(x.nm))(by[x.s+'|'+x.h]=by[x.s+'|'+x.h]||new Set()).add(x.nm);return Object.values(by).some(S=>S.size===names.length);};
 const TRIPLE=['Randwick Guineas','Rosehill Guineas','AJC Australian Derby'],TREBLE=['Caulfield Cup','W.S. Cox Plate','Melbourne Cup'];
-const trainedFor=()=>Object.keys(FAMOUS).filter(n=>((G.famous||{})[n]||{}).met||G.horses.some(h=>h.owner===n&&h.trainer==='me')).length;
+const trainedFor=()=>Object.keys(FAMOUS).filter(famTrained).length;   // only owners whose horses you've had in the yard (an offer alone doesn't count)
 GOALS.push(
   {id:'lg_triple',nm:'Legacy: the Sydney Triple Crown (one horse wins the Randwick Guineas, Rosehill Guineas and Australian Derby in a season)',xp:3000,cash:1e6,legacy:true,ok:()=>sameHorse(TRIPLE)},
   {id:'lg_treble',nm:'Legacy: the spring treble (one horse wins the Caulfield Cup, Cox Plate and Melbourne Cup in a season)',xp:4000,cash:2e6,legacy:true,ok:()=>sameHorse(TREBLE)},

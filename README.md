@@ -25,12 +25,14 @@ Every push to `main` builds, checks and tests the game, then publishes `site/` t
 | `src/career19.js` | The Group and Listed programme from Racing Australia's 2026/27 list: registered race names, dates, conditions and weights, with Moonee Valley's races at the Valley |
 | `src/career20.js` | Real track sizes and layouts for 28 more tracks, and Canberra, Albury, Wagga Wagga, Grafton and Oakbank as full tracks |
 | `src/ui29.js` | Buying from other trainers for owners who have enquired: who's buying on offers, a shortlist per enquiry |
+| `src/ui30.js` | Stable change alert after the week and a red Home banner when owners take a horse away |
 | `src/ui28.js` | Sales on Home: a card while a sale is on, the next four weeks' sales, a dot on the Sales tab |
 | `src/ui27.js` | Help and What's new for the Karaka and Ready2Race sales |
 | `src/ui26.js` | Stable boxes card on the Facilities page, full-stable messages |
 | `src/ui25.js` | What's new notes for the world programme and owners' offers |
 | `src/ui24.js` | The Travel page: string at a glance, trips under way, horses by location, overseas races by country with flags, stables |
 | `src/ui23.js` | The review after skipping ahead: weeks, results, money in and out by kind |
+| `src/career32.js` | A well-known owner counts as trained for only once one of their horses joins your yard; older saves rebuilt from real runs and past horses |
 | `src/career31.js` | Owners warn before leaving (two weeks' notice), majority-owned horses stay, minority shares are paid out, idle time counts from when a horse joins |
 | `src/career30.js` | One-off re-plan of campaigns that hop between states (the planner keeps lead-ups where the horse is, then the target's state) |
 | `src/career29.js` | The Karaka yearling sale (yearlings flown from New Zealand, Karaka Millions 2YO and 3YO for its graduates) and the Inglis Ready2Race breeze-up sale |
