@@ -15,3 +15,4 @@ function stableChgShow(nx){const L=stableChgNew();if(!L.length)return false;UI.a
     <button class="btn pri" data-act="schgOk">${nx&&nx.k==='week'?`OK, plan week ${G.week}`:nx&&nx.k==='skip'?'OK, see what happened':'OK'}</button></div></div>`);
   return true;}
 WHATS_NEW.unshift(['Stable changes you can\u2019t miss','If an owner takes a horse away, a Stable change alert now pops up as soon as the week ends, and a red banner stays at the top of Home until you tap Got it. Skip ahead also stops when an owner warns you or a horse leaves.']);
+WHATS_NEW.unshift(['Ranvet Stakes','The Group 1 at Rosehill in March is the Ranvet Stakes again: in the calendar, your honours, trophies and race history.']);

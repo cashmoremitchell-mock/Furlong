@@ -425,7 +425,7 @@ const GRP19=[
   {wk:34,dow:5,st:'NSW',tr:'Albury',nm:'Albury Cup',c:'L',d:2000,p:200000,wt:'Q',hcp:true,pa:-4,tier:'country'},
   {wk:34,st:'NSW',tr:'Rosehill Gardens',nm:'Golden Slipper Stakes',c:'G1',d:1200,p:5040000,wt:'SW',age:2,field:16},
   {wk:34,st:'NSW',tr:'Rosehill Gardens',nm:'George Ryder Stakes',c:'G1',d:1500,p:1000000,wt:'WFA',minAge:3,wfa:true},
-  {wk:34,st:'NSW',tr:'Rosehill Gardens',nm:'Rawson Stakes',c:'G1',d:2000,p:1000000,wt:'WFA',minAge:3,wfa:true},
+  {wk:34,st:'NSW',tr:'Rosehill Gardens',nm:'Ranvet Stakes',c:'G1',d:2000,p:1000000,wt:'WFA',minAge:3,wfa:true},
   {wk:34,st:'NSW',tr:'Rosehill Gardens',nm:'The Galaxy',c:'G1',d:1100,p:1000000,wt:'H',minAge:3,hcp:true},
   {wk:34,st:'NSW',tr:'Rosehill Gardens',nm:'Rosehill Guineas',c:'G1',d:2000,p:750000,wt:'SW',age:3},
   {wk:34,st:'NSW',tr:'Rosehill Gardens',nm:'Birthday Card Stakes',c:'G3',d:1200,p:250000,wt:'Q',minAge:3,sex:'F',hcp:true},
@@ -689,7 +689,7 @@ const GRP19OLD={
   'All-Star Mile':['All-Star Mile',1],
   'Randwick Guineas':['Randwick Guineas',1],
   'Coolmore Classic':['Coolmore Classic',1],
-  'Ranvet Stakes':['Rawson Stakes',1],
+  'Ranvet Stakes':['Ranvet Stakes',1],   // Mitchell's call (December 2026): keeps the Ranvet name
   'The Galaxy':['The Galaxy',1],
   'Vinery Stud Stakes':['Vinery Stud Stakes',1],
   'Tancred Stakes':['H.E. Tancred Stakes',1],
