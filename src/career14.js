@@ -196,7 +196,7 @@ const INTL_NAMES={
 const INTL_BLOCK=['Golden Sixty','Romantic Warrior','Equinox','Frankel','Enable','Winx','Baaeed','Ace Impact','Auguste Rodin','City Of Troy','Almond Eye','Deep Impact','Desert Crown','Lord Kanaloa','Liberty Island','Kingman','Golden Pearl'];
 const INTL_PLAN={sprint:['HK','HK','HK','JP','JP','UK','UK','USA','USA','IRE','UAE','FR'],mile:['JP','JP','JP','HK','HK','UK','UK','IRE','IRE','FR','FR','USA'],stay:['JP','JP','JP','IRE','IRE','IRE','UK','UK','FR','FR','UAE','USA']};
 const INTL_TOP=[129,127,126,124,123,122,121,120,119,118,117,116];
-function intlName(rg,used){const L=INTL_NAMES[rg]||INTL_NAMES.UK;for(let t=0;t<80;t++){const a=pick(L[0]),b=pick(L[1]),n=(a+b).trim();if(b.includes(a)||a.includes(b.trim()))continue;if(!used.has(n)&&!INTL_BLOCK.includes(n))return n;}return pick(L[0])+' '+pick(L[1]).trim()+' '+ri(2,9);}
+function intlName(rg,used){const L=INTL_NAMES[rg]||INTL_NAMES.UK;for(let t=0;t<80;t++){const a=pick(L[0]),b=pick(L[1]),n=(a+b).trim();if(b.includes(a)||a.includes(b.trim())||n.length>20)continue;if(!used.has(n)&&!INTL_BLOCK.includes(n)&&!nameRecentTemp(n)){nameNoteTemp(n);return n;}}return pick(L[0])+' '+pick(L[1]).trim()+' '+ri(2,9);}
 function makeStar(cat,rg,rating,age,used){
   const rv=pick(G.rivals.filter(x=>x.st==='OS:'+rg))||pick(G.rivals),h=genRival({st:'OS:'+rg,par:rating+4,cls:'G1',feature:true,age,d:cat==='sprint'?1200:cat==='mile'?1600:2400},rv);
   const stam=cat==='sprint'?.05+rnd()*.1:cat==='mile'?.3+rnd()*.15:.65+rnd()*.25;

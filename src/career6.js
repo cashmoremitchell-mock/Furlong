@@ -31,6 +31,7 @@ const NAMEBANK={
     'Orchid','Lily','Daisy','Poppy','Tulip','Blossom','Willow','Cedar','Wattle','Falcon','Eagle','Hawk','Raven','Swallow','Kestrel','Mustang','Tiger','Panther','Wolf','Brumby']
 };
 function makeName(){
+  if(typeof makeName37==='function'&&NAMEBANK.compA)return makeName37();   // career37's bigger spread
   const r=rnd();
   if(r<.22)return pick(NAMEBANK.phrases);
   if(r<.45){const [a,b]=pick(NAMEBANK.pairs);return pick(a)+' '+pick(b);}
@@ -52,7 +53,7 @@ const nameLive=n=>G.horses.some(h=>h.name===n)||(G.elite||[]).some(h=>h.name===n
 const nameTaken=n=>nameRecent(n)||nameLive(n);
 function reserveName(n){G.names=G.names||{};G.names[n]=nowAbs();const ks=Object.keys(G.names);if(ks.length>4000)for(const k of ks)if(!nameRecent(k))delete G.names[k];}
 function horseName(temp){
-  for(let k=0;k<200;k++){const n=makeName();if(n.length<=18&&!nameTaken(n)){if(!temp)reserveName(n);return n;}}
+  for(let k=0;k<200;k++){const n=makeName();if(n.length<=18&&!nameTaken(n)&&!NAME_BLOCK.has(n)&&!nameRecentTemp(n)){if(!temp)reserveName(n);nameNoteTemp(n);return n;}}
   const A=NAMEBANK.adj,N=NAMEBANK.noun,s=Math.floor(rnd()*A.length*N.length); // pool all but used up: walk the word pairs for a free one
   for(let k=0;k<A.length*N.length;k++){const i=(s+k)%(A.length*N.length),n=A[i%A.length]+' '+N[Math.floor(i/A.length)];if(A[i%A.length]!==N[Math.floor(i/A.length)]&&n.length<=18&&!nameTaken(n)){if(!temp)reserveName(n);return n;}}
   return makeName();
