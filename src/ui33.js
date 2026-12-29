@@ -10,3 +10,4 @@ const winHome=()=>G.hk?'HK':'AU';
 // a little flag before a race name when the win was outside the trainer's home country
 function winFlag(t){const rg=winRg(t);return rg!==winHome()&&FLAG[rg]?`<span class="wflag" title="${esc((CONFIG.regions[rg]||{}).name||'Australia')}">${FLAG[rg]}</span>`:'';}
 WHATS_NEW.unshift(['Flags on overseas wins','In your honours, wins outside Australia now show the countryu2019s flag beside the race name: in the trophy list, every win, the trophy page and the season highlights. The special cabinet stays as it is.']);
+WHATS_NEW.unshift(['Preakness and Belmont trophies','The Preakness Stakes and Belmont Stakes now have their own trophies in the special cabinet: a tall tiered silver vase with a horse and rider on top, and a covered silver bowl carried by three horses. That makes 22.']);
