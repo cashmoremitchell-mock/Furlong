@@ -85,8 +85,8 @@ function finishLive(fast){
   const R=RV.R,res=raceResult(R),d=UI.rd[RV.r.id];RV.result=res;
   try{stewards(RV.r,RV.field,res,R,RV.frames);}catch(e){console.warn('stewards',e);}
   const lines=applyResult(RV.r,RV.field,res);
-  lines.forEach(l=>{const i=RV.field.findIndex(e=>e.h===l.h);l.note=postRaceNote(RV.field[i],l.k,R,i,RV.r);});try{attachDebriefs(RV.r,RV.field,lines);}catch(e){console.warn('debrief',e);}
-  d.res=res;d.lines=lines;d.frames=RV.frames;saveHighlight(RV.r,RV.field,res,RV.frames);tutStep(4);saveGame();
+  lines.forEach(l=>{const i=RV.field.findIndex(e=>e.h===l.h);try{l.note=postRaceNote(RV.field[i],l.k,R,i,RV.r);}catch(e){console.warn('note',e);l.note=null;}});try{attachDebriefs(RV.r,RV.field,lines);}catch(e){console.warn('debrief',e);}
+  d.res=res;d.lines=lines;d.frames=RV.frames;try{saveHighlight(RV.r,RV.field,res,RV.frames);}catch(e){console.warn('highlight',e);}try{resSnap(RV.r.id);}catch(e){}tutStep(4);saveGame();
   if(fast){closeRace(true);return;}
   const q=[];if(RV.replayOpt)q.push('replay');if(res.margins[1]<.35)q.push('photo');if(res.stew&&res.stew.protest)q.push('protest');if((RV.field[res.order[0]].mine&&RV.r.cls==='G1')||isMajorTrophy(RV.r))q.push('present');q.push('results');
   RV.post=q;nextPost();
@@ -119,7 +119,7 @@ function instantRace(rid){
   while(!R.done){stepRace(R,1/30);const H=R.horses;frames.push({rt:R.rt,d:Float32Array.from(H,h=>h.d),L:Float32Array.from(H,h=>h.L)});}
   const res=raceResult(R);try{stewards(r,d.field,res,R,frames);}catch(e){console.warn('stewards',e);}
   const lines=applyResult(r,d.field,res);lines.forEach(l=>{const i=d.field.findIndex(e=>e.h===l.h);l.note=postRaceNote(d.field[i],l.k,R,i,r);});try{attachDebriefs(r,d.field,lines);}catch(e){console.warn('debrief',e);}
-  d.res=res;d.lines=lines;d.frames=frames;saveHighlight(r,d.field,res,frames);tutStep(4);
+  d.res=res;d.lines=lines;d.frames=frames;try{saveHighlight(r,d.field,res,frames);}catch(e){console.warn('highlight',e);}try{resSnap(rid);}catch(e){}tutStep(4);
 }
 
 /* ---- controls ---- */

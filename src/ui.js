@@ -73,8 +73,9 @@ function render(){
   if(!G){app.innerHTML=startHtml();startDemo();return;}
   stopDemo();
   let h='';
-  if(UI.view==='horse')h=profileHtml();else if(UI.view==='offer')h=offerView();else if(UI.view==='market')h=marketView();else if(UI.view==='raceday')h=racedayHtml();else if(UI.view==='form')h=formHtml();else if(UI.view==='result')h=resultHtml();
+  if(UI.view==='horse')h=profileHtml();else if(UI.view==='offer')h=offerView();else if(UI.view==='market')h=marketView();else if(UI.view==='raceday')h=racedayHtml();else if(UI.view==='form')h=formHtml();else if(UI.view==='result')h=resultSafe();
   else h={home:homeHtml,stable:stableHtml,calendar:calendarHtml,races:calendarHtml,sales:salesTab,travel:travelTab,more:moreHtml}[UI.tab]();
+  if(typeof h!=='string')h='';
   app.innerHTML=`<main>${coachHtml(UI.view||UI.tab)}${h}</main>`;drawCharts();stickyTop();
   if(G.lastAwards&&!G.lastAwards.seen)awardsSheet();
   drainToasts();
@@ -337,15 +338,15 @@ function formHtml(){
   <p class="note">Win % from 1,000 simulated runs of the race model. Odds are built from it.</p></section>`;
 }
 function resultHtml(){
-  const r=raceById(UI.rid),d=UI.rd[UI.rid];if(!d||!d.res)return racedayHtml();
+  const r=raceById(UI.rid);let d=UI.rd[UI.rid];if(!d||!d.res)d=resRestore(UI.rid);if(!r||!d||!d.res)return racedayHtml();
   const {field,res,lines}=d,cum=[];let c=0;res.order.forEach((i,k)=>{if(k>0)c+=res.margins[k];cum[i]=c;});
   const next=myRaces().find(x=>!G.done[x.id]);
-  return `<section class="sec"><h2 style="font-size:clamp(30px,5vw,44px)">${esc(r.nm)}: result</h2><div class="mute">${esc(r.tr)} · ${r.d}m · ${esc(r.going)} · pace ${res.scenario}${res.time?` · time ${fmtT(res.time)} · winner's last 600 ${res.sec[res.order[0]].toFixed(2)}`:''}</div>${(res.recs||[]).map(t=>`<div class="banner" style="margin-top:8px"><i></i>${esc(t)} ${fmtT(res.time)}</div>`).join('')}
+  return `<section class="sec"><h2 style="font-size:clamp(30px,5vw,44px)">${esc(r.nm)}: result</h2><div class="mute">${esc(r.tr)} · ${r.d}m · ${esc(r.going)} · pace ${res.scenario}${res.time&&res.sec?` · time ${fmtT(res.time)} · winner's last 600 ${res.sec[res.order[0]].toFixed(2)}`:''}</div>${(res.recs||[]).map(t=>`<div class="banner" style="margin-top:8px"><i></i>${esc(t)} ${fmtT(res.time)}</div>`).join('')}
   ${lines.map(l=>`<div class="card" style="margin-top:12px;border-color:${l.k===0?'var(--gold)':'var(--line)'}"><div class="row">${chip(l.h.silks)} <b style="font:700 22px 'Saira Condensed','Arial Narrow',sans-serif">${esc(l.h.name)}: ${ordN(l.k)}</b>${l.k===0?'<span class="pill y">Winner</span>':''}${l.k<3?`<button class="btn sm ghost" style="margin-left:auto" data-act="shareCard" data-rid="${r.id}" data-id="${l.h.id}">Share card</button>`:''}</div>
     <div class="mute" style="margin-top:4px">${l.prize?`Prize ${moneyK(l.prize)} · your cut ${moneyK(l.myCut)}`:'No prize money'} ${l.note&&l.note.rt0?'':` · new rating ${l.h.rt||'maiden'}`}</div>${reportHtml(l)}</div>`).join('')}
   ${stewHtml(res,field)}${interviewHtml(UI.rid)}
   <div class="scroll" style="margin-top:14px"><table><thead><tr><th>Pos</th><th>Horse</th><th class="n">Margin</th><th class="n">L600</th><th>Jockey</th><th class="n">$</th></tr></thead><tbody>
-  ${res.order.map((i,k)=>{const e=field[i],best=res.sec?Math.min(...res.sec):0;return `<tr class="${e.mine?'me':''}"><td>${ordN(k)}</td><td>${chip(e.h.silks,e.n)} ${e.mine?esc(e.h.name):`<button class="lnk" data-act="offer" data-id="${e.h.id}">${esc(e.h.name)}</button>`}<div class="note">${esc(e.trName)}</div></td><td class="n">${k?fmtM(cum[i]):'—'}</td><td class="n">${res.sec?`${res.sec[i]===best?'<b class="gold">':''}${res.sec[i].toFixed(2)}${res.sec[i]===best?'</b>':''}`:'—'}</td><td>${esc(e.j.name)}</td><td class="n">${e.odds}</td></tr>`;}).join('')}</tbody></table></div>
+  ${res.order.map((i,k)=>{const e=field[i],best=res.sec?Math.min(...res.sec):0;return `<tr class="${e.mine?'me':''}"><td>${ordN(k)}</td><td>${chip(e.h.silks,e.n)} ${e.mine||d.restored?esc(e.h.name):`<button class="lnk" data-act="offer" data-id="${e.h.id}">${esc(e.h.name)}</button>`}<div class="note">${esc(e.trName)}</div></td><td class="n">${k?fmtM(cum[i]):'—'}</td><td class="n">${res.sec?`${res.sec[i]===best?'<b class="gold">':''}${res.sec[i].toFixed(2)}${res.sec[i]===best?'</b>':''}`:'—'}</td><td>${esc((e.j&&e.j.name)||'')}</td><td class="n">${e.odds??''}</td></tr>`;}).join('')}</tbody></table></div>
   <div class="row" style="margin-top:16px">${d.frames?`<button class="btn" data-act="rewatch" data-rid="${r.id}">Watch the replay</button>`:''}${next?`<button class="btn pri" data-act="form" data-rid="${next.id}">Next race</button>`:`<button class="btn pri" data-act="finishWeek">Finish week</button>`}<button class="btn ghost" data-act="raceday">Race day</button></div></section>`;
 }
 /* ---- the jockey's post-race report: green = went right, red = cost us, grey = how it was run ---- */
