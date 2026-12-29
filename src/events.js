@@ -203,6 +203,8 @@ const ACT={
   engineCheck:()=>engineCheck(),
   saveFile:()=>saveBackupFile(),
   g1All:d=>{UI.g1All=!!d.v;render();},
+  g1Rg:d=>{UI.g1Rg=d.v||'';UI.g1All=false;render();},
+  g1PlanOs:d=>{const k=overseasRaces().findIndex(o=>o.nm===d.v&&G.week<=o.depart);if(k<0){openSheet(`${sheetHead('Plan: '+esc(d.v))}<p class="note">Too late to make quarantine for this one, or too far off to plan yet: races abroad open for planning up to ${OS_AHEAD} weeks before they're run.</p>`);return;}osPlanSheet(k);},
   g1Plan:d=>g1PlanSheet(d.v),
   sgAuto:()=>{UI.sgPick=sgAuto();render();toast('The assistant picked three. Set them, or tap to change.');},
   econ:d=>{G.econ=d.v==='std'?undefined:d.v;saveGame();render();toast(`Money: ${ECON[d.v].nm}.`);},

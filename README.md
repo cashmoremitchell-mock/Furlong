@@ -33,6 +33,7 @@ Every push to `main` builds, checks and tests the game, then publishes `site/` t
 | `src/ui25.js` | What's new notes for the world programme and owners' offers |
 | `src/ui24.js` | The Travel page: string at a glance, trips under way, horses by location, overseas races by country with flags, stables |
 | `src/ui23.js` | The review after skipping ahead: weeks, results, money in and out by kind |
+| `src/career36.js` | Legacy honours abroad and the world top 100 list |
 | `src/career35.js` | The rest of the world's top 100 Group 1s, new US, Japanese and German courses, Germany as a region, tours in Europe, America and Asia |
 | `src/career34.js` | European tours: line up more races in Europe (2 to 8 weeks apart, up to 5) before flying home |
 | `src/career33.js` | Agreed slot deals go into the horse's plan and are entered in race week; offers only for horses allowed in the race |

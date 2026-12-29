@@ -2,13 +2,20 @@
 /* ---- every Australian Group 1, won and not ---- */
 function g1ListHtml(){
   const won={};for(const x of G.honours)won[x.nm]=(won[x.nm]||0)+1;
-  const fs=[];const seen=new Set();for(const f of CONFIG.features){if(f.c!=='G1'||!STATES.includes(f.st)||seen.has(f.nm))continue;seen.add(f.nm);fs.push(f);}
-  fs.sort((a,b)=>((a.wk-G.week+52)%52)-((b.wk-G.week+52)%52));
-  const left=fs.filter(f=>!won[f.nm]),done=fs.filter(f=>won[f.nm]),show=UI.g1All?fs:left;
-  const row=f=>{const n=won[f.nm]||0,a=(f.wk-G.week+52)%52;return `<div class="li" style="grid-template-columns:1fr auto;align-items:center"><div><div class="t">${n?'<span class="gold">✓</span> ':''}${esc(f.nm)}</div><div class="s">${esc(f.tr)} · ${f.st} · ${f.d}m${(c=>c?' · '+esc(c):'')(condShort({...f,cls:f.c}))}${n?` · won ${n>1?n+' times':'once'}`:''}<br>${a===0?'This week':a===1?'Next week':`In ${a} weeks`}, ${fmtDate(weekDate(a+G.week>52?G.season+1:G.season,((f.wk-1)%52)+1))}</div></div><button class="btn sm" data-act="g1Plan" data-v="${esc(f.nm)}">Plan it</button></div>`;};
-  return `<p class="note" style="margin-top:0">You've won <b>${done.length} of ${fs.length}</b> Australian Group 1s. Winning every one is a legacy honour. The calendar can also show only the Group 1s you haven't won.</p>
-  <div class="seg" style="margin-bottom:10px"><button aria-pressed="${!UI.g1All}" data-act="g1All" data-v="">Not won yet (${left.length})</button><button aria-pressed="${!!UI.g1All}" data-act="g1All" data-v="1">All (${fs.length})</button></div>
-  <div class="list">${show.map(row).join('')||'<div class="empty">You\u2019ve won every Australian Group 1.</div>'}</div>`;
+  const fs=[],os=[],seen=new Set();for(const f of CONFIG.features){if(f.c!=='G1'||!STATES.includes(f.st)||seen.has(f.nm))continue;seen.add(f.nm);fs.push(f);}
+  for(const o of CONFIG.overseas){if((o.c||'G1')!=='G1'||o.hcp||seen.has(o.nm))continue;seen.add(o.nm);os.push(o);}   // every Group 1 abroad
+  const away=f=>(f.wk-G.week+52)%52;fs.sort((a,b)=>away(a)-away(b));os.sort((a,b)=>away(a)-away(b));
+  const intl=UI.g1Rg==='intl',L=intl?os:fs,left=L.filter(f=>!won[f.nm]),done=L.filter(f=>won[f.nm]),show=UI.g1All?L:left;
+  const when=f=>{const a=away(f);return `${a===0?'This week':a===1?'Next week':`In ${a} weeks`}, ${fmtDate(weekDate(a+G.week>52?G.season+1:G.season,((f.wk-1)%52)+1))}`;};
+  const oc=o=>osCond(o).split(' · ').filter(x=>!/^Group|^Handicap/.test(x)).join(' · ');
+  const row=f=>{const n=won[f.nm]||0,t100=WORLD_TOP100.has(f.nm)?' <span class="pill gr g1" title="World top 100">Top 100</span>':'';
+    const sub=intl?`${esc(f.tr.replace(/ \((Turf|Dirt|USA)\)$/,''))} · ${esc(CONFIG.regions[f.rg].name)} · ${f.d}m${f.dirt?' dirt':''}${(c=>c?' · '+esc(c):'')(oc(f))}`:`${esc(f.tr)} · ${f.st} · ${f.d}m${(c=>c?' · '+esc(c):'')(condShort({...f,cls:f.c}))}`;
+    return `<div class="li" style="grid-template-columns:1fr auto;align-items:center"><div><div class="t">${n?'<span class="gold">✓</span> ':''}${intl?(FLAG[f.rg]||'')+' ':''}${esc(f.nm)}${t100}</div><div class="s">${sub}${n?` · won ${n>1?n+' times':'once'}`:''}<br>${when(f)}</div></div><button class="btn sm" data-act="${intl?'g1PlanOs':'g1Plan'}" data-v="${esc(f.nm)}">Plan it</button></div>`;};
+  const t100=[...WORLD_TOP100].filter(n=>won[n]).length;
+  return `<p class="note" style="margin-top:0">${intl?`You've won <b>${done.length} of ${os.length}</b> Group 1s abroad. Plan it opens the trip planner, with how well each horse suits the race.`:`You've won <b>${done.length} of ${fs.length}</b> Australian Group 1s. Winning every one is a legacy honour. The calendar can also show only the Group 1s you haven't won.`} You've won <b>${t100}</b> of the world's top 100.</p>
+  <div class="seg" style="margin-bottom:8px"><button aria-pressed="${!intl}" data-act="g1Rg" data-v="">Australia (${fs.length})</button><button aria-pressed="${intl}" data-act="g1Rg" data-v="intl">Overseas (${os.length})</button></div>
+  <div class="seg" style="margin-bottom:10px"><button aria-pressed="${!UI.g1All}" data-act="g1All" data-v="">Not won yet (${left.length})</button><button aria-pressed="${!!UI.g1All}" data-act="g1All" data-v="1">All (${L.length})</button></div>
+  <div class="list">${show.map(row).join('')||`<div class="empty">You\u2019ve won every ${intl?'Group 1 abroad':'Australian Group 1'}.</div>`}</div>`;
 }
 /* ---- season goals ---- */
 function sgHomeHtml(){
