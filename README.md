@@ -32,6 +32,7 @@ Every push to `main` builds, checks and tests the game, then publishes `site/` t
 | `src/ui25.js` | What's new notes for the world programme and owners' offers |
 | `src/ui24.js` | The Travel page: string at a glance, trips under way, horses by location, overseas races by country with flags, stables |
 | `src/ui23.js` | The review after skipping ahead: weeks, results, money in and out by kind |
+| `src/career33.js` | Agreed slot deals go into the horse's plan and are entered in race week; offers only for horses allowed in the race |
 | `src/career32.js` | A well-known owner counts as trained for only once one of their horses joins your yard; older saves rebuilt from real runs and past horses |
 | `src/career31.js` | Owners warn before leaving (two weeks' notice), majority-owned horses stay, minority shares are paid out, idle time counts from when a horse joins |
 | `src/career30.js` | One-off re-plan of campaigns that hop between states (the planner keeps lead-ups where the horse is, then the target's state) |
@@ -50,7 +51,7 @@ Every push to `main` builds, checks and tests the game, then publishes `site/` t
 | `src/career21.js` | Well-known owners who offer you horses in their own colours: MyRacehorse, Bob Peters, the Ingham family, Tony Ottobre, Ozzie Kheir, the Messara family, Australian Bloodstock, Gerry Harvey, Star Thoroughbred Syndications, R and C Leigh Racing, Te Akau Racing after a win in New Zealand, Danny Shum after a win in Hong Kong, and the King after a Royal Ascot win |
 | `src/engine.js` | The race model: ratings, speed maps, sectionals, results |
 | `src/career*.js` | The career: horses, training, entries, owners, breeding, travel, levels |
-| `src/view3d*.js` | The 3D race view, tracks and presentations |
+| `src/view3d*.js` | The 3D race view, tracks, presentations and trophies (view3d10: the Victoria Derby trophy) |
 | `src/ui*.js` | Screens and sheets |
 | `src/race.js` | Race day: watching, riding and results |
 | `src/events.js` | Button actions and start-up |

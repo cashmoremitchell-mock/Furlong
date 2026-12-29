@@ -208,7 +208,7 @@ function addHiBM(){if(!G.card)return; // a saved week gets the races added since
   if(!add.length)return;G.card.push(...add);G.card.sort((a,b)=>a.order-b.order);}
 function genCard(){G.card=genCardFor(G.season,G.week);G.noms=[];G.done={};
   if(G.jdecl)for(const k of Object.keys(G.jdecl)){const m=/^(\d+)-(\d+)-/.exec(k);if(!m||absWeek(+m[1],+m[2])<nowAbs())delete G.jdecl[k];}
-  autoEnterTargets();tripEntries();slotPickEntries();slotTrim();}
+  autoEnterTargets();tripEntries();slotPickEntries();slotDealEntries();slotTrim();}
 /* future weeks, for targeting: abs week -> card (not saved: regenerated from the seed) */
 const CARDS={};
 function cardAt(a){if(a===nowAbs())return G.card;const season=CONFIG.startSeason+Math.floor((a-1)/52),wk=(a-1)%52+1;const key=G.seed+':'+a;return CARDS[key]||(CARDS[key]=genCardFor(season,wk));}

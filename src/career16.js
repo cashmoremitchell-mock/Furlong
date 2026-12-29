@@ -294,7 +294,7 @@ function slotDealsWeekly(){
     const live=L.filter(d=>d.k===k&&['offer','agreed'].includes(d.st));if(live.length>=2||!chance(.4))continue;
     const r=genCardFor(G.season,f.wk).find(x=>x.nm===f.nm);if(!r||restWhy(r))continue;   // restricted slot races only come calling for the right kind of stable
     const need=r.par-6,mineSlot=(G.noms||[]).filter(n=>n.rid===r.id).map(n=>n.hid);
-    const cand=G.horses.filter(h=>h.trainer==='me').filter(h=>['training','spelling'].includes(h.status)&&h.rt>=need&&(!r.age||h.age===r.age)&&h.age>=2&&(r.sex!=='F'||['F','M'].includes(h.sex))&&slotTripOK(h,r.d)&&!L.some(d=>d.k===k&&d.hid===h.id)&&!mineSlot.includes(h.id)&&((G.slots||{})[k]||{}).pick!==h.id)
+    const cand=G.horses.filter(h=>h.trainer==='me').filter(h=>['training','spelling'].includes(h.status)&&h.rt>=need&&(!r.age||h.age===r.age)&&h.age>=2&&(r.sex!=='F'||['F','M'].includes(h.sex))&&slotTripOK(h,r.d)&&!slotDealWhy(h,r)&&!L.some(d=>d.k===k&&d.hid===h.id)&&!mineSlot.includes(h.id)&&((G.slots||{})[k]||{}).pick!==h.id)
       .sort((a,b)=>b.rt-a.rt);
     if(!cand.length)continue;const h=cand[0],des=h.rt-r.par,used=new Set(L.filter(d=>d.k===k).map(d=>d.who));
     const who=pick(SLOT_HOLDERS.filter(x=>!used.has(x)));if(!who)continue;
@@ -305,11 +305,11 @@ function slotDealsWeekly(){
 }
 function slotDealSay(id,how,want){ // how: 'yes' | 'no' | 'counter'
   const d=(G.slotDeals||[]).find(x=>x.id===id);if(!d||d.st!=='offer')return 'That offer is no longer open';
-  if(how==='yes'){d.st='agreed';slotPickFree(d);news(`Deal done: ${d.hn} runs in ${d.who}'s slot in ${theR(d.nm)}. They take ${Math.round(d.hold*100)}% of the prize money, your side keeps ${Math.round((1-d.hold)*100)}%.`);return null;}
+  if(how==='yes'){d.st='agreed';slotPickFree(d);slotCommit(d);news(`Deal done: ${d.hn} runs in ${d.who}'s slot in ${theR(d.nm)}. They take ${Math.round(d.hold*100)}% of the prize money, your side keeps ${Math.round((1-d.hold)*100)}%.`);return null;}
   if(how==='no'){d.st='declined';news(`You turn down ${d.who}'s slot offer for ${d.hn}.`);return null;}
   want=clamp(r5(want),.1,d.hold);if(want>=d.hold)return slotDealSay(id,'yes');
   const gap=d.hold-want,p=clamp(.85-gap*4.5+d.des*.03-d.rounds*.18,.04,.95);d.rounds++;
-  if(rnd()<p){d.hold=want;d.st='agreed';d.note='accepted';slotPickFree(d);news(`${d.who} agrees: ${d.hn} runs in their slot in ${theR(d.nm)} and they take only ${Math.round(want*100)}% of the prize money.`);return null;}
+  if(rnd()<p){d.hold=want;d.st='agreed';d.note='accepted';slotPickFree(d);slotCommit(d);news(`${d.who} agrees: ${d.hn} runs in their slot in ${theR(d.nm)} and they take only ${Math.round(want*100)}% of the prize money.`);return null;}
   if(d.rounds>=3||rnd()<.25+d.rounds*.1){d.st='walked';d.note='walked';news(`${d.who} won't go that low and gives the slot to another stable. No deal for ${d.hn}.`);return null;}
   d.hold=clamp(r5((d.hold+want)/2+.025),want+.05,d.hold);d.note='counter';return null;}
 
@@ -336,7 +336,7 @@ function osCampaign(h,o){
 function cardHK(on){G.card=G.card.filter(r=>!r.hkDom);if(on){const x=[];hkCard(G.season,G.week,x);G.card.push(...x);}}
 /* ---- weekly hook (from weeklyExtras) and the result hook (from applyResult) ---- */
 function weekly16(){
-  baseOf();hkOfferCheck();brdOfferCheck();hkWeekly();brdWeekly();repWeekly();slotDealsWeekly();slotPicksWeekly();
+  baseOf();hkOfferCheck();brdOfferCheck();hkWeekly();brdWeekly();repWeekly();slotDealsWeekly();slotPicksWeekly();slotBackToWork();
   if(G.week===52)brdSeasonEnd();}
 function win16(r,h){try{brdWin(r,h);}catch(e){console.warn('win16',e);}}
 // the new skill tree: ranks past 5 still help, each a little less than the one before

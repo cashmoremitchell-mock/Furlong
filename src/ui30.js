@@ -16,3 +16,5 @@ function stableChgShow(nx){const L=stableChgNew();if(!L.length)return false;UI.a
   return true;}
 WHATS_NEW.unshift(['Stable changes you can\u2019t miss','If an owner takes a horse away, a Stable change alert now pops up as soon as the week ends, and a red banner stays at the top of Home until you tap Got it. Skip ahead also stops when an owner warns you or a horse leaves.']);
 WHATS_NEW.unshift(['Ranvet Stakes','The Group 1 at Rosehill in March is the Ranvet Stakes again: in the calendar, your honours, trophies and race history.']);
+WHATS_NEW.unshift(['Slot deals run','When you agree to run a horse in another owner\u2019s slot, the race now goes straight into the horse\u2019s plan (runs too close to it come out), it\u2019s brought back from a spell in time, and it\u2019s entered in their slot in race week. Owners only offer slots to horses that are allowed in the race.']);
+WHATS_NEW.unshift(['Victoria Derby trophy','The Victoria Derby has its own trophy in the cabinet and on the dais: a tall silver flute with a racing-green top and a gold collar.']);
