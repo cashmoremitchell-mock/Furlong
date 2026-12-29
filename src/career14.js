@@ -173,7 +173,7 @@ function wrRecord(r,e,k,fig,os){if(!wrScope(r)||k>5||!e||!e.h||!e.h.id)return;co
 function wrOverseas(r){ // the big races abroad are run in the background too, so the overseas stars get their figures
   try{const field=buildField(r,[]),an=analyse(fieldInput(r,field),GAMEW,{sims:1,seed:hash(r.id)}),res=quickRace(an,r.d,hash(r.id));let beaten=0;
     res.order.forEach((i,k)=>{if(k)beaten+=res.margins[k]||0;const h=field[i].h;
-      if(h.intl){h.lastRun=nowAbs();h.form=((h.form||'')+(k>=9?'0':String(k+1))).slice(-10);let f=clamp(h.rt+(k===0?1:0)-beaten*.8+gauss()*1.2,h.rt-6,h.rt+3);if(k<=3)f=Math.max(f,h.rt-2-k);/* a star in the first four has run close to its rating */wrRecord(r,field[i],k,f,true);if(k===0)h.rt=Math.min(132,h.rt+1);else if(k>5)h.rt=Math.max(112,h.rt-1);}
+      if(h.intl){intlRan(h,r);h.form=((h.form||'')+(k>=9?'0':String(k+1))).slice(-10);let f=clamp(h.rt+(k===0?1:0)-beaten*.8+gauss()*1.2,h.rt-6,h.rt+3);if(k<=3)f=Math.max(f,h.rt-2-k);/* a star in the first four has run close to its rating */wrRecord(r,field[i],k,f,true);if(k===0)h.rt=Math.min(132,h.rt+1);else if(k>5)h.rt=Math.max(112,h.rt-1);}
       else if(k<6)wrRecord(r,field[i],k,Math.min(115,r.par+4+DF().rival+(k===0?2:0)-beaten*1.6),true);});}catch(e){}}   // a one-off runner abroad can't crowd the real stars out of the top ten
 function wrTable(cat,n){const now=nowAbs(),out=[];for(const [id,W] of Object.entries(G.wr||{})){let best=null;for(const x of W.e)if(x[0]===cat&&now-x[2]<=52&&(!best||x[1]>best[1]))best=x;if(best)out.push({id,W,best});}
   out.sort((a,b)=>b.best[1]-a.best[1]||a.best[2]-b.best[2]);return n?out.slice(0,n):out;}
@@ -213,7 +213,8 @@ function intlInit(){
   return true;}
 function intlFor(r,out,n,homeOnly){ // stars for a race: the right trip, fit and fresh, home horses first
   if(!G.intl)return [];const cat=wrCat(r.d),rg=r.overseas?r.st.slice(3):null,inF=new Set(out.map(e=>e.h.id)),now=nowAbs();
-  const ok=G.intl.filter(h=>!inF.has(h.id)&&(h.cat===cat||Math.abs(h.bestDist-r.d)<=400)&&!h.injury&&h.age>=3&&(!r.age||h.age===r.age)&&(!r.minAge||h.age>=r.minAge)&&(r.sex!=='F'||['F','M'].includes(h.sex))&&!(h.lastRun!=null&&now-h.lastRun<2)&&(!homeOnly||h.flag===rg));
+  const ok=G.intl.filter(h=>!inF.has(h.id)&&intlTripOK(h,r)&&!intlResting(h,r)&&!h.injury&&h.age>=3&&(!r.age||h.age===r.age)&&(!r.minAge||h.age>=r.minAge)&&(r.sex!=='F'||['F','M'].includes(h.sex))&&!(h.lastRun!=null&&now-h.lastRun<2)&&(!homeOnly||h.flag===rg));
+  if(!homeOnly&&(r.prize||0)>=2e6&&ok.length<2)for(const h of G.intl)if(ok.length<2&&!ok.includes(h)&&!inF.has(h.id)&&intlTripOK(h,r)&&!intlResting(h,r,true)&&!h.injury&&h.age>=3&&(!r.age||h.age===r.age)&&(!r.minAge||h.age>=r.minAge)&&(r.sex!=='F'||['F','M'].includes(h.sex)))ok.push(h);   // the richest races always draw a couple of the world's best
   return ok.map(h=>({h,s:(h.flag===rg?8:0)+h.rt+rnd()*6})).sort((a,b)=>b.s-a.s).slice(0,n).map(x=>x.h);}
 function intlWeekly(){if(!G.intl)return;
   for(const h of G.intl){h.fatigue=Math.max(0,(h.fatigue||0)-.25);h.cond=95;h.injury=null;}   // kept at their peak between runs by their own stables

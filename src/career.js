@@ -296,7 +296,7 @@ function genRival(r,rv){
   const age=rivalAge19(r);
   const peak=pick([3,4,4,5]),curve=ageCurve(age+(G.week-1)/52,peak);
   const h=genHorse({age,talent:ab/curve,loc:st,trainer:rv.id,silks:rv.silks,cond:ri(70,98),sex:rivalSex19(r,age),temp:true});
-  h.peak=peak;h.temp=true;
+  h.peak=peak;h.temp=true;if(String(st).startsWith('OS:')&&INTL_NAMES[st.slice(3)])h.name=tempIntlName(st.slice(3));
   if(r.cls==='MDN'){h.rt=0;}else if(C.maxW){h.rt=clamp(Math.round(ab+gauss()*3),45,r.par+10);}else if(C.band){h.rt=clamp(Math.round(ab+gauss()*3),C.band-16,C.band);}else h.rt=Math.round(clamp(ab+gauss()*4,60,125));
   const rel=(ab-par)/8,runs=r.cls==='MDN'&&age===2?ri(0,2):age===2?ri(1,4):5;
   h.form=Array.from({length:runs},()=>{const p=Math.round(clamp(4.5-rel*2+gauss()*2.6,r.cls==='MDN'?2:1,10));return p>=10?'0':String(p);}).join('');
@@ -408,7 +408,7 @@ function applyResult(r,field,res){
     if(e.mine){e.confBefore=confOf(h);e.kn0={...h.known};e.rt0=h.rt;h.jr=h.jr||{};h.jr[e.j.id]=(h.jr[e.j.id]||0)+1;if(e.j.id)bumpRel(e.j.id,k===0);if(isRetained(e.j)){G.retainer.rides++;if(k===0)G.retainer.wins++;}}
     carnRecord(r,e,k,prize);if(e.mine){statRecord(r,e,k,prize);hypeCheck(h,k);champResult(r,e,k);wishResult(r,e,k);h.load=Math.min(150,(h.load||0)+raceLoad(h,r));}
     const R={s:0,w:0,p:0,t:0};h.rec.s++;if(k===0)h.rec.w++;else if(k===1)h.rec.p++;else if(k===2)h.rec.t++;
-    add(h.recD,distBucket(r.d));add(h.recT,r.tr);add(h.recG,r.going);if(h.elite)eliteRan(h);
+    add(h.recD,distBucket(r.d));add(h.recT,r.tr);add(h.recG,r.going);if(h.elite)eliteRan(h);if(h.intl&&!e.mine)intlRan(h,r);
     const spelled=isFirstUp(h);h.xPending=false;
     if(!h.elite&&!h.temp){h.prep=spelled?1:(h.prep||0)+1;add(h.recU||(h.recU={}),String(Math.min(4,h.prep)));add(h.recC||(h.recC={}),r.cls);}
     h.form=(h.form+(spelled&&h.form?'x':'')+(k>=9?'0':String(k+1))).slice(-10);
@@ -478,7 +478,7 @@ function genOwnerReq(force){
 /* buy a horse (from a sale, the market or privately) */
 function acquire(h,price,how){ // how: {mode:'own'|'syn'|'owner', share, ownerId}
   if(G.horses.includes(h)||(h.id&&G.horses.some(x=>x.id===h.id)))return;   // never the same horse twice
-  h.trainer='me';h.silks=G.silks;h.temp=false;h.quirks=h.quirks||rollQuirks();
+  intlOut(h);h.trainer='me';h.silks=G.silks;h.temp=false;h.quirks=h.quirks||rollQuirks();
   if(how.mode==='owner'){const o=G.ownerReqs.find(x=>x.id===how.ownerId);h.share=0;h.owner=o?o.name:'Owner';mood(h.owner,8);hbook(h,`Commission (5%) buying ${h.name} for ${h.owner}`,price*.05);G.ownerReqs=G.ownerReqs.filter(x=>x.id!==how.ownerId);}
   else{const sh=how.share??1;h.share=sh;hbook(h,`Bought ${h.name}`,-price);if(sh<1){hbook(h,`Sold ${Math.round((1-sh)*100)}% of ${h.name} to owners`,price*(1-sh)*1.05);h.owner=`${h.name} Syndicate`;mood(h.owner,0);}}
   if(h.loc!==G.home&&!regionOf(h.loc)){const t=tripInfo(h.loc,G.home);hbook(h,`${h.name}: transport from ${h.loc}`,-t.cost);h.fatigue=clamp(h.fatigue+travelFatigue(h,t.days));}
