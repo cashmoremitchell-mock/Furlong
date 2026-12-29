@@ -98,7 +98,7 @@ function slotTrim(){
     G.noms=G.noms.filter(n=>!out.includes(n));
     if(ff){const inF=new Set(ff.hs.map(x=>x.id));
       for(const n of out){const i=ff.hs.findIndex(x=>x.t==='m'&&x.id===n.hid);if(ff.op)delete ff.op[n.hid];if(i<0)continue;   // the spot goes to another slot holder's runner, same barrier, similar ability
-        const pool=(G.elite||[]).filter(h=>!inF.has(h.id)&&!h.injury&&(!r.age||h.age===r.age)&&!String(h.loc).startsWith('OS'));
+        const pool=(G.elite||[]).filter(h=>!inF.has(h.id)&&!h.injury&&!eliteResting(h)&&(!r.age||h.age===r.age)&&!String(h.loc).startsWith('OS'));
         const c=(pool.filter(h=>Math.abs(h.bestDist-r.d)<=400).length?pool.filter(h=>Math.abs(h.bestDist-r.d)<=400):pool).sort((a,b)=>{const o=hOf(n.hid),t=o?o.rt||0:100;return (Math.abs((a.rt||0)-t)-Math.abs((b.rt||0)-t))||(Math.abs(abilityOf(a)-(o?abilityOf(o):100))-Math.abs(abilityOf(b)-(o?abilityOf(o):100)));})[0];   // rated about the same as the one it replaces
         if(c){ff.hs[i]={t:'e',id:c.id,b:ff.hs[i].b};inF.add(c.id);}else ff.hs.splice(i,1);}
       ff.sig=G.noms.filter(n=>n.rid===r.id).map(n=>n.hid).sort().join(',');}

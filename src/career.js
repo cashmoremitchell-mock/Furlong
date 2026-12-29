@@ -108,8 +108,8 @@ function genElite(age,st){
   const h=genHorse({age,talent:clamp(base+gauss()*7,88,130),elite:true,loc:st,trainer:tr.id,silks:randSilks(),cond:88});
   h.rt=age===2?ri(0,1)*ri(60,80):Math.round(clamp(abilityOf(h)-ri(0,6),70,124));
   h.form=Array.from({length:age===2?ri(0,3):5},()=>pick(h.rt?['1','1','2','3','4','5','x']:['2','3','4','5','x'])).join('').replace(/^x+/,'');
-  const s=age===2?h.form.replace(/x/g,'').length:ri(6,20),fw=(h.form.match(/1/g)||[]).length;h.rec={s,w:h.rt?Math.max(fw,Math.round(s*.35)):0,p:Math.round(s*.2),t:Math.round(s*.12)};
-  h.lastRun=nowAbs()-ri(2,8);h.known={};h.err={};
+  const s=age===2?h.form.replace(/x/g,'').length:Math.max(h.form.replace(/x/g,'').length,eliteStartsFor(age)),fw=(h.form.match(/1/g)||[]).length;h.rec={s,w:h.rt?Math.max(fw,Math.round(s*.35)):0,p:Math.round(s*.2),t:Math.round(s*.12)};
+  h.lastRun=nowAbs()-ri(2,8);h.known={};h.err={};eliteCycleInit(h);
   return h;
 }
 
@@ -298,10 +298,10 @@ function genRival(r,rv){
   const h=genHorse({age,talent:ab/curve,loc:st,trainer:rv.id,silks:rv.silks,cond:ri(70,98),sex:rivalSex19(r,age),temp:true});
   h.peak=peak;h.temp=true;
   if(r.cls==='MDN'){h.rt=0;}else if(C.maxW){h.rt=clamp(Math.round(ab+gauss()*3),45,r.par+10);}else if(C.band){h.rt=clamp(Math.round(ab+gauss()*3),C.band-16,C.band);}else h.rt=Math.round(clamp(ab+gauss()*4,60,125));
-  const rel=(ab-par)/8,runs=r.cls==='MDN'&&age===2?ri(0,2):5;
+  const rel=(ab-par)/8,runs=r.cls==='MDN'&&age===2?ri(0,2):age===2?ri(1,4):5;
   h.form=Array.from({length:runs},()=>{const p=Math.round(clamp(4.5-rel*2+gauss()*2.6,r.cls==='MDN'?2:1,10));return p>=10?'0':String(p);}).join('');
   if(chance(.15)&&h.form.length)h.form=h.form.slice(0,-1)+'x';
-  const s=runs+ri(0,10);h.rec={s,w:r.cls==='MDN'?0:C.maxW?ri(1,C.maxW):ri(1,Math.max(1,Math.round(s*.25))),p:ri(0,3),t:ri(0,3)};
+  const s=Math.max(runs,r.cls==='MDN'?runs+ri(0,4):rivalStarts(age));h.rec={s,w:r.cls==='MDN'?0:C.maxW?ri(1,C.maxW):ri(1,Math.max(1,Math.round(s*.25))),p:ri(0,3),t:ri(0,3)};
   const bk=distBucket(r.d);h.recD[bk]={s:ri(0,4),w:0,p:0,t:0};h.recD[bk].w=Math.min(h.recD[bk].s,ri(0,1));
   h.bestDist=clamp(Math.round((r.d+gauss()*250)/100)*100,1000,3200);h.stam=clamp((h.bestDist-1000)/2000);
   h.lastRun=nowAbs()-ri(1,8);h.known={};h.err={};
@@ -321,7 +321,7 @@ function buildField(r,mine,preset){
   // stars first in stakes races (a consolation race takes the best of those not in the main event)
   const excl=r.conso?consoExcl(r):null;
   if(['L','G3','G2','G1'].includes(r.cls)&&!r.cup){
-    const el=G.elite.filter(h=>{if(h.injury||(h.lastRun!=null&&nowAbs()-h.lastRun<2))return false;if(ageSexWhy(h,r))return false;if(!r.age&&!r.maxAge&&h.age<3)return false;
+    const el=G.elite.filter(h=>{if(h.injury||eliteResting(h)||eliteTooGood(h,r))return false;if(ageSexWhy(h,r))return false;if(!r.age&&!r.maxAge&&h.age<3)return false;
       if(r.overseas)return false;if(Math.abs(h.bestDist-r.d)>(r.cls==='G1'?500:400))return false;if(excl&&excl.has(h.id))return false;return true;})
       .map(h=>({h,s:abilityOf(h)+rnd()*6-(regionOf(h.loc)?99:0)+(h.loc===r.st?2:0)})).sort((a,b)=>b.s-a.s);
     const take=Math.min(el.length,Math.round((size-out.length)*(r.conso?.85:r.cls==='G1'?.7:r.cls==='G2'?.5:.35)));
@@ -408,7 +408,7 @@ function applyResult(r,field,res){
     if(e.mine){e.confBefore=confOf(h);e.kn0={...h.known};e.rt0=h.rt;h.jr=h.jr||{};h.jr[e.j.id]=(h.jr[e.j.id]||0)+1;if(e.j.id)bumpRel(e.j.id,k===0);if(isRetained(e.j)){G.retainer.rides++;if(k===0)G.retainer.wins++;}}
     carnRecord(r,e,k,prize);if(e.mine){statRecord(r,e,k,prize);hypeCheck(h,k);champResult(r,e,k);wishResult(r,e,k);h.load=Math.min(150,(h.load||0)+raceLoad(h,r));}
     const R={s:0,w:0,p:0,t:0};h.rec.s++;if(k===0)h.rec.w++;else if(k===1)h.rec.p++;else if(k===2)h.rec.t++;
-    add(h.recD,distBucket(r.d));add(h.recT,r.tr);add(h.recG,r.going);
+    add(h.recD,distBucket(r.d));add(h.recT,r.tr);add(h.recG,r.going);if(h.elite)eliteRan(h);
     const spelled=isFirstUp(h);h.xPending=false;
     if(!h.elite&&!h.temp){h.prep=spelled?1:(h.prep||0)+1;add(h.recU||(h.recU={}),String(Math.min(4,h.prep)));add(h.recC||(h.recC={}),r.cls);}
     h.form=(h.form+(spelled&&h.form?'x':'')+(k>=9?'0':String(k+1))).slice(-10);
@@ -555,7 +555,7 @@ function endWeek(){
   G.weekLog=G.weekLog||[];
   const wk=G.week,nA=nowAbs();
   // background racing: features you weren't in, premiership wins everywhere else
-  for(const r of G.card){if(G.done[r.id])continue;
+  const CR={G1:0,G2:1,G3:2,L:3};for(const r of [...G.card].sort((a,b)=>(CR[a.cls]??4)-(CR[b.cls]??4))){if(G.done[r.id])continue;   // Group 1s first, so the stars go to them
     if((['L','G3','G2','G1'].includes(r.cls)||r.slot)&&!r.overseas){const field=fieldFor(r,[]);const an=analyse(fieldInput(r,field),GAMEW,{sims:1,seed:hash(r.id)});applyResult(r,field,quickRace(an,r.d,hash(r.id)));}
     else{if(r.overseas&&!r.hkDom)wrOverseas(r);if(!premCounts(r))continue;   // the premiership is metro wins (and wins abroad), like the real ones
       const st=r.hkDom?'HK':r.overseas?'OS':r.st;let rv=G.rivals.filter(x=>x.st===r.st);if(r.rest){const sm=rv.filter(x=>x.small);if(sm.length)rv=sm;}if(!rv.length)continue;const t=wpick(rv.map(x=>[x,rivalW(x)]));(G.prem[st]||(G.prem[st]={}))[t.id]=((G.prem[st]||{})[t.id]||0)+1;G.premP[t.id]=(G.premP[t.id]||0)+r.prize*.57;jPremPick(r);}

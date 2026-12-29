@@ -35,6 +35,7 @@ Every push to `main` builds, checks and tests the game, then publishes `site/` t
 | `src/ui24.js` | The Travel page: string at a glance, trips under way, horses by location, overseas races by country with flags, stables |
 | `src/ui23.js` | The review after skipping ahead: weeks, results, money in and out by kind |
 | `src/career38.js` | Removes horses bought more than once by the buying glitch and refunds the extra payments |
+| `src/career39.js` | Realistic rival records: stars race in campaigns with spells and a season cap, field horses get age-fitting starts, and over-long records in old saves are scaled back |
 | `src/career37.js` | A tonne more horse names: bigger lists, compounds, place names, no repeats for race-field horses, bigger lists abroad |
 | `src/career36.js` | Legacy honours abroad and the world top 100 list |
 | `src/career35.js` | The rest of the world's top 100 Group 1s, new US, Japanese and German courses, Germany as a region, tours in Europe, America and Asia |

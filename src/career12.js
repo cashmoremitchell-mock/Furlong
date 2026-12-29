@@ -52,7 +52,7 @@ function ballotMine(r){
 /* ---- big-race week: a week out, the weights and an early market ---- */
 function bigRaceWeek(){
   const nx=cardAt(nowAbs()+1).filter(r=>r.feature&&!r.overseas&&r.cls==='G1');
-  for(const r of nx){const el=(G.elite||[]).filter(h=>!h.injury&&Math.abs(h.bestDist-r.d)<=400&&(!r.age||h.age===r.age)&&(r.age||h.age>=3)&&(r.sex!=='F'||['F','M'].includes(h.sex)))
+  for(const r of nx){const el=(G.elite||[]).filter(h=>!h.injury&&!eliteResting(h)&&Math.abs(h.bestDist-r.d)<=400&&(!r.age||h.age===r.age)&&(r.age||h.age>=3)&&(r.sex!=='F'||['F','M'].includes(h.sex)))
       .sort((a,b)=>abilityOf(b)-abilityOf(a)).slice(0,3);
     if(!el.length)continue;const fav=el[0],tw=[...el].sort((a,b)=>weightFor(b,r)-weightFor(a,r))[0],ws=r.hcp?` ${tw.name} tops the weights with ${weightFor(tw,r)}kg.`:'';
     const mine=G.horses.filter(h=>h.trainer==='me'&&!eligible(h,r)&&Math.abs(h.bestDist-r.d)<=600);

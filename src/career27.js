@@ -20,7 +20,7 @@ function storyResult(r,field,res){
 function bigDayPreview(){
   const g1=(G.card||[]).filter(r=>r.cls==='G1'&&!r.overseas);if(!g1.length)return;const mine=G.horses.filter(h=>h.trainer==='me');
   for(const r of g1.slice(0,4)){const ours=mine.filter(h=>h.target&&h.target.nm===r.nm).map(h=>h.name);
-    const best=(G.elite||[]).filter(h=>!h.injury&&h.loc===r.st&&!ageSexWhy(h,r)&&(r.age||r.maxAge||h.age>=3)).sort((a,b)=>((b.rt||0)-Math.abs((b.bestDist||r.d)-r.d)/40)-((a.rt||0)-Math.abs((a.bestDist||r.d)-r.d)/40))[0];   // the best horse at the trip
+    const best=(G.elite||[]).filter(h=>!h.injury&&!eliteResting(h)&&h.loc===r.st&&!ageSexWhy(h,r)&&(r.age||r.maxAge||h.age>=3)).sort((a,b)=>((b.rt||0)-Math.abs((b.bestDist||r.d)-r.d)/40)-((a.rt||0)-Math.abs((a.bestDist||r.d)-r.d)/40))[0];   // the best horse at the trip
     const tr=best&&(G.rivals.find(x=>x.id===best.trainer)||{}).name;
     news(`Form to watch, ${r.nm} (${r.tr}, ${r.d}m): ${best?`${best.name}${tr?` for ${tr}`:''} is the one to beat`:'an open race'}${ours.length?`; your hope${ours.length>1?'s':''}: ${ours.join(', ')}`:''}.`);}}
 /* ---- the assistant: owners' offers ---- */
