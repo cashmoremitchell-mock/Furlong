@@ -477,6 +477,7 @@ function genOwnerReq(force){
 }
 /* buy a horse (from a sale, the market or privately) */
 function acquire(h,price,how){ // how: {mode:'own'|'syn'|'owner', share, ownerId}
+  if(G.horses.includes(h)||(h.id&&G.horses.some(x=>x.id===h.id)))return;   // never the same horse twice
   h.trainer='me';h.silks=G.silks;h.temp=false;h.quirks=h.quirks||rollQuirks();
   if(how.mode==='owner'){const o=G.ownerReqs.find(x=>x.id===how.ownerId);h.share=0;h.owner=o?o.name:'Owner';mood(h.owner,8);hbook(h,`Commission (5%) buying ${h.name} for ${h.owner}`,price*.05);G.ownerReqs=G.ownerReqs.filter(x=>x.id!==how.ownerId);}
   else{const sh=how.share??1;h.share=sh;hbook(h,`Bought ${h.name}`,-price);if(sh<1){hbook(h,`Sold ${Math.round((1-sh)*100)}% of ${h.name} to owners`,price*(1-sh)*1.05);h.owner=`${h.name} Syndicate`;mood(h.owner,0);}}

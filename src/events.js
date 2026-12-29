@@ -94,11 +94,11 @@ const ACT={
   reelSkip:()=>{if(RV&&RV.mode==='reel'){if(RV.ci+1<RV.clips.length)reelLoad(RV.ci+1);else{RV.phase='end';RV.pt=0;raceCtrls();}}},
   offer:d=>offerSheet(d.id),
   offerBuyer:d=>{if(UI.offer)offerSheet(UI.offer.id,d.v);},
-  offerGo:d=>{const o=UI.offer;if(!o)return;const h=findAnyHorse(o.id),amt=o.opts[+d.k],how=offerHow(o);if(!h||offerFunds(o)<amt)return;const res=makeOffer(h,amt);
+  offerGo:d=>{const o=UI.offer;if(!o)return;const h=findAnyHorse(o.id);if(h&&h.trainer==='me'){closeSheet();render();return;}const amt=o.opts[+d.k],how=offerHow(o);if(!h||offerFunds(o)<amt)return;const res=makeOffer(h,amt);
     if(res.ok){buyFromRival(h,amt,how);saveGame();closeSheet();render();toast(how.mode==='owner'?`${h.name} is bought for ${h.owner} at ${moneyK(amt)}, and comes to you.`:`${h.name} is yours for ${moneyK(amt)}.`);}
     else if(res.counter){o.counter=res.counter;saveGame();openSheet(`${sheetHead('Counter-offer')}<p>${esc(h.name)}'s owners said no to ${moneyK(amt)}, but they would take <b class="gold">${moneyK(res.counter)}</b>.</p><div class="row"><button class="btn pri" data-act="counterYes" ${offerFunds(o)<res.counter?'disabled':''}>${how.mode==='owner'?'Buy for '+esc(((G.ownerReqs.find(x=>x.id===how.ownerId))||{}).name||'them')+' at ':'Pay '}${moneyK(res.counter)}</button><button class="btn ghost" data-act="close">Walk away</button></div>`);}
     else{saveGame();closeSheet();toast(`${h.name}'s owners turned down ${moneyK(amt)}.`);}},
-  counterYes:()=>{const o=UI.offer,h=o&&findAnyHorse(o.id);if(!h||!o.counter||offerFunds(o)<o.counter||!hasRoom())return;const how=offerHow(o);buyFromRival(h,o.counter,how);saveGame();closeSheet();render();toast(how.mode==='owner'?`${h.name} is bought for ${h.owner} at ${moneyK(o.counter)}, and comes to you.`:`${h.name} is yours for ${moneyK(o.counter)}.`);},
+  counterYes:()=>{const o=UI.offer,h=o&&findAnyHorse(o.id);if(h&&h.trainer==='me'){closeSheet();render();return;}if(!h||!o.counter||offerFunds(o)<o.counter||!hasRoom())return;const how=offerHow(o);buyFromRival(h,o.counter,how);saveGame();closeSheet();render();toast(how.mode==='owner'?`${h.name} is bought for ${h.owner} at ${moneyK(o.counter)}, and comes to you.`:`${h.name} is yours for ${moneyK(o.counter)}.`);},
   ownerShop:d=>ownerShopSheet(d.v),
   schgOk:()=>{stableChgSeen();saveGame();const nx=UI.afterChg;UI.afterChg=null;closeSheet();render();if(nx&&nx.k==='week')weekSummary(nx.prev);else if(nx&&nx.k==='skip')skipReview(nx.rev);},
   schgSeen:()=>{stableChgSeen();saveGame();render();},
