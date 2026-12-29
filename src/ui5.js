@@ -44,7 +44,7 @@ function trophySvg(cls,s=56){const [a,b]=TROPHY[cls]||TROPHY.L,id='tg'+cls+s;
   return `<svg width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
   <path d="M14 6h20v9c0 7-4.5 12-10 12S14 22 14 15z" fill="url(#${id})"/><path d="M14 9H8v3c0 5 3.5 8 7.5 8.5M34 9h6v3c0 5-3.5 8-7.5 8.5" fill="none" stroke="${b}" stroke-width="2.6"/>
   <rect x="21.5" y="26" width="5" height="8" fill="${b}"/><rect x="15" y="34" width="18" height="4.5" rx="1.5" fill="url(#${id})"/><rect x="12" y="38.5" width="24" height="4.5" rx="1.5" fill="${b}"/></svg>`;}
-const SPECIAL_TRO=[['Epsom Handicap','epsom'],["Prix de l'Arc de Triomphe",'arc'],['The Everest','everest'],['King Charles III Stakes','kcs'],['Caulfield Cup','ccup'],['W.S. Cox Plate','plate'],['Golden Eagle','eagle'],['Victoria Derby','vderby'],['Melbourne Cup','mcup'],['Japan Cup','jcup'],['Hong Kong Vase','hkvase'],['Golden Slipper Stakes','slipper'],['AJC Queen Elizabeth Stakes','qes'],['Kentucky Derby','kderby'],['Gold Cup','ascot']];   // in the order they come round each season
+const SPECIAL_TRO=[['Epsom Handicap','epsom'],["Prix de l'Arc de Triomphe",'arc'],['The Everest','everest'],['King Charles III Stakes','kcs'],['Caulfield Cup','ccup'],['W.S. Cox Plate','plate'],['Golden Eagle','eagle'],['Victoria Derby','vderby'],['Melbourne Cup','mcup'],['Japan Cup','jcup'],['Hong Kong Vase','hkvase'],['Saudi Cup','scup'],['Golden Slipper Stakes','slipper'],['AJC Queen Elizabeth Stakes','qes'],['Kentucky Derby','kderby'],['Epsom Derby','ederby'],['Gold Cup','ascot'],['Irish Derby','iderby']];   // in the order they come round each season
 const TRO_PICS={};let troBusy=false;
 const troPic=(k,nm,off)=>{const key=troKey(k,nm);return TRO_PICS[key]?(off?TRO_PICS[key+'~off']:TRO_PICS[key]):null;};
 function troBake(key,src){ // the trophy photo with its shadow drawn in, and a grey, dimmed copy for the shelf when it hasn't been won
@@ -61,7 +61,7 @@ function trophyHtml(){
   const cell=([nm,k])=>{const won=T.filter(t=>t.nm===nm).sort((a,b)=>b.s-a.s),pic=troPic(k,nm,!won.length);
     return `<button class="tsp${won.length?'':' off'}" data-act="troOpen" data-v="${esc(nm)}"><span class="tpic" data-tk="${k}" data-nm="${esc(nm)}">${pic?`<img src="${pic}" alt="" width="112" height="144">`:trophySvg(won.length?'G1':'OFF',40)}</span>
       <b>${esc(nm==='Hong Kong Vase'?'HK Vase':troShort(nm))}</b><small>${won.length?`${won.length>1?`×${won.length} · `:''}${won.length>1?ys(won[0].s):yy(won[0].s)}`:'Not won'}</small></button>`;};
-  const nS=Math.ceil(SPECIAL_TRO.length/5),per=Math.ceil(SPECIAL_TRO.length/nS),rows=[];for(let i=0;i<SPECIAL_TRO.length;i+=per)rows.push(SPECIAL_TRO.slice(i,i+per));   // even shelves of up to five, in season order
+  const nS=Math.ceil(SPECIAL_TRO.length/5),base=Math.floor(SPECIAL_TRO.length/nS),xtra=SPECIAL_TRO.length%nS,rows=[];for(let i=0,r=0;i<SPECIAL_TRO.length;r++){const n=base+(r<xtra?1:0);rows.push(SPECIAL_TRO.slice(i,i+n));i+=n;}   // even shelves of up to five, in season order
   const shelves=rows.map(row=>`<div class="tshelf">${row.map(cell).join('')}</div>`).join('');
   const groups={};for(const t of T){if(SP.has(t.nm))continue;(groups[t.nm]=groups[t.nm]||[]).push(t);}
   const ord={G1:0,G2:1,G3:2,L:3},list=Object.values(groups).sort((a,b)=>(ord[a[0].cls]??4)-(ord[b[0].cls]??4)||b.length-a.length||b[0].s-a[0].s||a[0].nm.localeCompare(b[0].nm));
