@@ -94,7 +94,7 @@ const VENUES={
   'Chukyo':{c:1705,run:413,on:60,turns:[[1,0,1],[0,0,1.05]]},'Churchill Downs':{c:1609,run:376,on:60,turns:OVAL},'Churchill Downs (Turf)':{c:1408,run:360,on:60,turns:OVAL},   // the one-mile dirt oval, and the 7f turf course inside it
   'Breeders\u2019 Cup':{c:1800,run:330},'Ascot (UK)':{c:2816,run:480,on:60,straight:1600,turns:[[1.7,0,1],[1.05,-1.65,1.25],[0,0,1]]}}; // triangular round course, straight mile
 const TIERTRACK={metro:{c:2000,run:400},provincial:{c:1900,run:360},country:{c:1750,run:320}};
-const venueKey=r=>r.st==='OS:UK'&&r.tr==='Ascot'?'Ascot (UK)':r.tr;
+const venueKey=r=>r.st==='OS:UK'&&r.tr==='Ascot'?'Ascot (UK)':r.tr;   // (America's Belmont Park is 'Belmont Park (USA)' in the data, apart from Perth's)
 function trackFor(r){const v=VENUES[venueKey(r)]||TIERTRACK[r.tier]||TIERTRACK.metro;return {...v,straight:!!(v.straight&&r.d<=v.straight&&!r.round),name:VENUES[venueKey(r)]?venueKey(r):'',d:r.d};}
 function beltPath(cs){ // segments around the circles: line into each circle, then its arc (clockwise in these coords)
   const n=cs.length,T=[];
