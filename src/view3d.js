@@ -24,6 +24,8 @@ const chip=(s,n)=>`<span class="chip" style="background:${chipCss(s)}">${n==null
 
 let R3=null,horses3=[],RV=null;
 function rail(u){const p=railRaw(u);if(RV&&RV.dir==='clockwise'){p.x=-p.x;p.tx=-p.tx;p.nx=-p.nx;}return p;}
+function railR(u){const p=railRun(u);if(RV&&RV.dir==='clockwise'){p.x=-p.x;p.tx=-p.tx;p.nx=-p.nx;}return p;}   // for runners: follows a starting chute
+function placeR(obj,u,off,y){const P=railR(u);obj.position.set(P.x+P.nx*off,y||0,P.z+P.nz*off);return P;}
 const uOfD=d=>POSTU-RV.D+d;
 /* Canvas textures remember how to draw themselves. iPhones can wipe off-screen canvases while the app is in the
    background, and a wiped canvas uploads as black (all horses turned black, since they share one coat pattern).
@@ -78,13 +80,23 @@ function buildWorld(){ // turf, rails, trees and weather for this venue, directi
   const rg=new T.BufferGeometry();rg.setAttribute('position',new T.Float32BufferAttribute(pos,3));rg.setAttribute('uv',new T.Float32BufferAttribute(uv,2));rg.setIndex(ix);rg.computeVertexNormals();
   {const tm=new T.Mesh(rg,new T.MeshLambertMaterial({map:stripe,side:T.DoubleSide}));tm.receiveShadow=true;g.add(tm);}
   const white=new T.MeshLambertMaterial({color:'#ffffff'});
+  const chv=!STRAIGHT&&CH0;   // a course with a starting chute: the outside rail stops where the chute comes in
   for(const o of [-.7,TW+.2]){
-    const n=STRAIGHT?80:240,pts=[];for(let i=0;i<n;i++){const P=rail(U0+i/(STRAIGHT?n-1:n)*span);pts.push(new T.Vector3(P.x+P.nx*o,1.05,P.z+P.nz*o));}
-    g.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts,!STRAIGHT),STRAIGHT?200:720,.08,5,!STRAIGHT),white));
-    const cnt=Math.floor(span/7),im=new T.InstancedMesh(new T.BoxGeometry(.1,1.05,.1),white,cnt),m=new T.Matrix4();
-    for(let i=0;i<cnt;i++){const P=rail(U0+i*7);m.makeTranslation(P.x+P.nx*o,.52,P.z+P.nz*o);im.setMatrixAt(i,m);}
+    const gap=chv&&o>0?CH0.gap:0,open=STRAIGHT||gap>0,a0=gap?CH0.uJ:U0,sp=gap?CIRC-gap:span;
+    const n=STRAIGHT?80:240,pts=[];for(let i=0;i<n;i++){const P=rail(a0+i/(open?n-1:n)*sp);pts.push(new T.Vector3(P.x+P.nx*o,1.05,P.z+P.nz*o));}
+    g.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts,!open),STRAIGHT?200:720,.08,5,!open),white));
+    const cnt=Math.floor(sp/7),im=new T.InstancedMesh(new T.BoxGeometry(.1,1.05,.1),white,cnt),m=new T.Matrix4();
+    for(let i=0;i<cnt;i++){const P=rail(a0+i*7);m.makeTranslation(P.x+P.nx*o,.52,P.z+P.nz*o);im.setMatrixAt(i,m);}
     g.add(im);
   }
+  if(chv){const P=rail(CH0.uJ),L=CH0.len+40,at=(s,o)=>new T.Vector3(P.x-P.tx*s+P.nx*o,0,P.z-P.tz*s+P.nz*o);   // the chute: the same surface, rails both sides, closed at the end
+    const cp=[],cu=[],ci=[],M=30;for(let i=0;i<=M;i++){const s=i/M*L;for(const o of [-.6,TW]){const q=at(s,o);cp.push(q.x,.08,q.z);}cu.push(-s/18,0,-s/18,1);}
+    for(let i=0;i<M;i++){const a=i*2;ci.push(a,a+2,a+1,a+1,a+2,a+3);}
+    const cg=new T.BufferGeometry();cg.setAttribute('position',new T.Float32BufferAttribute(cp,3));cg.setAttribute('uv',new T.Float32BufferAttribute(cu,2));cg.setIndex(ci);cg.computeVertexNormals();
+    const cm=new T.Mesh(cg,new T.MeshLambertMaterial({map:stripe,side:T.DoubleSide}));cm.receiveShadow=true;g.add(cm);
+    const line=(A,B)=>{A.y=B.y=1.05;g.add(new T.Mesh(new T.TubeGeometry(new T.LineCurve3(A,B),8,.08,5,false),white));const n=Math.max(1,Math.floor(A.distanceTo(B)/7)),im=new T.InstancedMesh(new T.BoxGeometry(.1,1.05,.1),white,n+1),mm=new T.Matrix4();
+      for(let i=0;i<=n;i++){const q=A.clone().lerp(B,i/n);mm.makeTranslation(q.x,.52,q.z);im.setMatrixAt(i,mm);}g.add(im);};
+    line(at(0,TW+.2),at(L,TW+.2));line(at(CH0.gap+6,-.7),at(L,-.7));line(at(L,-.7),at(L,TW+.2));}
   {const V=VENUE3D[TNAME];if(V&&V.world)V.world(g,U0,span);}
   const OPENIN=()=>!!(VENUE3D[TNAME]&&VENUE3D[TNAME].openInfield);   // venues whose infield is a lake or open ground: no pines in it
   const rr=mulberry(42),tc=VENUE3D[TNAME]&&VENUE3D[TNAME].noPines?0:160,trees=new T.InstancedMesh(new T.ConeGeometry(5,13,7),new T.MeshLambertMaterial({color:wet?'#1f3d1a':'#24451d'}),tc),m=new T.Matrix4();
@@ -116,7 +128,7 @@ function weatherTick(pos,dt,moving){
   if(R3.rain){const a=R3.rain.mesh.geometry.attributes.position,arr=a.array,c=R3.cam.position;R3.rain.mesh.position.set(c.x,0,c.z);
     for(let i=0;i<R3.rain.M;i++){const k=i*6,dy=R3.rain.sp[i]*dt;arr[k+1]-=dy;arr[k+4]-=dy;if(arr[k+4]<0){arr[k+1]+=34;arr[k+4]+=34;}}a.needsUpdate=true;}
   const K=R3.kick;if(!K)return;const m=new T.Matrix4(),q=new T.Quaternion(),sc=new T.Vector3(1,1,1);
-  if(moving&&dt>0)for(const o of pos){if(Math.random()<K.rate*dt){const P=rail(uOfD(o.d)),pt=K.parts[K.next++%K.parts.length];
+  if(moving&&dt>0)for(const o of pos){if(Math.random()<K.rate*dt){const P=railR(uOfD(o.d)),pt=K.parts[K.next++%K.parts.length];
     pt.life=.9;pt.p.set(o.x-P.tx*1.1+(Math.random()-.5)*.5,.25,o.z-P.tz*1.1+(Math.random()-.5)*.5);pt.v.set(-P.tx*(3+Math.random()*3)+(Math.random()-.5),2+Math.random()*2.2,-P.tz*(3+Math.random()*3)+(Math.random()-.5));}}
   K.parts.forEach((pt,i)=>{if(pt.life<=0){m.makeScale(0,0,0);K.mesh.setMatrixAt(i,m);return;}pt.life-=dt;pt.v.y-=9.8*dt;pt.p.addScaledVector(pt.v,dt);if(pt.p.y<.05){pt.p.y=.05;pt.v.set(0,0,0);}
     const s=Math.max(0,Math.min(1,pt.life*2));sc.set(s,s,s);m.compose(pt.p,q,sc);K.mesh.setMatrixAt(i,m);});
@@ -129,8 +141,8 @@ function buildDyn(){
   const T=THREE,g=R3.dyn,D=RV.D;clearGroup(g);
   const redM=new T.MeshLambertMaterial({color:'#c8202f'}),whM=new T.MeshLambertMaterial({color:'#ffffff'});
   for(let k=100;k<=Math.min(D,STRAIGHT?1500:CIRC-60);k+=100){
-    const pole=new T.Mesh(new T.CylinderGeometry(.09,.09,2.4,6),k%200?whM:redM);place(pole,POSTU-k,-1.4,1.2);g.add(pole);
-    if(k%200===0||k<=400){const s=label(String(k),'#0b241d','#ff9a72',3.4);place(s,POSTU-k,-1.4,3.3);g.add(s);}
+    const pole=new T.Mesh(new T.CylinderGeometry(.09,.09,2.4,6),k%200?whM:redM);placeR(pole,POSTU-k,-1.4,1.2);g.add(pole);
+    if(k%200===0||k<=400){const s=label(String(k),'#0b241d','#ff9a72',3.4);placeR(s,POSTU-k,-1.4,3.3);g.add(s);}
   }
   const P0=rail(POSTU);
   const line=new T.Mesh(new T.PlaneGeometry(TW+.6,.35),whM);line.rotation.x=-Math.PI/2;const lw=new T.Group();lw.add(line);place(lw,POSTU,TW/2,.04);lw.rotation.y=Math.atan2(-P0.nz,P0.nx);g.add(lw);
@@ -144,7 +156,7 @@ function buildDyn(){
   const banT=texCanvas(1024,64,(c,w,h)=>{c.fillStyle='#0b241d';c.fillRect(0,0,w,h);c.fillStyle='#ff6a3d';c.fillRect(0,0,w,5);c.fillRect(0,h-5,w,5);c.font='700 42px "Saira Condensed",Arial,sans-serif';c.textBaseline='middle';c.textAlign='center';c.fillStyle='#f5efe1';for(const x of [w/4,w*3/4]){c.fillText('FURLONG',x,h/2+2);}});
   const banM=new T.MeshBasicMaterial({map:banT});
   if(!iron)for(const du of [-17,17])for(const face of [1,-1]){const b=new T.Mesh(new T.PlaneGeometry(24,.95),banM);place(b,POSTU+du,TW+.35+face*.03,.6);b.rotation.y=Math.atan2(face*P0.nx,face*P0.nz);g.add(b);}
-  const sl=label('START','#1f7a3a','#ffffff',5);place(sl,POSTU-D,TW+1,4);g.add(sl);
+  const sl=label('START','#1f7a3a','#ffffff',5);placeR(sl,POSTU-D,TW+1,4);g.add(sl);
   R3.scr=null;
   const V3=VENUE3D[TNAME];
   if(!(V3&&V3.stand&&V3.stand(g))){
@@ -317,7 +329,7 @@ const fovFit=f=>{const a=W3/H3;if(a>=1.7)return f;const k=Math.min(2.4,(16/9)/a)
 function updateScene(fs,dt){
   const n=horses3.length,pos=[];
   for(let i=0;i<n;i++){
-    const d=fs.d[i],L=fs.L[i],P=rail(uOfD(d)),h=horses3[i],x=P.x+P.nx*L,z=P.z+P.nz*L;
+    const d=fs.d[i],L=fs.L[i],P=railR(uOfD(d)),h=horses3[i],x=P.x+P.nx*L,z=P.z+P.nz*L;
     h.g.visible=true;h.g.position.set(x,0,z);h.g.rotation.y=Math.atan2(-P.tz,P.tx);
     h.anim(d/6.4*Math.PI*2+h.off,fs.moving||fs.phase==='photo'||fs.phase==='protest');   // a photo freezes them mid-stride, not standing
     h.tag.visible=RV.tags&&fs.phase!=='photo'&&!fs.still&&(RV.cam!=='chase'||i===RV.follow);
@@ -331,19 +343,19 @@ function updateScene(fs,dt){
   const T=THREE,ds=pos.map(o=>o.d),dMax=Math.max(...ds),dMean=ds.reduce((a,b)=>a+b,0)/n,spread=dMax-Math.min(...ds);
   gateTick(fs,dt,dMax);
   const vert=false,mode=yardG?'yard':royG?'royal':presG?'present':(fs.phase==='photo'||fs.phase==='protest'||fs.still)?'photo':fs.phase==='replay'?'replay':RV.cam;
-  const C=rail(uOfD((dMax+dMean)/2)),tgt=new T.Vector3(C.x+C.nx*6,1.5,C.z+C.nz*6);
+  const C=railR(uOfD((dMax+dMean)/2)),tgt=new T.Vector3(C.x+C.nx*6,1.5,C.z+C.nz*6);
   let want,look,fov=30;
   if(mode==='yard'){const yc=yardCam(fs.pt);want=yc.want;look=yc.look;fov=yc.fov;}
   else if(mode==='royal'){const rc=royalCam(fs.pt);want=rc.want;look=rc.look;fov=rc.fov;}
   else if(mode==='present'){const pc=presentCam(fs.pt);want=pc.want;look=pc.look;fov=pc.fov;}
   else if(mode==='photo'){const Q=rail(POSTU);want=new T.Vector3(Q.x+Q.nx*(TW-.6),3.2,Q.z+Q.nz*(TW-.6));look=new T.Vector3(Q.x+Q.nx*6,1.1,Q.z+Q.nz*6);fov=40;}
   else if(mode==='overhead'){want=new T.Vector3(tgt.x-C.tx*28,42+spread*.6,tgt.z-C.tz*28);look=new T.Vector3(tgt.x+C.tx*10,0,tgt.z+C.tz*10);fov=32;}
-  else if(mode==='headon'){const Q=rail(uOfD(Math.min(dMax+60,RV.D+75)));want=new T.Vector3(Q.x+Q.nx*12,3.6,Q.z+Q.nz*12);look=tgt;fov=24;}
-  else if(mode==='replay'){const Q=rail(POSTU-14),Lp=rail(uOfD(dMax-3)),ro=Math.max(10,Math.min(54,camCap(POSTU-14)));want=new T.Vector3(Q.x+Q.nx*ro,8.5,Q.z+Q.nz*ro);look=new T.Vector3(Lp.x+Lp.nx*8,1.4,Lp.z+Lp.nz*8);fov=ro<53.9?Math.min(50,2*Math.atan(Math.tan(12*Math.PI/180)*54/ro)*180/Math.PI):24;}
-  else if(mode==='chase'){const k=RV.follow>=0?RV.follow:pos.reduce((a,b)=>b.d>a.d?b:a).i,o=pos[k],P=rail(uOfD(o.d)),F=rail(uOfD(o.d+16));
+  else if(mode==='headon'){const Q=railR(uOfD(Math.min(dMax+60,RV.D+75)));want=new T.Vector3(Q.x+Q.nx*12,3.6,Q.z+Q.nz*12);look=tgt;fov=24;}
+  else if(mode==='replay'){const Q=rail(POSTU-14),Lp=railR(uOfD(dMax-3)),ro=Math.max(10,Math.min(54,camCap(POSTU-14)));want=new T.Vector3(Q.x+Q.nx*ro,8.5,Q.z+Q.nz*ro);look=new T.Vector3(Lp.x+Lp.nx*8,1.4,Lp.z+Lp.nz*8);fov=ro<53.9?Math.min(50,2*Math.atan(Math.tan(12*Math.PI/180)*54/ro)*180/Math.PI):24;}
+  else if(mode==='chase'){const k=RV.follow>=0?RV.follow:pos.reduce((a,b)=>b.d>a.d?b:a).i,o=pos[k],P=railR(uOfD(o.d)),F=railR(uOfD(o.d+16));
     const por=W3/H3<1.2,bk=por?15:13;want=new T.Vector3(o.x-P.tx*bk+P.nx*2.2,por?7:5.2,o.z-P.tz*bk+P.nz*2.2);look=new T.Vector3(F.x+F.nx*o.L,por?1.2:1.6,F.z+F.nz*o.L);fov=46;}
   else{ // broadcast: over the last 200m it leans onto the leaders so the finish stays in shot; where the stands stop it backing off, it widens the lens instead of zooming in
-    const fin=RV.D?Math.max(0,Math.min(1,(dMax-(RV.D-220))/160)):0,dC=lerp((dMax+dMean)/2,dMax-6,fin),Cb=rail(uOfD(dC)),tb=new T.Vector3(Cb.x+Cb.nx*6,1.5,Cb.z+Cb.nz*6);
+    const fin=RV.D?Math.max(0,Math.min(1,(dMax-(RV.D-220))/160)):0,dC=lerp((dMax+dMean)/2,dMax-6,fin),Cb=railR(uOfD(dC)),tb=new T.Vector3(Cb.x+Cb.nx*6,1.5,Cb.z+Cb.nz*6);
     const dW=32+spread*.8*(1-.45*fin),dist=Math.max(10,Math.min(dW,camCap(uOfD(dC))-6)),z=dW/dist;
     want=new T.Vector3(tb.x+Cb.nx*dist-Cb.tx*dist*.22,1.5+(7.5+dW*.13)/z,tb.z+Cb.nz*dist-Cb.tz*dist*.22);look=new T.Vector3(tb.x+Cb.tx*5,1.5,tb.z+Cb.tz*5);
     fov=z>1.001?Math.min(54,2*Math.atan(Math.tan(15*Math.PI/180)*Math.pow(z,.8))*180/Math.PI):30;}

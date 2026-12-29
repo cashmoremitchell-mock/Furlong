@@ -63,7 +63,7 @@ function analyse(input,W,opt={}){
    tracks are mirrored for display). The home straight runs from the last circle (the home turn) to the first (the turn
    out of the straight). Each shape is fitted to the real circumference and the home straight (run to the post, plus
    the run-on past it). u=0 is the top of the home straight; the post is `run` metres down it. */
-let STRAIGHT=false,CIRC=2000,POSTU=400,TKEY='oval:2000:400',TNAME='',TPATH=null;const TW=27;
+let STRAIGHT=false,CIRC=2000,POSTU=400,TKEY='oval:2000:400',TNAME='',TPATH=null,CH0=null,CHUTE=null;const TW=27;   // CH0: the course's starting chute, if it has one; CHUTE: this race starts in it
 const OVAL=[[1,0,1],[0,0,1]];
 const VENUES={
   'Flemington':{c:2312,run:450,on:110,straight:1200,turns:[[1,0,1],[0,0,1.45]]},              // pear: a long sweeping home turn from the 1200m
@@ -95,7 +95,7 @@ const VENUES={
   'Breeders\u2019 Cup':{c:1800,run:330},'Ascot (UK)':{c:2816,run:480,on:60,straight:1600,turns:[[1.7,0,1],[1.05,-1.65,1.25],[0,0,1]]}}; // triangular round course, straight mile
 const TIERTRACK={metro:{c:2000,run:400},provincial:{c:1900,run:360},country:{c:1750,run:320}};
 const venueKey=r=>r.st==='OS:UK'&&r.tr==='Ascot'?'Ascot (UK)':r.tr;
-function trackFor(r){const v=VENUES[venueKey(r)]||TIERTRACK[r.tier]||TIERTRACK.metro;return {...v,straight:!!(v.straight&&r.d<=v.straight&&!r.round),name:VENUES[venueKey(r)]?venueKey(r):''};}
+function trackFor(r){const v=VENUES[venueKey(r)]||TIERTRACK[r.tier]||TIERTRACK.metro;return {...v,straight:!!(v.straight&&r.d<=v.straight&&!r.round),name:VENUES[venueKey(r)]?venueKey(r):'',d:r.d};}
 function beltPath(cs){ // segments around the circles: line into each circle, then its arc (clockwise in these coords)
   const n=cs.length,T=[];
   for(let i=0;i<n;i++){const A=cs[(i-1+n)%n],B=cs[i],dx=B[0]-A[0],dz=B[1]-A[1],L=Math.hypot(dx,dz),ux=dx/L,uz=dz/L,c=(A[2]-B[2])/L,s=Math.sqrt(Math.max(0,1-c*c)),nx=c*ux-s*uz,nz=c*uz+s*ux;
@@ -116,7 +116,11 @@ function trackPath(t){ // stretch the template along the straight and scale it s
   return PATHS[key]=beltPath(cs.map(([x,z,r])=>[x-mx,z-mz,r]));
 }
 function setTrackShape(t){STRAIGHT=!!t.straight;TNAME=t.name||'';TKEY=STRAIGHT?`straight:${TNAME}`:`${TNAME||'oval'}:${t.c}:${t.run}`;
-  if(STRAIGHT){TPATH=null;CIRC=1900;POSTU=1650;return;}TPATH=trackPath(t);CIRC=TPATH.C;POSTU=t.run;}
+  CH0=CHUTE=null;if(STRAIGHT){TPATH=null;CIRC=1900;POSTU=1650;return;}TPATH=trackPath(t);CIRC=TPATH.C;POSTU=t.run;
+  if(t.chute){   // a chute runs straight back off the start of a straight (the back straight by default): races longer than the run from there start out in it
+    const k=t.chute.seg??2,sg=TPATH.segs[k],pr=TPATH.segs[k-1],uJ=sg.u0,Dj=((POSTU-uJ)%CIRC+CIRC)%CIRC,a=pr&&pr.r?pr.r:120;
+    CH0={uJ,len:t.chute.len,P:railRaw(uJ),gap:Math.acos(1-TW/(a+TW))*a+8};
+    if(t.d>Dj+1&&t.d-Dj<=t.chute.len+5)CHUTE={uS:POSTU-t.d,uJ:POSTU-Dj,P:CH0.P};}}
 function railRaw(u){
   if(!STRAIGHT&&!TPATH){TPATH=trackPath({...TIERTRACK.metro,name:''});CIRC=TPATH.C;} // the default metro oval until a venue is set
   if(STRAIGHT)return {x:u-POSTU,z:0,tx:1,tz:0,nx:0,nz:1,bend:false};
@@ -124,7 +128,10 @@ function railRaw(u){
   if(g.k==='l')return {x:g.x+g.tx*s,z:g.z+g.tz*s,tx:g.tx,tz:g.tz,nx:g.nx,nz:g.nz,bend:false};
   const a=g.a0-s/g.r,ca=Math.cos(a),sa=Math.sin(a);return {x:g.cx+g.r*ca,z:g.cz+g.r*sa,tx:sa,tz:-ca,nx:ca,nz:sa,bend:true,r:g.r};
 }
-const onBend=(d,D)=>railRaw(POSTU-D+d).bend;
+function railRun(u){   // where a runner is: out in the chute before it joins the course, on the course after
+  if(CHUTE&&u<CHUTE.uJ&&u>=CHUTE.uS-80){const P=CHUTE.P,s=CHUTE.uJ-u;return {x:P.x-P.tx*s,z:P.z-P.tz*s,tx:P.tx,tz:P.tz,nx:P.nx,nz:P.nz,bend:false};}
+  return railRaw(u);}
+const onBend=(d,D)=>railRun(POSTU-D+d).bend;
 
 /* ---- live race ----
    Every horse gets a race-day performance P = rating (without pace) + pace fit for the pace

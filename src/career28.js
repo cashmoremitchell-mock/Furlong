@@ -117,7 +117,7 @@ Object.assign(VENUES,{
   'Hanshin':{c:1689,run:357,on:60,turns:OVAL},                                                            // right-handed inner course
   'Gulfstream Park':{c:1810,run:300,on:60,turns:OVAL},'Gulfstream Park (Turf)':{c:1609,run:280,on:60,turns:OVAL},   // the dirt oval, the turf course inside
   'Saratoga':{c:1810,run:340,on:60,turns:OVAL},
-  'King Abdulaziz':{c:2000,run:400,on:60,turns:OVAL},'King Abdulaziz (Turf)':{c:1800,run:380,on:60,turns:OVAL},   // the dirt course, the turf inside it
+  'King Abdulaziz':{c:2000,run:400,on:100,turns:OVAL,chute:{len:450}},'King Abdulaziz (Turf)':{c:1830,run:437,on:1,turns:OVAL},   // the dirt: 2000m, 500m straights and turns, a 450m chute off the back straight (the Saudi Cup starts 400m up it); the turf inside: 1800m, 438m straights
   'Meydan (Dirt)':{c:1750,run:400,on:120,turns:OVAL},                                                     // the dirt inside the turf
   'Riccarton Park':{c:2000,run:450,on:60,turns:OVAL},'Trentham':{c:2100,run:400,on:60,turns:[[1.3,0,1],[0,0,1]]}});
 VENUES.ParisLongchamp.straight=1000;   // the Abbaye's straight five furlongs

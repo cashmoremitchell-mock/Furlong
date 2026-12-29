@@ -3,7 +3,7 @@ function sideSign(P){return Math.sign(-P.tz*P.nx+P.tx*P.nz)||1;}
 function buildGate(){
   R3.gate=null;if(!RV||!RV.field||!RV.field.length)return;
   const T=THREE,F=RV.field,n=F.length,maxBar=Math.max(n,...F.map(e=>e.b||0)),bw=Math.min(1.5,24/maxBar);
-  const u0=uOfD(0),P=rail(u0),g=new T.Group();place(g,u0,0,0);g.rotation.y=Math.atan2(-P.tz,P.tx);const s=sideSign(P);
+  const u0=uOfD(0),g=new T.Group(),P=placeR(g,u0,0,0);g.rotation.y=Math.atan2(-P.tz,P.tx);const s=sideSign(P);
   const frameM=new T.MeshLambertMaterial({color:'#e8efe9'}),padM=new T.MeshLambertMaterial({color:'#155e46'}),doorM=new T.MeshLambertMaterial({color:'#ff6a3d'});
   const x0=-1.7,x1=1.6,len=x1-x0,H=2.15,zOf=k=>s*(.9+(k-.5)*bw);
   const partG=new T.BoxGeometry(len,1.3,.07),postG=new T.BoxGeometry(.12,H,.12);
