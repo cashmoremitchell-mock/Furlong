@@ -28,6 +28,7 @@ Every push to `main` builds, checks and tests the game, then publishes `site/` t
 | `src/ui30.js` | Stable change alert after the week and a red Home banner when owners take a horse away |
 | `src/ui31.js` | The European tour planner and tour trip cards on Travel |
 | `src/ui32.js` | Results kept in the save for the week, rebuilt after a reload, and a safe results page |
+| `src/ui33.js` | Country flags beside overseas wins in the honours (trophy list, every win, trophy page, season highlights) |
 | `src/ui28.js` | Sales on Home: a card while a sale is on, the next four weeks' sales, a dot on the Sales tab |
 | `src/ui27.js` | Help and What's new for the Karaka and Ready2Race sales |
 | `src/ui26.js` | Stable boxes card on the Facilities page, full-stable messages |

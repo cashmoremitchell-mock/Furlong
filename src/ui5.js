@@ -70,15 +70,15 @@ function trophyHtml(){
   return `<h2 style="font-size:24px;margin-bottom:4px">Trophy cabinet</h2>
   <div class="mute" style="margin-bottom:8px">${T.length?['G1','G2','G3','L','CUP'].filter(cnt).map(c=>`${cnt(c)} ${clsName(c)}`).join(' · '):'Win a Listed or Group race and its trophy goes here.'}</div>
   <div class="tcab">${shelves}</div>
-  ${list.length?`<div class="tgrid">${show.map(g=>{const t=g[0];return `<button class="tt" data-act="troOpen" data-v="${esc(t.nm)}">${trophySvg(t.cls,26)}<div><b>${esc(t.nm)}</b><small>${clsName(t.cls)} · ${g.length>1?`<span class="tx">×${g.length}</span>`:yy(t.s)}</small></div></button>`;}).join('')}</div>
+  ${list.length?`<div class="tgrid">${show.map(g=>{const t=g[0];return `<button class="tt" data-act="troOpen" data-v="${esc(t.nm)}">${trophySvg(t.cls,26)}<div><b>${winFlag(t)}${esc(t.nm)}</b><small>${clsName(t.cls)} · ${g.length>1?`<span class="tx">×${g.length}</span>`:yy(t.s)}</small></div></button>`;}).join('')}</div>
   ${list.length>CAP?`<button class="btn ghost sm" style="margin-top:8px" data-act="troAll">${UI.troAll?'Show fewer':`Show all ${list.length} races`}</button>`:''}`:''}
-  ${T.length?`<details class="tlog"><summary>Every win (${T.length})</summary>${T.map(t=>`<div><span>${yy(t.s)}</span><b>${esc(t.nm)}</b><em>${esc(t.cls)}</em><i>${esc(t.h)}</i></div>`).join('')}</details>`:''}`;
+  ${T.length?`<details class="tlog"><summary>Every win (${T.length})</summary>${T.map(t=>`<div><span>${yy(t.s)}</span><b>${winFlag(t)}${esc(t.nm)}</b><em>${esc(t.cls)}</em><i>${esc(t.h)}</i></div>`).join('')}</details>`:''}`;
 }
 // tap a trophy: the trophy large, and every time you've won it
 function troSheet(nm){
   const T=(G.trophies||[]).filter(t=>t.nm===nm).sort((a,b)=>b.s-a.s),sp=SPECIAL_TRO.find(x=>x[0]===nm),pic=sp&&troPic(sp[1],nm,!T.length),yy=s=>`${s}/${String(s+1).slice(2)}`;
   const cls=T[0]?T[0].cls:'G1',prize=T.reduce((a,t)=>a+(t.prize||0),0);
-  openSheet(`${sheetHead(esc(sp?troShort(nm):nm))}<div class="trobig">${pic?`<img src="${pic}" alt="">`:trophySvg(T.length?cls:'OFF',110)}</div>
+  openSheet(`${sheetHead(sp?esc(troShort(nm)):winFlag(T[0]||{nm})+esc(nm))}<div class="trobig">${pic?`<img src="${pic}" alt="">`:trophySvg(T.length?cls:'OFF',110)}</div>
   <p class="note" style="text-align:center;margin:6px 0 10px">${T.length?`Won ${T.length===1?'once':T.length+' times'}${prize?` · ${moneyK(prize)} in prize money`:''}`:'Not won yet. Win it and it goes on the shelf in colour.'}</p>
   ${T.length?`<div class="list">${T.map(t=>`<div class="li"><div><div class="t">${esc(t.h)}</div><div class="s">${yy(t.s)} · ${esc(clsName(t.cls))}${t.prize?` · ${moneyK(t.prize)}`:''}</div></div></div>`).join('')}</div>`:''}`);
 }

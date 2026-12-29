@@ -51,7 +51,7 @@ function advanceCampaign(h,result){
   else{h.campaign=null;h.target=null;if(h.plan==='target')h.plan='auto';news(`${h.name}'s campaign is complete.`);}
 }
 /* ---- trophies, hall of fame, history ---- */
-function addTrophy(r,h,prize){(G.trophies=G.trophies||[]).unshift({s:G.season,w:G.week,nm:r.nm,cls:r.cls,h:h.name,tr:r.tr,prize,silks:h.silks});}
+function addTrophy(r,h,prize){(G.trophies=G.trophies||[]).unshift({s:G.season,w:G.week,nm:r.nm,cls:r.cls,h:h.name,tr:r.tr,rg:r.st&&String(r.st).startsWith('OS:')?String(r.st).slice(3):'AU',prize,silks:h.silks});}
 function farewell(h,fate){
   if(!h||h.trainer!=='me'||(h.rec.s<3&&!h.rec.w))return;
   const best=Math.max(h.rt||0,...(h.rtHist||[]).map(x=>x.rt));

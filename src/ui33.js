@@ -1,0 +1,12 @@
+/* ================= UI 33: country flags on overseas wins in the honours ================= */
+// the country a win came from: stored on new trophies, worked out from the race or track for older ones
+function winRg(t){
+  if(!t)return 'AU';if(t.rg)return t.rg;
+  if(t.st&&String(t.st).startsWith('OS:'))return String(t.st).slice(3);
+  const o=CONFIG.overseas.find(f=>f.nm===t.nm);if(o)return o.rg;   // overseas race names are unique (Ascot is shared with Perth, so the track alone isn't enough)
+  if(t.tr==='Sha Tin'||t.tr==='Happy Valley')return 'HK';
+  return 'AU';}
+const winHome=()=>G.hk?'HK':'AU';
+// a little flag before a race name when the win was outside the trainer's home country
+function winFlag(t){const rg=winRg(t);return rg!==winHome()&&FLAG[rg]?`<span class="wflag" title="${esc((CONFIG.regions[rg]||{}).name||'Australia')}">${FLAG[rg]}</span>`:'';}
+WHATS_NEW.unshift(['Flags on overseas wins','In your honours, wins outside Australia now show the countryu2019s flag beside the race name: in the trophy list, every win, the trophy page and the season highlights. The special cabinet stays as it is.']);

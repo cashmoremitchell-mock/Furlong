@@ -54,7 +54,7 @@ function carnHonoursHtml(){
 function highlightsHtml(){
   const ss=[...new Set((G.hl||[]).map(c=>c.s))].sort((a,b)=>b-a);
   return `<h2 style="font-size:24px;margin:20px 0 6px">Season highlights</h2><p class="note" style="margin:0 0 8px">Your best wins each season (up to six), from 480m out to the line. Record one to save the reel as a video.</p>
-  ${ss.length?`<div class="list">${ss.map(s=>{const cs=G.hl.filter(c=>c.s===s);return `<div class="li"><div><div class="t">${s}/${String(s+1).slice(2)}${s===G.season?' so far':''}: ${cs.length} win${cs.length===1?'':'s'}</div><div class="s">${cs.sort((a,b)=>b.score-a.score).slice(0,3).map(c=>esc(c.nm)).join(' · ')}</div></div><div class="row"><button class="btn sm pri" data-act="reel" data-v="${s}">Watch</button><button class="btn sm" data-act="reel" data-v="${s}" data-rec="1">Record</button></div></div>`;}).join('')}</div>`
+  ${ss.length?`<div class="list">${ss.map(s=>{const cs=G.hl.filter(c=>c.s===s);return `<div class="li"><div><div class="t">${s}/${String(s+1).slice(2)}${s===G.season?' so far':''}: ${cs.length} win${cs.length===1?'':'s'}</div><div class="s">${cs.sort((a,b)=>b.score-a.score).slice(0,3).map(c=>winFlag(c)+esc(c.nm)).join(' · ')}</div></div><div class="row"><button class="btn sm pri" data-act="reel" data-v="${s}">Watch</button><button class="btn sm" data-act="reel" data-v="${s}" data-rec="1">Record</button></div></div>`;}).join('')}</div>`
   :'<div class="empty">Wins you watch, ride or take as an instant result are saved here.</div>'}`;
 }
 
