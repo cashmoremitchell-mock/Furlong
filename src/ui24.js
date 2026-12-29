@@ -5,10 +5,13 @@ const STAGE_NM={booked:'Booked',pre:'In quarantine',abroad:'Overseas',return:'Qu
 const tvStatus=h=>h.injury?'Injured':({training:`In work, fitness ${Math.round(h.cond)}%`,spelling:'Spelling',breaking:'Being broken in',quarantine:'In quarantine',overseas:'Overseas',farm:'On the farm',pretrain:'Pre-training'})[h.status]||h.status;
 function tvLocKey(h){const rg=regionOf(h.loc);return rg?'OS:'+rg:h.loc;}
 function tvLocLabel(k){if(k.startsWith('OS:')){const rg=k.slice(3);return `${FLAG[rg]||''} ${CONFIG.regions[rg].name}`;}return `${k} · ${CONFIG.states[k].city}`;}
-function tvTripHtml(h){const t=h.trip,rg=t.rg,steps=[['booked','Booked',null],['pre','Quarantine',t.depart],['abroad','Race day',t.wk],['return','Home',t.back]],cur=steps.findIndex(s=>s[0]===t.stage);
-  return `<div class="tvtrip"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><div class="t">${chip(h.silks)} ${esc(h.name)}</div><span class="tvflag">${FLAG[rg]||''}</span></div>
-  <div class="s">${esc(t.race)} · ${esc(CONFIG.regions[rg].name)} · ${STAGE_NM[t.stage]||t.stage}</div>
-  <div class="tvtl">${steps.map((s,i)=>`<div class="${i<cur?'done':i===cur?'now':''}"><i></i><b>${s[1]}</b><span>${s[2]!=null?'wk '+(((s[2]-1)%52+52)%52+1):''}</span></div>`).join('')}</div></div>`;}
+function tvTripHtml(h){const t=h.trip,rg=t.rg,tour=isTour(h)||!!(t.done&&t.done.length),races=tour?tourAll(h):[{race:t.race,rg:t.rg,wk:t.wk}],nd=(t.done||[]).length;
+  const steps=[...(tour?[]:[['booked','Booked',null]]),['pre','Quarantine',t.depart],...races.map((x,i)=>['r'+i,tour?(FLAG[x.rg]||'Race'):'Race day',x.wk]),['return','Home',t.back]];
+  const cur=t.stage==='abroad'?steps.findIndex(s=>s[0]==='r'+nd):steps.findIndex(s=>s[0]===t.stage),canTour=EURO.includes(rg)&&t.stage!=='return'&&(tour||tourCands(h).length);
+  return `<div class="tvtrip"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><div class="t">${chip(h.silks)} ${esc(h.name)}</div><span class="tvflag">${tour?[...new Set(races.map(x=>FLAG[x.rg]||''))].join(''):FLAG[rg]||''}</span></div>
+  <div class="s">${tour?`European tour · ${races.length} races · `:`${esc(t.race)} · ${esc(CONFIG.regions[rg].name)} · `}${STAGE_NM[t.stage]||t.stage}</div>
+  <div class="tvtl" style="grid-template-columns:repeat(${steps.length},1fr)">${steps.map((s,i)=>`<div class="${cur<0?'':i<cur?'done':i===cur?'now':''}"><i></i><b>${s[1]}</b><span>${s[2]!=null?'wk '+(((s[2]-1)%52+52)%52+1):''}</span></div>`).join('')}</div>
+  ${tour?tourListHtml(h,false):''}${canTour?`<button class="btn sm tourbtn" data-act="tourSheet" data-id="${h.id}">${tour?'Plan the tour':'Make it a European tour'}</button>`:''}</div>`;}
 function tvRaceRow(o,k){const mates=tripMates(o),closed=G.week>o.depart,away=o.wk-G.week;
   return `<div class="tvrace${closed?' off':''}"><div class="tvr1"><b>${esc(o.nm)}</b>${o.hcp?'<span class="pill">Hcp</span>':`<span class="pill gr ${(o.c||'G1').toLowerCase()}">${esc(clsName(o.c||'G1').replace('Group ','G'))}</span>`}</div>
     <div class="s">${esc(o.tr)} · ${o.d}m · ≈${moneyK(o.prizeAud)}${osCond(o).includes('YO')||osCond(o).includes('fillies')?' · '+esc(osCond(o).split(' · ').filter(x=>!/^Group|^Handicap/.test(x)).join(' · ')):''} · ${wkTxt(o.wk)} <span class="mute">(${away===1?'next week':`in ${away} wks`})</span></div>

@@ -125,7 +125,7 @@ VENUES.ParisLongchamp.straight=1000;   // the Abbaye's straight five furlongs
    from this season (week 3 next season is week 55) and step back 52 when the season turns. ---- */
 const OS_AHEAD=20;
 const wkTxt=w=>w>52?`week ${w-52} next season`:`week ${w}`;
-function tripsTurn(){for(const h of G.horses||[])if(h.trip){h.trip.wk-=52;h.trip.depart-=52;h.trip.back-=52;}}
+function tripsTurn(){for(const h of G.horses||[])if(h.trip){h.trip.wk-=52;h.trip.depart-=52;h.trip.back-=52;for(const l of h.trip.legs||[])l.wk-=52;for(const l of h.trip.done||[])l.wk-=52;}}
 /* ---- on load: Saudi Arabia's riders and stables for older saves ---- */
 function os28Load(){let ch=false;
   const hk=t=>{if(t&&t.nm==='Champions Mile'&&t.st==='OS:HK'){t.nm=HKCM;ch=true;}};

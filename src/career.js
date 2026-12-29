@@ -568,7 +568,7 @@ function endWeek(){
     if(h.trip){const t=h.trip,rg=CONFIG.regions[t.rg],gn=TG[t.rg+':'+t.depart]||1,gd=1-tripGroupDisc(gn),sh=gn>1?` (shared, ${gn} horses)`:'';
       if(t.stage==='booked'&&wk>=t.depart){t.stage='pre';h.status='quarantine';hbook(h,`${h.name}: flight to ${rg.name}${sh}`,-Math.round(rg.flight*gd*estFly()));news(`${h.name} enters pre-export quarantine for the ${t.race}.`);}
       else if(t.stage==='pre'&&wk>=t.wk-1){t.stage='abroad';h.status='training';h.loc='OS:'+t.rg;h.fatigue=clamp(h.fatigue+travelFatigue(h,2));news(`${h.name} has landed in ${rg.name}.`);}
-      else if(t.stage==='abroad'&&wk>=t.wk){t.stage='return';h.status='quarantine';hbook(h,`${h.name}: flight home from ${rg.name}${sh}`,-Math.round(rg.flight*gd*estFly()));}
+      else if(t.stage==='abroad'&&wk>=t.wk&&!tourNext(h)){t.stage='return';h.status='quarantine';hbook(h,`${h.name}: flight home from ${rg.name}${sh}`,-Math.round(rg.flight*gd*estFly()));}
       else if(t.stage==='return'&&wk>=t.back-1){h.status='training';h.loc=G.home;h.trip=null;news(`${h.name} is out of quarantine and back in the stable.`);}
       if(t.stage==='pre'||t.stage==='return')hbook(h,`${h.name}: quarantine${sh}`,-Math.round(rg.qWeekly*gd));
       if(t.stage==='abroad')hbook(h,`${h.name}: stabling in ${rg.name}${sh}`,-Math.round(rg.stable*gd));

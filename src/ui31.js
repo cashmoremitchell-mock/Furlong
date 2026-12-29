@@ -1,0 +1,19 @@
+/* ================= UI 31: European tours: plan a run of races in Europe before the horse flies home ================= */
+const tourHe=h=>['F','M'].includes(h.sex)?'she':'he';
+function tourCands(h){return overseasRaces().map((o,k)=>[o,k]).filter(([o])=>EURO.includes(o.rg)&&!tourWhy(h,o)).sort((a,b)=>a[0].wk-b[0].wk);}
+function tourAll(h){const t=h.trip;return [...(t.done||[]).map(x=>({...x,done:1})),...tourRaces(h)];}
+function tourListHtml(h,drop){const t=h.trip,nd=(t.done||[]).length;
+  return `<div class="tourl">${tourAll(h).map((x,i)=>{const li=i-nd-1,now=i===nd&&t.stage==='abroad';   // li: its place among the races still to add on (the current race can't be dropped)
+    return `<div class="${x.done?'done':now?'now':''}"><span class="tvflag">${FLAG[x.rg]||''}</span><div><b>${esc(x.race)}</b><small>${esc(CONFIG.regions[x.rg].name)} · ${wkTxt(x.wk).replace('week','wk')}${x.done?' · run':now?' · this week':''}</small></div>${drop&&li>=0?`<button class="btn sm ghost" data-act="tourDrop" data-id="${h.id}" data-v="${li}">Drop</button>`:''}</div>`;}).join('')}</div>`;}
+function tourSheet(id){const h=hById(id);if(!h||!h.trip){closeSheet();return;}const t=h.trip,C=tourCands(h),L=tourAll(h),last=L[L.length-1],he=tourHe(h);
+  openSheet(`${sheetHead(`${esc(h.name)}: European tour`)}
+  <p class="note" style="margin:0 0 8px">Line up more races in Europe before ${he} flies home, like a campaign: each one two to eight weeks after the last, ${TOUR_MAX} races at most. ${he[0].toUpperCase()+he.slice(1)} stays in work over there between runs (stabling is charged each week), and moving between countries costs a ${moneyK(TOUR_HOP)} float.</p>
+  <div class="kpis"><div>${L.length}<small>Race${L.length===1?'':'s'}</small></div><div>${(t.back-1)%52+1}<small>Back in work (week${t.back>52?', next season':''})</small></div><div>${moneyK(t.cost||0)}<small>Trip so far</small></div></div>
+  <h3 style="margin:12px 0 6px">The tour</h3>${tourListHtml(h,true)}
+  <h3 style="margin:14px 0 6px">Add a race</h3>
+  ${C.length?`<div class="list">${C.map(([o,k])=>{const x=tourExtra(h,o);return `<div class="li"><div><div class="t">${FLAG[o.rg]||''} ${esc(o.nm)} ${o.hcp?'<span class="pill">Hcp</span>':`<span class="pill gr ${(o.c||'G1').toLowerCase()}">${esc(clsName(o.c||'G1').replace('Group ','G'))}</span>`}</div>
+      <div class="s">${esc(o.tr)} · ${o.d}m · ≈${moneyK(o.prizeAud)} · ${wkTxt(o.wk).replace('week','wk')} (${o.wk-last.wk} wks after the ${esc(last.race)})</div>${osFitLine(h,o)}
+      <div class="s">Entry ${moneyK(x.nom)} · ${o.wk-last.wk} more wks stabling ${moneyK(x.stab)}${x.hop?` · float ${moneyK(x.hop)}`:''}</div></div>
+      <button class="btn sm pri" data-act="tourAdd" data-k="${k}" data-id="${h.id}">Add · ${moneyK(x.all)}</button></div>`;}).join('')}</div>`
+    :`<div class="empty">Nothing else lines up: the next race has to be in Europe, two to eight weeks after the ${esc(last.race)}${L.length>=TOUR_MAX?`, and the tour is full`:''}.</div>`}`);}
+WHATS_NEW.unshift(['European tours','A horse travelling to Ireland, Britain or France can now go on a tour: add more European races two to eight weeks apart (up to five), and it moves between countries and only flies home after the last one. Plan it from Travel, or with Add to tour on any European race.']);

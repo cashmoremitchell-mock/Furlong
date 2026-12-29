@@ -541,3 +541,10 @@ details.help .hbody p{margin:0 0 8px}details.help .hbody ul{margin:0 0 6px;paddi
 .schg .big+.r{border-top:0}
 .schg .r b{font-size:17px;line-height:1.25}.schg .r .s{font-size:14px;color:var(--mute);line-height:1.4;margin-top:2px}
 .schg .row{margin-top:10px}.schg>.bd>.btn{width:100%;margin-top:12px}
+/* European tours */
+.tourl{display:grid;gap:6px;margin-top:8px}
+.tourl>div{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--deep)}
+.tourl>div b{display:block;font-size:15px;line-height:1.25}.tourl>div small{color:var(--mute);font-size:12.5px}
+.tourl .done{opacity:.6}.tourl .now{border-color:var(--gold2)}
+.tourl .tvflag{font-size:20px;text-align:center}
+.tvtrip .tourbtn{margin-top:10px;width:100%}
