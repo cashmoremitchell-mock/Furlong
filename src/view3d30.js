@@ -18,8 +18,8 @@ function arcText(par,text,o){   // letters round an arc, reading left to right o
     const tx=texCanvas(64,64,(c,w,h)=>{c.clearRect(0,0,w,h);c.fillStyle=o.col;c.font=`700 56px ${o.font||'"Saira Condensed","Arial Narrow",Arial,sans-serif'}`;c.textAlign='center';c.textBaseline='middle';c.fillText(ch,w/2,h/2+3);});
     const m=new T.Mesh(new T.PlaneGeometry(o.size,o.size),new T.MeshBasicMaterial({map:tx,transparent:true,side:T.DoubleSide,depthWrite:false}));
     m.position.set(Math.cos(a)*o.r,o.yc+Math.sin(a)*o.r,o.z);m.rotation.z=a-Math.PI/2;par.add(m);}}
-function legText(par,text,x,y,z,h,col){   // a word running down a post, top to bottom
-  const T=THREE,tx=texCanvas(64,64*text.length,(c,w,hh)=>{c.clearRect(0,0,w,hh);c.fillStyle=col;c.font='700 54px "Saira Condensed","Arial Narrow",Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';c.translate(w/2,hh/2);c.rotate(Math.PI/2);c.fillText(text,0,3);});
+function legText(par,text,x,y,z,h,col,up){   // a word running down a post, top to bottom (or up it, bottom to top)
+  const T=THREE,tx=texCanvas(64,64*text.length,(c,w,hh)=>{c.clearRect(0,0,w,hh);c.fillStyle=col;c.font='700 54px "Saira Condensed","Arial Narrow",Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';c.translate(w/2,hh/2);c.rotate(up?-Math.PI/2:Math.PI/2);c.fillText(text,0,3);});
   const m=new T.Mesh(new T.PlaneGeometry(h/text.length,h),new T.MeshBasicMaterial({map:tx,transparent:true,side:T.DoubleSide,depthWrite:false}));m.position.set(x,y,z);par.add(m);return m;}
 function latTower(col,h,w){   // a slim lattice tower with a camera box on top
   const T=THREE,g=new T.Group(),m=LM(col);
@@ -349,7 +349,72 @@ const AU_STYLE={
   shoe:['Kilmore','Seymour','Warrnambool','Echuca','Sale','Stawell','Longford','King Island'],
   nswc:['Grafton','Wagga Wagga','Goulburn','Tamworth','Dubbo','Albury','Mudgee','Taree','Bathurst','Muswellbrook'],
   sa:['Murray Bridge','Gawler','Balaklava','Port Lincoln','Mount Gambier','Strathalbyn','Oakbank','Bordertown','Naracoorte','Penola'],
-  wa:['Pinjarra','Bunbury','Northam','Kalgoorlie','Geraldton','Albany'],
+  wa:['Pinjarra'],
   qld:['Sunshine Coast','Ipswich','Toowoomba','Rockhampton','Townsville','Mackay','Gatton','Cairns']};
 for(const [ty,list] of Object.entries(AU_STYLE))for(const nm of list){const S=KIT_AU1[nm]||KIT_AU2[nm];if(!S)continue;const light=c=>/^#[ef]/i.test(c||'');const col=light(S.rail.bg)?((S.post.disc||[])[0]||'#c8202f'):S.rail.bg;
   kitVenue(nm,{noPines:true,...S,post:{...S.post,type:ty,col,fg:light(S.rail.bg)?'#ffffff':S.rail.fg}});}
+
+/* ---- Bunbury: the long black-framed board on the inside, two panels in the track's colour and two white ones, the tall black post above it ---- */
+KIT_POST.bunbury=(g,pg,p,S,P)=>{
+  const T=THREE,col=(S.rail&&S.rail.bg)||'#1f6a8a',bg=new T.Group();pAt(bg,P,0,-3.4,0);faceOut(bg,P);g.add(bg);const blk=LM('#141618');
+  const bx=(w,h,d,x,y,z,m)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;bg.add(o);return o;};
+  bx(15.4,2.1,.3,0,1.95,-.05,blk);for(const x of [-6.6,6.6])bx(.24,.9,.24,x,.45,0,blk);
+  const pan=(x,bgc,fgc,stripe)=>{const tx=faceTex(512,128,(c,w,h)=>{c.fillStyle=bgc;c.fillRect(0,0,w,h);if(stripe){c.fillStyle=stripe;c.fillRect(0,h*.78,w,h*.22);}c.fillStyle=fgc;c.textAlign='center';c.textBaseline='middle';c.font='700 64px "Saira Condensed","Arial Narrow",Arial,sans-serif';c.fillText('BUNBURY',w/2,h*(stripe?.42:.5),w*.86);});
+    const m=new T.Mesh(new T.PlaneGeometry(3.5,1.7),new T.MeshBasicMaterial({map:tx}));m.position.set(x,1.95,.12);bg.add(m);};
+  pan(-5.6,col,'#ffffff');pan(-1.9,'#f4f4f0','#1a1a1a','#c8202f');pan(1.9,'#f4f4f0','#1a1a1a','#c8202f');pan(5.6,col,'#ffffff');
+  bx(.6,5.8,.5,.2,2.9,-.35,blk);bx(.26,4.2,.06,.2,3.4,-.08,LM('#9aa4aa','#1a2024'));};
+/* ---- Belmont Park: the split arch, BELMONT PARK RACECOURSE on one side and PERTH RACING on the other, the white camera post at its peak,
+        the BELMONT PARK board below and the hedges along the rail ---- */
+KIT_POST.belmontwa=(g,pg,p,S,P)=>{
+  const T=THREE,ag=new T.Group();pAt(ag,P,0,-4.6,0);faceOut(ag,P);g.add(ag);const nv=LM('#26303c'),wh=LM('#f2f0e8','#202020'),serif='Georgia,"Times New Roman",serif';
+  const bx=(w,h,d,x,y,z,m)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;ag.add(o);return o;};
+  const ar=new T.Group();ar.position.set(.6,-2.6,0);ag.add(ar);const sector=(a0,a1)=>{const sh=new T.Shape();sh.absarc(0,0,10.2,a0,a1,false);sh.absarc(0,0,9,a1,a0,true);sh.closePath();const m=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:.22,bevelEnabled:false,curveSegments:24}),nv);m.position.z=-.11;m.castShadow=true;ar.add(m);};
+  sector(94*Math.PI/180,150*Math.PI/180);sector(35*Math.PI/180,86*Math.PI/180);
+  arcText(ar,'BELMONT PARK RACECOURSE',{r:9.6,yc:0,z:.14,size:.5,col:'#f2f0e8',from:148*Math.PI/180,to:97*Math.PI/180,font:serif});
+  arcText(ar,'PERTH',{r:9.6,yc:0,z:.14,size:.85,col:'#f2f0e8',from:83*Math.PI/180,to:70*Math.PI/180});arcText(ar,'RACING',{r:9.6,yc:0,z:.14,size:.9,col:'#e0a83a',from:65*Math.PI/180,to:41*Math.PI/180});
+  bx(.36,7.6,.36,0,3.8,0,wh);const br=bx(.18,3.4,.18,.7,2.2,0,wh);br.rotation.z=-.32;bx(1.3,.7,.8,-.1,7.75,.2,LM('#e8e2cc','#202018'));bx(1.5,.12,1,-.1,8.15,.25,LM('#e8e2cc'));
+  for(const x of [-6.2,7.8])bx(.2,4.6,.2,x,2.3,-.2,nv);
+  const brd=(x,w,lines)=>{const m=new T.Mesh(new T.BoxGeometry(w,1.9,.25),[nv,nv,nv,nv,new T.MeshBasicMaterial({map:boardTex(512,Math.round(512*1.9/w),'#26303c','#f2f0e8',lines,serif)}),nv]);m.position.set(x,3.3,-.1);ag.add(m);};
+  brd(4.6,7.6,['BELMONT PARK']);brd(-3.8,4.4,['PERTH RACING']);
+  const hm=LM('#2f4a28');for(const [x,w] of [[-4.2,6.4],[4.8,7.2]]){bx(w,1.9,2,x,1.25,1.6,hm);bx(w+.2,.3,2.2,x,.15,1.6,LM('#c8bc9e'));}};
+kitVenue('Bunbury',{noPines:true,...KIT_AU2.Bunbury,post:{...KIT_AU2.Bunbury.post,type:'bunbury'},world:{...KIT_AU2.Bunbury.world,bands:[[-4.4,-18,'sand']]}});
+kitVenue('Belmont Park',{noPines:true,...KIT_AU2['Belmont Park'],post:{...KIT_AU2['Belmont Park'].post,type:'belmontwa'}});
+
+/* ---- Kalgoorlie: the yellow horseshoe with blue legs lettered KALGOORLIE BOULDER RACING CLUB, the white post inside, yellow flags ---- */
+KIT_POST.kalg=(g,pg,p,S,P)=>{
+  const T=THREE,ag=new T.Group();pAt(ag,P,0,-3.2,0);faceOut(ag,P);g.add(ag);const R=3.6,t=1,a=.3,yc=3.5,ca=Math.cos(a);ag.add(hShoe({R,t,a,y:yc,d:.45,col:'#ffd84a',rough:.7}));
+  const bl=LM('#1f4aa0');for(const sx of [-1,1]){const l=new T.Mesh(new T.BoxGeometry(t*ca+.02,2.7,.1),bl);l.position.set(sx*(R-t/2)*ca,1.35,.25);ag.add(l);}
+  arcText(ag,'KALGOORLIE BOULDER',{r:R-t/2,yc,z:.25,size:.62,col:'#1f4aa0',from:2.95,to:.19});legText(ag,'RACING',-(R-t/2)*ca,1.4,.32,2.2,'#ffffff',true);legText(ag,'CLUB',(R-t/2)*ca,1.4,.32,1.6,'#ffffff');
+  const add=(geo,m,x,y,z)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z||0);o.castShadow=true;pg.add(o);};add(new T.BoxGeometry(1.1,6,.8),LM('#f4f4f0','#202020'),0,3);add(new T.BoxGeometry(.5,4,.06),LM('#9aa8b0','#1a2024'),0,3.4,.42);
+  for(const x of [-1.6,1.6]){const pn=new T.Mesh(new T.PlaneGeometry(1.9,2.2),new T.MeshBasicMaterial({map:boardTex(256,296,'#f8f8f6','#1f4aa0',[{t:'KALGOORLIE',small:1}])}));pn.position.set(x,4.3,-.3);ag.add(pn);}
+  for(const al of [-9,9])standBoard(g,P,al,-3,5.2,1.3,'#1c2a5a','#f2c230',['KALGOORLIE-BOULDER',{t:'WESTERN AUSTRALIA',small:1}],1);
+  for(const al of [-7,7,13])flagPole(g,P,-8,9,'#f2c230',al);};
+/* ---- Northam: the maroon ring lettered NORTHAM RACE CLUB, the tall glass mirror column, the sandstone brick wall behind ---- */
+KIT_POST.northam=(g,pg,p,S,P)=>{
+  const T=THREE,ag=new T.Group();pAt(ag,P,0,-3,0);faceOut(ag,P);g.add(ag);const mr='#7a2a3a';ag.add(ringArch({R:4.5,t:.85,d:.4,col:mr,y:4.5}));
+  arcText(ag,'NORTHAM RACE CLUB',{r:4.07,yc:4.5,z:.22,size:.7,col:'#f2e8d4',from:3.55,to:-.41});
+  const bx=(w,h,d,x,y,z,m)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;ag.add(o);return o;};
+  bx(1.5,7.2,.6,0,3.6,-.2,LM(mr));bx(1,6.2,.1,0,3.8,.12,LM('#c8d4dc','#1a2228'));
+  const bt=texCanvas(256,128,(c,w,h)=>{c.fillStyle='#b8a078';c.fillRect(0,0,w,h);c.fillStyle='#d8c49a';for(let r=0;r<16;r++)for(let k=-1;k<9;k++)c.fillRect(k*32+(r%2)*16+1,r*8+1,30,6);c.fillStyle='#9a4a32';c.fillRect(0,h-10,w,6);});bt.wrapS=bt.wrapT=T.RepeatWrapping;bt.repeat.set(.12,.12);
+  const ws=new T.Shape();ws.moveTo(-11,0);ws.lineTo(11,0);ws.lineTo(11,4.4);ws.lineTo(0,6.8);ws.lineTo(-11,4.4);ws.closePath();const wg=new T.ExtrudeGeometry(ws,{depth:.8,bevelEnabled:false});const wl=new T.Mesh(wg,new T.MeshLambertMaterial({map:bt}));wl.position.set(0,0,-4.2);ag.add(wl);
+  const cap=LM('#9a4a32');for(const sx of [-1,1]){const r=new T.Mesh(new T.BoxGeometry(12.1,.3,1),cap);r.position.set(sx*5.5,5.6,-3.8);r.rotation.z=-sx*Math.atan2(2.4,11);ag.add(r);}
+  const o=new T.Mesh(new T.BoxGeometry(.14,4.6,.14),LM('#f6f6f2'));o.position.y=2.3;pg.add(o);};
+/* ---- Albany: the tall navy arch lettered ALBANY RACING CLUB, the limestone tower behind it ---- */
+KIT_POST.albany=(g,pg,p,S,P)=>{
+  const T=THREE,ag=new T.Group();pAt(ag,P,0,-3,0);faceOut(ag,P);g.add(ag);const wr=hShoe({R:2.72,t:.92,a:0,y:5.2,d:.3,col:'#f4f4f0'});wr.position.z=-.08;ag.add(wr);ag.add(hShoe({R:2.62,t:.72,a:0,y:5.2,d:.4,col:'#1f2a7a'}));
+  arcText(ag,'RACING',{r:2.26,yc:5.2,z:.23,size:.6,col:'#ffffff',from:2.5,to:.64});legText(ag,'ALBANY',-2.26,3.2,.23,3.2,'#ffffff',true);legText(ag,'CLUB',2.26,3.6,.23,2.2,'#ffffff');
+  const st=texCanvas(128,256,(c,w,h)=>{c.fillStyle='#d8c89a';c.fillRect(0,0,w,h);c.strokeStyle='#b8a878';c.lineWidth=2;for(let y=0;y<h;y+=20){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke();for(let x=(y/20%2)*32;x<w;x+=64){c.beginPath();c.moveTo(x,y);c.lineTo(x,y+20);c.stroke();}}});
+  const tw=new T.Mesh(new T.BoxGeometry(1.9,6.6,1.9),new T.MeshLambertMaterial({map:st}));tw.position.set(.3,3.3,-1.4);tw.castShadow=true;ag.add(tw);const sl=new T.Mesh(new T.BoxGeometry(.5,3.4,.05),LM('#3a3e40'));sl.position.set(-.2,4.2,-.43);ag.add(sl);
+  const o=new T.Mesh(new T.BoxGeometry(.14,4.6,.14),LM('#f6f6f2'));o.position.y=2.3;pg.add(o);};
+/* ---- Geraldton: the tall white board with its wavy top, Geraldton across it, panels in the track's colour, the slot in the middle ---- */
+KIT_POST.gerald=(g,pg,p,S,P)=>{
+  const T=THREE,col=(S.rail&&S.rail.bg)||'#1f5a6a',bg=new T.Group();pAt(bg,P,0,-3.4,0);faceOut(bg,P);g.add(bg);
+  const sh=new T.Shape();sh.moveTo(-3,0);sh.lineTo(3,0);sh.lineTo(3,6.6);sh.bezierCurveTo(2.6,7.4,1.8,7.4,1.5,6.7);sh.bezierCurveTo(1.1,7.5,.3,7.5,0,6.8);sh.bezierCurveTo(-.4,7.6,-1.2,7.6,-1.5,6.8);sh.bezierCurveTo(-1.9,7.5,-2.6,7.4,-3,6.6);sh.closePath();
+  const body=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:.35,bevelEnabled:false,curveSegments:10}),LM('#f6f6f2','#222222'));body.position.z=-.37;body.castShadow=true;bg.add(body);
+  const tx=texCanvas(256,320,(c,w,h)=>{const Y=y=>h-y/7.6*h,X=x=>(x+3)/6*w;c.fillStyle='#f6f6f2';c.fillRect(0,0,w,h);c.strokeStyle='#1f2a6a';c.lineWidth=5;c.beginPath();c.moveTo(X(-3),Y(6.45));c.bezierCurveTo(X(-2.5),Y(7.1),X(-1.9),Y(7.1),X(-1.5),Y(6.55));c.bezierCurveTo(X(-1.1),Y(7.2),X(-.4),Y(7.2),X(0),Y(6.6));c.bezierCurveTo(X(.4),Y(7.2),X(1.1),Y(7.2),X(1.5),Y(6.55));c.bezierCurveTo(X(1.9),Y(7.1),X(2.5),Y(7.1),X(3),Y(6.45));c.stroke();
+    c.fillStyle='#1f2a6a';c.textAlign='center';c.textBaseline='middle';c.font='600 34px Georgia,"Times New Roman",serif';c.fillText('Geraldton',w/2,Y(5.8));
+    for(const sx of [-1,1]){c.fillStyle=col;c.fillRect(X(sx<0?-2.9:.45),Y(4.9),X(-.45)-X(-2.9),Y(2.9)-Y(4.9));c.fillStyle='#ffffff';c.font='700 20px "Saira Condensed",Arial,sans-serif';c.fillText('GERALDTON',X(sx*1.67),Y(3.9),w*.36);}
+    c.fillStyle='#2a3034';c.fillRect(X(-.28),Y(5.2),X(.28)-X(-.28),Y(1.2)-Y(5.2));});
+  const f=shapeFace(sh,6,7.6,-3,tx);bg.add(f);
+  const o=new T.Mesh(new T.BoxGeometry(.14,4.6,.14),LM('#f6f6f2'));o.position.y=2.3;pg.add(o);};
+for(const [nm,ty] of [['Kalgoorlie','kalg'],['Northam','northam'],['Albany','albany'],['Geraldton','gerald']]){const S=KIT_AU2[nm];kitVenue(nm,{noPines:true,...S,post:{...S.post,type:ty}});}
