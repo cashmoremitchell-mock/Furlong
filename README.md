@@ -61,7 +61,7 @@ Every push to `main` builds, checks and tests the game, then publishes `site/` t
 | `src/career21.js` | Well-known owners who offer you horses in their own colours: MyRacehorse, Bob Peters, the Ingham family, Tony Ottobre, Ozzie Kheir, the Messara family, Australian Bloodstock, Gerry Harvey, Star Thoroughbred Syndications, R and C Leigh Racing, Te Akau Racing after a win in New Zealand, Danny Shum after a win in Hong Kong, and the King after a Royal Ascot win |
 | `src/engine.js` | The race model: ratings, speed maps, sectionals, results |
 | `src/career*.js` | The career: horses, training, entries, owners, breeding, travel, levels |
-| `src/view3d*.js` | The 3D race view, tracks, presentations and trophies (view3d10-11, 13-14, 16: Victoria Derby, Japan Cup, Irish and Epsom Derby, Saudi Cup, Dubai World Cup trophies; view3d12: The Curragh; view3d15: King Abdulaziz; view3d17: Laurel Park; view3d18: Belmont Park; view3d19: New Zealand Derby trophy; view3d20: Preakness and Belmont Stakes trophies; view3d21: Monmouth Park and Saratoga; view3d22: Goodwood and Sandown Park; view3d23: Newmarket; view3d24: Ohi) |
+| `src/view3d*.js` | The 3D race view, tracks, presentations and trophies (view3d10-11, 13-14, 16: Victoria Derby, Japan Cup, Irish and Epsom Derby, Saudi Cup, Dubai World Cup trophies; view3d12: The Curragh; view3d15: King Abdulaziz; view3d17: Laurel Park; view3d18: Belmont Park; view3d19: New Zealand Derby trophy; view3d20: Preakness and Belmont Stakes trophies; view3d21: Monmouth Park and Saratoga; view3d22: Goodwood and Sandown Park; view3d23: Newmarket; view3d24: Ohi; view3d25: Nakayama) |
 | `src/ui*.js` | Screens and sheets |
 | `src/race.js` | Race day: watching, riding and results |
 | `src/events.js` | Button actions and start-up |
