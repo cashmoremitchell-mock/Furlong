@@ -549,3 +549,6 @@ details.help .hbody p{margin:0 0 8px}details.help .hbody ul{margin:0 0 6px;paddi
 .tourl .tvflag{font-size:20px;text-align:center}
 .tvtrip .tourbtn{margin-top:10px;width:100%}
 .wflag{font-size:.95em;margin-right:4px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-weight:400}
+/* Group 1 checklist: won in green, not yet in red */
+.li.g1w{background:linear-gradient(90deg,rgba(142,230,168,.34),rgba(142,230,168,.14));border-color:rgba(142,230,168,.8);box-shadow:inset 5px 0 0 var(--good)}
+.li.g1n{background:linear-gradient(90deg,rgba(255,125,140,.3),rgba(255,125,140,.12));border-color:rgba(255,125,140,.75);box-shadow:inset 5px 0 0 var(--bad)}
