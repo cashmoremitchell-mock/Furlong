@@ -58,26 +58,7 @@ function skipAhead(){
   Object.assign(rev,{n,why,to:{s:G.season,w:G.week},a1:nowAbs(),bank1:G.money});
   UI.view=null;UI.tab='home';saveGame();render();window.scrollTo(0,0);if(!stableChgShow({k:'skip',rev}))skipReview(rev);
 }
-/* ---- share card: a picture of a win ---- */
-async function shareCard(rid,hid){
-  const r=raceById(rid),d=UI.rd[rid];if(!r||!d||!d.res)return;const i=d.field.findIndex(e=>e.h.id===hid);if(i<0)return;const e=d.field[i],h=e.h,res=d.res,k=res.order.indexOf(i);
-  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
-  g.fillStyle='#0b241d';g.fillRect(0,0,W,H);g.fillStyle='#ff6a3d';g.fillRect(0,H-26,W,26);g.fillRect(0,0,W,10);
-  const sw=420,sh=520,sx=(W-sw)/2,sy=120;g.save();g.beginPath();g.moveTo(sx+90,sy);g.lineTo(sx+sw-90,sy);g.lineTo(sx+sw,sy+120);g.lineTo(sx+sw-60,sy+170);g.lineTo(sx+sw-60,sy+sh);g.lineTo(sx+60,sy+sh);g.lineTo(sx+60,sy+170);g.lineTo(sx,sy+120);g.closePath();g.clip();
-  drawSilks(g,sx,sy,sw,sh,{...h.silks,sl:h.silks.sl||h.silks.c1});g.restore();
-  g.textAlign='center';g.fillStyle='#ffb48f';g.font='700 46px system-ui,sans-serif';g.fillText(k===0?(r.cls==='G1'?'GROUP 1 WINNER':`${clsName(r.cls).toUpperCase()} WINNER`):`${ordN(k).toUpperCase()} PLACE`,W/2,720);
-  g.fillStyle='#ffffff';let fs=108;g.font=`800 ${fs}px system-ui,sans-serif`;while(g.measureText(h.name).width>W-80&&fs>50){fs-=6;g.font=`800 ${fs}px system-ui,sans-serif`;}g.fillText(h.name,W/2,840);
-  g.fillStyle='#f4efe1';g.font='600 46px system-ui,sans-serif';g.fillText(r.nm,W/2,920);
-  g.fillStyle='#9fbcae';g.font='500 38px system-ui,sans-serif';g.fillText(`${r.tr} · ${r.d}m · ${fmtDate(raceDate(r))}`,W/2,980);
-  const mg=k===0?(res.margins[1]||0):res.margins.slice(1,k+1).reduce((a,b)=>a+b,0);
-  g.fillText(`${k===0?'Won by':'Beaten'} ${fmtM(mg)}${res.time?` · ${fmtT(res.time)}`:''}`,W/2,1040);
-  g.fillText(`${e.j?e.j.name+' · ':''}trained by ${G.trainer}`,W/2,1100);if(FAMOUS[h.owner])g.fillText(`for ${h.owner}`,W/2,1155);
-  g.fillStyle='#ff6a3d';g.font='800 54px system-ui,sans-serif';g.fillText('FURLONG',W/2,1270);
-  const blob=await new Promise(res=>cv.toBlob(res,'image/png'));const name=`${h.name.replace(/[^a-z0-9]+/gi,'-').toLowerCase()}-${r.nm.replace(/[^a-z0-9]+/gi,'-').toLowerCase()}.png`;
-  try{const f=new File([blob],name,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:`${h.name} wins ${r.nm}`});return;}}catch(e){if(e&&e.name==='AbortError')return;}
-  if(dl){try{await dl.save({filename:name,data:blob});toast('Share card saved.');}catch(e){toast(e&&e.code==='declined'?'Save cancelled.':'The card could not be saved here.');}return;}
-  try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);toast('Share card saved.');}catch(e){toast('The card could not be saved here.');}
-}
+/* ---- share card: see ui34 ---- */
 /* ---- help for the newer systems ---- */
 const HELP21=[
   ['famous','Well-known owners',`<ul><li>Real owners (MyRacehorse, the Ingham family, Gerry Harvey and more) may ask you to train one of their horses once you reach their level and reputation. At most two new ones approach you a season.</li><li><b>Te Akau Racing</b> calls only after you win in New Zealand, <b>Danny Shum</b> after a win in Hong Kong, and <b>His Majesty The King</b> after a win at Royal Ascot, all with a big reputation.</li><li>They drive a hard bargain: accept at 20% off your training fees, or hold out for full fees and risk them walking away.</li><li>Each has a <b>goal</b> (Owners page). Meet it for a bonus and more horses. If one takes their horses away, they stay away for two seasons.</li><li>An owner only counts as <b>trained for</b> (for goals and the legacy goal) once you take one of their horses. An offer you turn down doesn\u2019t count.</li><li>They bid at the yearling sales, send mares to your stallions, may offer a homebred yearling, and their colours race for rival stables too.</li></ul>`],
