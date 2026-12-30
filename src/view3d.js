@@ -106,7 +106,8 @@ function buildWorld(){ // turf, rails, trees and weather for this venue, directi
   if(tc)g.add(trees);
   if(night){ // floodlight towers around the outside of the course
     const poleM=new T.MeshLambertMaterial({color:'#6b7480'}),lampM=new T.MeshBasicMaterial({color:'#fff7dc'}),haloM=new T.MeshBasicMaterial({color:'#fff3c4',transparent:true,opacity:.18,depthWrite:false});
-    for(let u=U0;u<U1;u+=STRAIGHT?160:150){const P=rail(u),x=P.x+P.nx*(TW+16),z=P.z+P.nz*(TW+16);
+    const su=(typeof VENUE3D!=='undefined'&&VENUE3D[TNAME]||{}).su;   // not in front of a stand built for the track: it carries its own lights
+    for(let u=U0;u<U1;u+=STRAIGHT?160:150){if(su){const du=((u-POSTU)%CIRC+CIRC*1.5)%CIRC-CIRC/2;if(du>su[0]-15&&du<su[1]+15)continue;}const P=rail(u),x=P.x+P.nx*(TW+16),z=P.z+P.nz*(TW+16);
       const pole=new T.Mesh(new T.CylinderGeometry(.35,.5,34,8),poleM);pole.position.set(x,17,z);g.add(pole);
       const lamp=new T.Mesh(new T.BoxGeometry(5,2.4,1),lampM);lamp.position.set(x,34.5,z);lamp.rotation.y=Math.atan2(P.nx,P.nz);g.add(lamp);
       const halo=new T.Mesh(new T.SphereGeometry(5,12,8),haloM);halo.position.set(x,34.5,z);g.add(halo);}

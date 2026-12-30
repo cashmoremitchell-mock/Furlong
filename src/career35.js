@@ -12,7 +12,7 @@ const TOP100=[
   {wk:30,dow:0,rg:'JP',tr:'Tokyo',nm:'February Stakes',d:1600,cur:'JPY',p:240000000,dir:'anticlockwise',dirt:true},
   {wk:38,dow:0,rg:'JP',tr:'Nakayama',nm:'Satsuki Sho',d:2000,cur:'JPY',p:400000000,dir:'clockwise',age:3},
   {wk:44,dow:0,rg:'JP',tr:'Tokyo',nm:'Tokyo Yushun',d:2400,cur:'JPY',p:600000000,dir:'anticlockwise',age:3},
-  {wk:22,dow:2,rg:'JP',tr:'Ohi',nm:'Tokyo Daishoten',d:2000,cur:'JPY',p:200000000,dir:'clockwise',dirt:true},
+  {wk:22,dow:2,rg:'JP',tr:'Ohi',nm:'Tokyo Daishoten',d:2000,cur:'JPY',p:200000000,dir:'clockwise',dirt:true,night:true},
   // the United States: the Triple Crown races and the big older-horse races on dirt, the Turf Classic
   {wk:40,rg:'USA',tr:'Churchill Downs',nm:'Churchill Downs Stakes',d:1400,cur:'USD',p:750000,dir:'anticlockwise',dirt:true},
   {wk:42,rg:'USA',tr:'Laurel Park',nm:'Preakness Stakes',d:1900,cur:'USD',p:2000000,dir:'anticlockwise',dirt:true,age:3},
