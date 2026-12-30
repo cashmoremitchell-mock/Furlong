@@ -55,7 +55,7 @@ const KIT_OS={
     {k:'modern',xp:42,w:104,floors:4,wall:'#efede6',glass:'#2e3a46',balc:true,trim:'#d8d4c8',roof:'curve',rise:5,roofCol:'#e4e6e4'},
     {k:'modern',xp:134,w:70,floors:3,wall:'#e8e4dc',roof:'wave',rise:2.4,roofCol:'#dfe2e0',trim:'#2f4a3a'}],
     extras:[{k:'clocktower',xp:-178,h:15,wd:4,brick:'#9a4a32',roofCol:'#3a4a40',z:37},{k:'tote',xp:-150,w:14,h:6,y:3,z:37}],
-    post:{type:'uk',panel:'#2f4a3a'},rail:{bg:'#1f3a30',fg:'#e8d9a8',text:'YORK',side:'in'},
+    post:{type:'yorktower'},rail:{bg:'#1f3a30',fg:'#e8d9a8',text:'YORK',side:'in'},
     world:{trees:[{kind:'oak',n:50}],extras:[{k:'minster',dist:700,at:-560}],clumps:50},noPines:true},
   // Deauville-La Touques: Anglo-Norman stands of brick and timber framing under steep slate roofs, flowers, the sea beyond
   Deauville:{short:'Deauville',u:-50,stands:[
@@ -72,28 +72,28 @@ const KIT_OS={
     {k:'modern',xp:-8,w:124,floors:5,th:8,wall:'#f0efea',glass:'#2a3a48',balc:true,balcCol:'#d8dcdc',roof:'curve',rise:4,roofCol:'#e6e8e6',trim:'#1f3a30'},
     {k:'modern',xp:96,w:52,floors:2,wall:'#d8d2c2',roof:'hip',roofCol:'#5a6068',trim:'#1f3a30'}],
     extras:[{k:'flags',xp:-8,y:36,n:5,cols:['#1f3a30','#e8d9a8']}],
-    post:{type:'uk',panel:'#1f3a30'},rail:{bg:'#1f3a30',fg:'#f4f1e8',text:'EPSOM DOWNS',side:'in'},
+    post:{type:'epsomarch'},rail:{bg:'#1f3a30',fg:'#f4f1e8',text:'EPSOM DOWNS',side:'in'},
     world:{hills:[{side:'far',n:7,h:50,r:280,col:'#6a8f4a',dist:120}],extras:[{k:'downs'}],clumps:30},noPines:true},
   // Trentham: the 1920s stands, cream with red roofs, a members' stand, gums and pines, the Hutt Valley hills all round
   Trentham:{short:'Trentham',u:-60,stands:[
     {k:'heritage',xp:-80,w:80,h:13,wall:'#efe8d6',roofCol:'#9a3a2a',posts:'#2f4a3a',valance:'#f4f1e8',cupola:true,cupolaCol:'#9a3a2a'},
     {k:'heritage',xp:20,w:70,h:12,wall:'#efe8d6',roofCol:'#9a3a2a',posts:'#2f4a3a',valance:'#f4f1e8'},
     {k:'modern',xp:108,w:56,floors:2,wall:'#e8e8e4',roof:'shed',roofCol:'#b8bcb8',trim:'#2f4a3a'}],
-    post:{disc:['#2f4a3a','#ffffff','#2f4a3a'],pole:'#ffffff'},rail:{bg:'#2f4a3a',fg:'#ffffff',text:'TRENTHAM',side:'in'},
+    post:{type:'ring',across:1.4,disc:['#2f4a3a','#ffffff','#2f4a3a']},rail:{bg:'#ffffff',fg:'#c8202f',text:'TRENTHAM',side:'in',off:1.4},screenAt:[34,-14],
     world:{hills:[{side:'far',n:6,h:160,r:420,col:'#4f6f42',dist:200},{side:'stands',n:5,h:180,r:450,col:'#4a6a3f',dist:250}],trees:[{kind:'pine',n:30},{kind:'gum',n:20}]}},
   // Chantilly: Daumet's 1879 stands, pale and classical under slate, and across the course the Grandes Écuries and the château
   Chantilly:{short:'Chantilly',u:-40,stands:[
     {k:'heritage',xp:-70,w:60,h:12,wall:'#ece4d0',wallKind:'stone',roofCol:'#5f6670',posts:'#ece4d0',valance:'#ece4d0',d:14},
     {k:'heritage',xp:0,w:66,h:13,wall:'#ece4d0',wallKind:'stone',roofCol:'#5f6670',posts:'#ece4d0',valance:'#ece4d0',d:15,cupola:true,cupolaCol:'#5f6670'},
     {k:'pavilion',xp:76,w:50,h:6,wall:'#ece4d0',roof:'hip',roofCol:'#5f6670',rise:4}],
-    post:{type:'fr',panel:'#1c2a4e'},rail:{bg:'#ffffff',fg:'#1c2a4e',text:'CHANTILLY',side:'in'},
+    post:{type:'fgarch',across:3},rail:{bg:'#1f4a3a',fg:'#ffffff',text:'CHANTILLY',side:'in',len:12},
     world:{extras:[{k:'ecuries',frac:.47,off:70}],trees:[{kind:'oak',n:90,s:1.2}],clumps:70},noPines:true},
   // Kyoto: the new Goal Side stand, 35 metres of strong horizontal lines, the older Station Side stand, the lake with its swans
   Kyoto:{short:'Kyoto',u:-70,stands:[
     {k:'modern',xp:-30,w:150,floors:5,th:9,fh:5,wall:'#f2f2f0',glass:'#2a3846',balc:true,balcCol:'#f8f8f6',roof:'flat',roofCol:'#e8eaea',trim:'#c8ccd0'},
     {k:'modern',xp:110,w:90,floors:4,th:8,wall:'#e2dccf',glass:'#33414c',roof:'curve',rise:6,roofCol:'#d8d4c8',trim:'#8a8a84'}],
     extras:[{k:'flags',xp:-30,y:38,n:7,cols:['#ffffff','#2f7a5a']}],
-    post:{type:'jp',panel:'#2f7a5a'},rail:{bg:'#ffffff',fg:'#2f7a5a',text:'KYOTO',side:'in'},
+    post:{type:'kyoto',across:2.4},rail:{bg:'#ffffff',fg:'#1f4fa8',stripe:'#2a5fc0',text:'KYOTO',side:'in',off:1.6},
     world:{bands:[[-4.4,-24,'dirt']],lake:{rx:70,rz:30,island:8},extras:[{k:'swans',n:10,r:50}],hills:[{side:'far',n:6,h:120,r:400,col:'#4f6a4a',dist:400}],trees:[{kind:'pine',n:30}]},openInfield:true},
   // Hanshin: the six-storey glass stand under its huge roof spread like a butterfly's wings, the Rokko mountains behind
   Hanshin:{short:'Hanshin',u:-70,stands:[
@@ -106,7 +106,7 @@ const KIT_OS={
     {k:'heritage',xp:-70,w:76,h:13,wall:'#f4f1e8',roofCol:'#3f6a4a',posts:'#3f6a4a',valance:'#3f6a4a',clock:true},
     {k:'members',xp:-12,w:28,wall:'#f4f1e8',roofCol:'#3f6a4a',trim:'#3f6a4a'},
     {k:'modern',xp:62,w:78,floors:3,wall:'#ecece6',roof:'shed',roofCol:'#c8ccc8',trim:'#3f6a4a'}],
-    post:{disc:['#c8202f','#000000','#c8202f'],pole:'#ffffff'},rail:{bg:'#3f6a4a',fg:'#ffffff',text:'RICCARTON PARK',side:'in'},
+    post:{type:'ccframe',across:1.2,disc:['#1f5a3a','#ffffff','#1f5a3a']},rail:{bg:'#1f5a3a',fg:'#ffffff',text:'RICCARTON PARK',side:'in',off:1.4},
     world:{bands:[[-4.4,-22,'sand']],hills:[{side:'far',n:6,h:150,r:420,col:'#7a7a52',dist:500}],peaks:[{side:'stands',at:-400,dist:1000,h:300,r:500,col:'#6a7a8a',snow:true},{side:'stands',at:200,dist:1050,h:340,r:520,col:'#6a7a8a',snow:true}],trees:[{kind:'poplar',n:30},{kind:'oak',n:20}]},noPines:true},
   // Haydock Park: a row of stands of different ages (Makerfield, Grandstand, Tommy Whittle, Centenary) in parkland
   Haydock:{short:'Haydock Park',u:-70,stands:[
@@ -120,45 +120,49 @@ const KIT_OS={
   Doncaster:{short:'Doncaster',u:-80,stands:[
     {k:'modern',xp:-20,w:176,floors:5,th:8,wall:'#efefea',glass:'#2a3846',balc:true,balcCol:'#dfe3e4',roof:'cable',roofCol:'#d8dcdc',trim:'#1f3a6a'},
     {k:'modern',xp:118,w:64,floors:3,wall:'#d4ccbc',roof:'gable',roofCol:'#5a6068',trim:'#1f3a6a'}],
-    post:{type:'uk',panel:'#1f3a6a'},rail:{bg:'#1f3a6a',fg:'#f4f1e8',text:'DONCASTER',side:'in'},
+    post:{type:'donc'},rail:{bg:'#1c3a5a',fg:'#ffffff',text:'doncaster',side:'in',font:'sans'},
     world:{city:{side:'stands',n:16,h:24,dist:260,spread:900},trees:[{kind:'oak',n:30}],clumps:30},noPines:true},
   // Newbury: the Tattersalls grandstand, its long curved roof propped at its tip; the Berkshire Stand and the old Hampshire Stand; the railway
   Newbury:{short:'Newbury',u:-70,stands:[
     {k:'modern',xp:-90,w:100,floors:2,th:7,wall:'#f0f0ec',glass:'#2a3846',roof:'barrel',rise:4,roofCol:'#e8eaea',trim:'#c8ccd0',cover:.9,props:12},
     {k:'modern',xp:22,w:72,floors:4,th:7,wall:'#b25a3a',wallKind:'brick',wall2:'rgba(240,230,210,.5)',roof:'hip',roofCol:'#4a5058',trim:'#f4f1e8'},
     {k:'heritage',xp:104,w:52,h:11,wall:'#f4f1e8',roofCol:'#4a5058',posts:'#2f4a3a',valance:'#2f4a3a'}],
-    post:{type:'uk',panel:'#2f4a3a'},rail:{bg:'#ffffff',fg:'#2f4a3a',text:'NEWBURY',side:'in'},
+    post:{type:'newbury'},rail:{bg:'#1f4aa8',fg:'#ffffff',text:'NEWBURY',side:'in',font:'sans'},
     world:{extras:[{k:'train',gap:60}],trees:[{kind:'oak',n:50}],clumps:50},noPines:true},
   // Saint-Cloud: the big 1970s stand on the hilltop, and Paris laid out beyond the far side
   'Saint-Cloud':{short:'Saint-Cloud',u:-50,stands:[
     {k:'modern',xp:0,w:150,floors:3,th:8,fh:5,wall:'#dcd8cc',glass:'#30404c',roof:'flat',roofCol:'#c8c4b8',trim:'#6a6a64',depth:22}],
-    post:{type:'fr',panel:'#1c2a4e',ring:['#1c2a4e','#ffffff','#c8202f']},rail:{bg:'#1c2a4e',fg:'#ffffff',text:'SAINT-CLOUD',side:'in'},
-    world:{extras:[{k:'eiffel',dist:900,at:150,h:160}],city:{side:'far',n:40,h:30,dist:500,spread:1400},trees:[{kind:'oak',n:50}],clumps:40},noPines:true},
+    post:{type:'sctall',across:2.2},rail:{bg:'#1f6a6a',fg:'#ffffff',text:'SAINT-CLOUD',side:'in',font:'sans'},screen:false,
+    world:{extras:[{k:'eiffel',dist:900,at:150,h:160},{k:'hillhouse',dist:120,at:60,y:26}],city:{side:'far',n:40,h:30,dist:500,spread:1400},trees:[{kind:'oak',n:50}],clumps:40},noPines:true},
   // Gulfstream Park: the Mediterranean-style stand, palms and tiki bars, the condo towers, and the giant bronze Pegasus
   'Gulfstream Park':{short:'Gulfstream Park',u:-60,stands:[
-    {k:'modern',xp:-10,w:150,floors:3,th:7,wall:'#f2e8d4',wallKind:'stucco',glass:'#2a4a5a',roof:'curve',rise:3,roofCol:'#f4efe4',trim:'#b8563a'},
-    {k:'tents',xp:104,w:40,n:3,cols:['#8a6a3a']}],
-    extras:[{k:'trees',xp:0,w:320,n:22,kind:'palm',z:-12,d:30}],
-    post:{type:'us',stripes:['#1c2a4e','#f4f4f0'],top:'#d9a943'},rail:{bg:'#1c2a4e',fg:'#f4f1e8',text:'GULFSTREAM PARK',side:'out',font:'sans'},
-    world:{bands:[[-4.4,-24,'turf']],extras:[{k:'pegasus',dist:180,at:170}],city:{side:'stands',n:14,h:90,dist:300,spread:800},sea:{side:'far',dist:300},trees:[{kind:'palm',n:70}]},noPines:true},
+    {k:'modern',xp:-10,w:66,floors:3,th:7,fh:4.8,wall:'#f2ead8',wallKind:'stucco',glass:'#3a6a5a',roof:'hip',roofKind:'tile',roofCol:'#8a4a34',rise:6,trim:'#1c2a4e',balc:true,balcCol:'#1c2a4e',cover:0},
+    {k:'modern',xp:-78,w:70,floors:3,th:7,fh:4.4,wall:'#f4f0e6',glass:'#3a5a6a',roof:'flat',roofCol:'#f4f0e6',trim:'#1c2a4e',balc:true,balcCol:'#26306a'},
+    {k:'modern',xp:58,w:70,floors:3,th:7,fh:4.4,wall:'#f4f0e6',glass:'#3a5a6a',roof:'flat',roofCol:'#f4f0e6',trim:'#1c2a4e',balc:true,balcCol:'#26306a'}],
+    extras:[{k:'trees',xp:0,w:320,n:22,kind:'palm',z:-12,d:30},{k:'sign',xp:-10,y:26,w:24,h:3,text:'GULFSTREAM PARK',bg:'#1c2a4e',fg:'#f4f0e6'}],
+    post:{type:'us',stripes:['#1c2a4e','#f4f4f0'],top:'#d9a943'},rail:{bg:'#26306a',fg:'#d9b45a',text:'GULFSTREAM PARK',side:'in',font:'sans'},screen:false,
+    world:{bands:[[-4.4,-24,'turf']],extras:[{k:'pegasus',dist:180,at:170},{k:'gstote',at:12,in:46},{k:'lakeF',rx:160,rz:40,dx:-30,dn:-20,fountains:[]}],city:{side:'stands',n:14,h:90,dist:300,spread:800},sea:{side:'far',dist:300},trees:[{kind:'palm',n:70}]},noPines:true},
   // Del Mar: the Spanish Colonial stand in tan stucco with arcades, tiled roofs and bell towers, palms, the Pacific beyond
   'Del Mar':{short:'Del Mar',u:-50,col:{trim:'#3aa8a0'},stands:[
-    {k:'modern',xp:-20,w:150,floors:3,th:7,wall:'#dcc6a0',wallKind:'arch',wall2:'rgba(90,60,30,.35)',glass:'#30485a',roof:'hip',roofKind:'tile',roofCol:'#b8563a',rise:6,trim:'#3aa8a0'},
+    {k:'modern',xp:-20,w:150,floors:3,th:7,wall:'#dcc6a0',wallKind:'arch',wall2:'rgba(90,60,30,.35)',glass:'#30485a',roof:'hip',roofKind:'tile',roofCol:'#b8563a',rise:6,trim:'#3aa8a0',seats:'#2aa89a',balc:true,balcCol:'#1f3a8a'},
     {k:'pavilion',xp:100,w:50,h:6,wall:'#dcc6a0',wallKind:'arch',wall2:'rgba(90,60,30,.35)',roof:'hip',roofKind:'tile',roofCol:'#b8563a',rise:4}],
     extras:[{k:'spire',xp:-90,h:32,wd:6,col:'#e4d2ae',roofCol:'#b8563a',sp:7,z:4},{k:'spire',xp:50,h:32,wd:6,col:'#e4d2ae',roofCol:'#b8563a',sp:7,z:4},{k:'trees',xp:0,w:300,n:16,kind:'palm',z:-14,d:24},{k:'flags',xp:-20,y:30,n:5,cols:['#3aa8a0','#e88aa6']}],
-    post:{type:'us',stripes:['#3aa8a0','#f4f4f0'],top:'#e88aa6'},rail:{bg:'#3aa8a0',fg:'#ffffff',text:'DEL MAR',side:'out',font:'sans'},
-    world:{bands:[[-4.4,-22,'turf']],sea:{side:'far',dist:120},hills:[{side:'stands',n:5,h:70,r:300,col:'#a89a6a',dist:300}],trees:[{kind:'palm',n:60}]},noPines:true},
+    post:{type:'finish',across:1.4},rail:{bg:'#3aa8a0',fg:'#ffffff',text:'DEL MAR',side:'out',font:'sans'},screen:false,
+    world:{bands:[[-4.4,-22,'turf']],extras:[{k:'mission',at:6,in:44},{k:'lakeF',rx:150,rz:42,dx:40,dn:-30,fountains:[[-.35,.1],[.25,-.15]]},{k:'hillside',dist:420,r:560,h:60,col:'#6f7a4a',n:150}],sea:{side:'stands',dist:500},trees:[{kind:'palm',n:60}]},noPines:true},
   // Keeneland: grey limestone in rough ashlar, Keeneland green trim, slate roofs, ivy, the clubhouse's steep roof, great trees
   Keeneland:{short:'Keeneland',u:-50,col:{trim:'#1f4a32'},stands:[
-    {k:'modern',xp:-30,w:120,floors:2,th:7,fh:5,wall:'#b8b4a8',wallKind:'stone',wall2:'rgba(60,60,50,.45)',glass:'#2a3a3a',roof:'hip',roofKind:'tile',roofCol:'#4a5058',rise:6,trim:'#1f4a32'},
+    {k:'modern',xp:-30,w:150,floors:2,th:7,fh:4.6,wall:'#3e4743',glass:'#26302e',roof:'flat',roofCol:'#262c2a',trim:'#1f2a26',balc:true,balcCol:'#2a302e',cover:.55},
     {k:'modern',xp:84,w:56,floors:2,th:5,fh:5,wall:'#b8b4a8',wallKind:'stone',wall2:'rgba(60,60,50,.45)',roof:'gable',roofKind:'tile',roofCol:'#4a5058',rise:11,trim:'#1f4a32',td:8}],
-    extras:[{k:'block',xp:100,w:4,h:30,d:4,z:-2,col:'#9a968a'},{k:'flags',xp:-30,y:22,n:4,cols:['#1f4a32','#f4f1e8']}],
-    post:{type:'us',stripes:['#1f4a32','#f4f4f0'],top:'#f4f4f0'},rail:{bg:'#1f4a32',fg:'#f4f1e8',text:'KEENELAND',side:'out'},
+    extras:[{k:'block',xp:-20,w:84,h:5,d:11,y:18,z:9,col:'#4a5652'},{k:'block',xp:-20,w:80,h:3.2,d:.4,y:18.8,z:14.6,col:'#2c3836'},{k:'block',xp:36,w:30,h:5,d:9,y:18,z:9,col:'#4a5652'},{k:'block',xp:100,w:4,h:30,d:4,z:-2,col:'#9a968a'},{k:'flags',xp:-30,y:24,z:9,n:4,cols:['#1f4a32','#f4f1e8']}],
+    post:{type:'keeneland',across:1.6},rail:{bg:'#1f4a32',fg:'#f4f1e8',text:'KEENELAND',side:'out'},
     world:{bands:[[-4.4,-22,'turf']],trees:[{kind:'oak',n:90,s:1.4}],clumps:90},noPines:true},
   // Baden-Baden (Iffezheim): the white main stand with its tiled roof and gables, a newer glass stand, flowers, the Black Forest behind
   'Baden-Baden':{short:'Baden-Baden',u:-60,stands:[
-    {k:'heritage',xp:-50,w:90,h:13,wall:'#f4f1e8',roofCol:'#9a4a32',roofKind:'tile',posts:'#f4f1e8',valance:'#7a2a2a',cupola:true,cupolaCol:'#9a4a32',clock:true},
-    {k:'modern',xp:62,w:80,floors:3,wall:'#ecebe6',glass:'#2a3846',roof:'flat',roofCol:'#c8ccc8',trim:'#7a2a2a'}],
+    {k:'modern',xp:-128,w:24,th:.5,td:14,floors:4,fh:4.2,depth:16,wall:'#f0e2b8',glass:'#4a5864',roof:'hip',roofKind:'tile',roofCol:'#a94a34',rise:6,cover:0,trim:'#f4efe2'},
+    {k:'modern',xp:-58,w:116,th:4,td:14,floors:3,fh:4.2,depth:15,wall:'#f0e4c4',glass:'#3f4f5c',balc:true,balcCol:'#f4f4f0',roof:'hip',roofKind:'tile',roofCol:'#a94a34',rise:7,cover:0,trim:'#f4efe2'},
+    {k:'modern',xp:30,w:30,th:4,td:10,floors:2,fh:4,depth:12,wall:'#f0e4c4',glass:'#3f4f5c',balc:true,balcCol:'#f4f4f0',roof:'hip',roofKind:'tile',roofCol:'#a94a34',rise:6,cover:0,trim:'#f4efe2'},
+    {k:'modern',xp:72,w:22,th:3,td:8,floors:1,fh:4,depth:10,wall:'#f0e4c4',glass:'#3f4f5c',balc:true,balcCol:'#f4f4f0',roof:'hip',roofKind:'tile',roofCol:'#a94a34',rise:5,cover:0,trim:'#f4efe2'}],
+    extras:[{k:'colonnade',xp:-58,w:116,h:4,z0:20,z1:32,col:'#a94a34'},{k:'flags',xp:-58,y:24,z:12,n:4,gap:24,cols:['#c8202f','#f4f4f0','#c8202f','#2a6a3a']}],
     post:{type:'uk',panel:'#1a1a1a',ring:['#c8202f','#f6c400','#1a1a1a']},rail:{bg:'#ffffff',fg:'#7a2a2a',text:'BADEN-BADEN',side:'in'},
     world:{hills:[{side:'stands',n:7,h:170,r:460,col:'#2f4a32',dist:350},{side:'far',n:4,h:90,r:360,col:'#3a5a3a',dist:600}],trees:[{kind:'oak',n:60},{kind:'pine',n:30}],clumps:40},noPines:true},
 };

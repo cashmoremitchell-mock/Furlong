@@ -3,6 +3,7 @@
 // put together from the same parts so each track has a look of its own. Stands are laid out as seen from the track: xp is metres
 // to the right in a photo taken from the course, z metres towards the track from the stand's base line (local x = F*xp, z = F*z).
 // Specs live in view3d27 (abroad) and view3d28-29 (Australia); kitVenue(name,spec) registers one.
+const KIT_POST={};   // special winning posts by type (a horseshoe arch, a finish pole...), added by the venue modules
 const KIT_DEF={wall:'#efede6',trim:'#2f5a3a',roof:'#b9bdb8',glass:'#5d7586',brick:'#9a4a32',post:'#f4f4f0',accent:'#c8202f'};
 function kitVenue(name,S){
   VENUE3D[name]={post:g=>kitPost(g,S),stand:g=>kitStand(g,S),world:(g,U0,span)=>kitWorld(g,U0,span,S),front:TW+(S.front||38),su:S.su||kitSu(S),judge:S.judge||[-30,-9],noPines:!!S.noPines,openInfield:!!S.openInfield};
@@ -146,6 +147,7 @@ function kitPost(g,S){
   else if(ty==='jp'){add(new T.BoxGeometry(.3,4.2,.3),kitM(p.pole||'#f4f4f0'),0,2.1);add(new T.BoxGeometry(1.8,1.3,.2),kitM(p.panel||'#2f7a5a'),0,4.6);disc(.5,p.ring||['#ffffff','#2f7a5a'],4.6,.12);}
   else if(ty==='us'){const bt=texCanvas(32,256,(c,w,h)=>{const n=p.bands||8,cl=p.stripes||['#1a1a1a','#f4f4f0'];for(let i=0;i<n;i++){c.fillStyle=cl[i%cl.length];c.fillRect(0,i*h/n,w,h/n+1);}});add(new T.CylinderGeometry(.18,.2,4.2,12),new T.MeshLambertMaterial({map:bt}),0,2.1);
     add(new T.SphereGeometry(.32,14,10),new T.MeshStandardMaterial({color:p.top||'#d9a943',metalness:.5,roughness:.3}),0,4.4);}
+  else if(KIT_POST[ty])KIT_POST[ty](g,pg,p,S,P);
   else{add(new T.BoxGeometry(.24,4.6,.24),kitM(p.pole||'#f4f4f0'),0,2.3);disc(.62,p.disc?[p.rim||'#ffffff',...p.disc]:['#ffffff','#c8202f','#ffffff','#c8202f'],4.9);if(p.box){add(new T.BoxGeometry(1.6,1.4,1.4),kitM(p.box),0,1,-1.4);}}
   if(p.board){const b=p.board,tx=faceTex(512,Math.round(512*(b.h||3)/(b.w||5)),(c,w,h)=>{c.fillStyle=b.bg||'#1c2a4e';c.fillRect(0,0,w,h);if(b.border){c.strokeStyle=b.border;c.lineWidth=12;c.strokeRect(10,10,w-20,h-20);}c.fillStyle=b.fg||'#f4f1e8';c.textAlign='center';c.textBaseline='middle';const lines=String(b.text||S.short||'').split('\n');const fs=Math.min(h/(lines.length+.6),w/Math.max(...lines.map(l=>l.length))*1.6);c.font=`700 ${fs}px ${b.font==='sans'?'"Saira Condensed",Arial,sans-serif':'Georgia,"Times New Roman",serif'}`;lines.forEach((l,i)=>c.fillText(l,w/2,h/2+(i-(lines.length-1)/2)*fs*1.05,w*.88));});
     const bg=new T.Group();pAt(bg,P,b.along||-4,-(b.across||7),0);faceOut(bg,P);g.add(bg);const bm=kitM(b.bg||'#1c2a4e'),fm=new T.MeshLambertMaterial({map:tx});const m=new T.Mesh(new T.BoxGeometry(b.w||5,b.h||3,.25),[bm,bm,bm,bm,fm,fm]);m.position.y=(b.y||1.2)+(b.h||3)/2;m.castShadow=true;bg.add(m);

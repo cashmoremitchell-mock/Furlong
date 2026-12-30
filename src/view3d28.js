@@ -62,14 +62,14 @@ const KIT_AU1={
     {k:'modern',xp:40,w:60,floors:2,wall:'#d8d4c8',roof:'shed',roofCol:'#8a9096',trim:'#1d3f6e'},
     {k:'pavilion',xp:100,w:30,h:5,wall:'#f0ece0',roofCol:'#1d3f6e'}],
     extras:[{k:'tote',xp:-150,w:14,h:6,y:3,z:30},{k:'flags',xp:-70,y:38,n:4,cols:['#1d3f6e','#ffffff']}],
-    post:{disc:['#1d3f6e','#ffffff','#1d3f6e'],pole:'#ffffff'},rail:{bg:'#1d3f6e',fg:'#ffffff',text:'NEWCASTLE',side:'in'},
+    post:{type:'newcastle',disc:['#1d3f6e','#ffffff','#1d3f6e']},rail:{bg:'#1d3f6e',fg:'#ffffff',text:'NEWCASTLE',side:'in'},
     world:{city:{n:22,h:34,dist:420,spread:1400},trees:[{kind:'gum',n:40}],clumps:24}},
   // Scone (White Park): horse capital of Australia, the Upper Hunter hills, stud paddocks with white rails
   Scone:{short:'Scone',u:-50,stands:[
     {k:'modern',xp:-40,w:70,floors:2,wall:'#f2efe6',glass:'#3c5060',roof:'gable',roofCol:'#2a4a32',trim:'#2a4a32'},
     {k:'heritage',xp:50,w:44,h:9,wall:'#f4f1e8',wallKind:'timber',roofCol:'#9aa0a0',posts:'#2a4a32',valance:'#ffffff'}],
     extras:[{k:'trees',xp:0,w:260,n:12,kind:'gum',z:-16,d:24}],
-    post:{disc:['#2a4a32','#f6c400','#2a4a32'],pole:'#ffffff'},rail:{bg:'#2a4a32',fg:'#f6e9b8',text:'SCONE',side:'in'},
+    post:{type:'scone',disc:['#1f2a6a','#7ac0e0','#1f2a6a']},rail:{bg:'#2a4a32',fg:'#f6e9b8',text:'SCONE',side:'in'},
     world:{hills:[{side:'far',n:8,h:150,r:440,col:'#6a7f48',dist:220,depth:300},{side:'stands',n:5,h:110,r:380,col:'#71864e',dist:300}],extras:[{k:'paddocks',n:6,dist:40}],trees:[{kind:'gum',n:30}]}},
   // Hawkesbury (Clarendon): the Blue Mountains along the western sky, the Richmond air base nearby, flat river flats
   Hawkesbury:{short:'Hawkesbury',u:-60,stands:[
@@ -89,7 +89,7 @@ const KIT_AU1={
     {k:'modern',xp:-50,w:92,floors:3,th:8,wall:'#eceae4',glass:'#33505e',balc:true,roof:'wave',roofCol:'#e2e4e2',trim:'#1f3f7a'},
     {k:'bleacher',xp:46,w:40,h:5}],
     extras:[{k:'tote',xp:-130,w:14,h:6,y:3,z:30}],
-    post:{disc:['#1f3f7a','#f2c230','#1f3f7a'],pole:'#ffffff'},rail:{bg:'#1f3f7a',fg:'#f2c230',text:'KEMBLA GRANGE',side:'in'},
+    post:{type:'kembla',disc:['#1f3f7a','#f2c230','#1f3f7a']},rail:{bg:'#1f3f7a',fg:'#f2c230',text:'KEMBLA GRANGE',side:'in'},
     world:{hills:[{side:'far',n:10,h:230,r:420,col:'#2f4a2c',dist:140,depth:120,spread:260}],trees:[{kind:'gum',n:30},{kind:'palm',n:6}]}},
   // Wyong: bushland near Tuggerah Lake, a neat stand with a red roof
   Wyong:{short:'Wyong',u:-50,stands:[
@@ -102,7 +102,7 @@ const KIT_AU1={
     {k:'modern',xp:-50,w:88,floors:3,wall:'#e8e6e0',glass:'#2f4658',roof:'butterfly',roofCol:'#c8ccd0',trim:'#1a3a6a',balc:true},
     {k:'modern',xp:40,w:44,floors:1,wall:'#d8d4ca',roof:'flat',roofCol:'#8a9098',trim:'#1a3a6a'}],
     extras:[{k:'flags',xp:-50,y:30,n:3,cols:['#1a3a6a','#f2c230']}],
-    post:{disc:['#1a3a6a','#f2c230','#1a3a6a'],pole:'#ffffff'},rail:{bg:'#1a3a6a',fg:'#ffffff',text:'CANBERRA',side:'in'},
+    post:{type:'canberra',disc:['#1a3a6a','#f2c230','#1a3a6a']},rail:{bg:'#1a3a6a',fg:'#ffffff',text:'CANBERRA',side:'in'},
     world:{extras:[{k:'telecom',dist:280,at:-200}],hills:[{side:'far',n:7,h:150,r:520,col:'#55687a',dist:800,depth:150,spread:360}],trees:[{kind:'gum',n:40}]}},
   // Grafton: the Clarence River Jockey Club, jacarandas and the river red gums, a heritage stand
   Grafton:{short:'Grafton',u:-50,stands:[

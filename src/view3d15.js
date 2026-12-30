@@ -1,19 +1,21 @@
 /* ================= View 15: King Abdulaziz Racecourse, Riyadh ================= */
-// The tall cream stand with its bands of green glass under a deep roof edged in terracotta, the tower at one end with its
+// The tall blue-fronted stand with its white-framed glass boxes and blue and red striped seats, under a deep roof edged in terracotta, the tower at one end with its
 // slim white columns, tiered seats down to the dirt; the turf course inside the dirt (or the dirt round the turf), palms,
 // a low Najdi-style building with its patterned frieze, and sand beyond the lawns. No sponsor names.
 function kaStand(g){
   const T=THREE,turf=TNAME==='King Abdulaziz (Turf)',u=POSTU-60,Ps=rail(u),st=new T.Group(),s=sideSign(Ps),F=-s,{box,terr}=standKit(st);
-  const cream=LM('#e7dcc3','#2c281e'),green=LM('#1f5b44','#06140e'),gl=LM('#3c6a5a','#0a1a14'),terra=LM('#b0603c','#1c0a04'),soff=LM('#4a3a30'),white=LM('#f3f1ea','#3a3a36'),len=170;
+  const cream=LM('#2b36a8','#060a24'),green=LM('#1f2a8a','#04061a'),gl=LM('#a8c4bc','#0e1614'),bal=LM('#f3f1ea','#2a2a26'),terra=LM('#b0603c','#1c0a04'),soff=LM('#4a3a30'),white=LM('#f3f1ea','#3a3a36'),len=170;
   terr(len,0,.6,6.5,F*34,F*20);                                  // seats down to the lawn
+  { const sq=texCanvas(512,128,(c,w,h)=>{for(let i=0;i<14;i++){c.fillStyle=i%2?'#c8303a':'#2a3aa8';c.fillRect(0,i*h/14,w,h/14+1);}c.fillStyle='#f3f1ea';for(let x=0;x<w;x+=128)c.fillRect(x,0,8,h);});sq.wrapS=THREE.RepeatWrapping;sq.repeat.set(len/36,1);
+    const th=Math.atan2(5.9,14),sm=new T.Mesh(new T.PlaneGeometry(len,15.2),new T.MeshLambertMaterial({map:sq}));sm.rotation.order='YXZ';sm.rotation.set(-(Math.PI/2-th),F<0?Math.PI:0,0);sm.position.set(0,3.75,F*27);st.add(sm); }   // blue and red striped seats
   box(len,34,22,0,17,F*4,cream);                                 // the main block
-  for(let i=0;i<4;i++){const y=10+i*6;box(len-12,.8,5,0,y-2.6,F*16.5,cream);box(len-12,3.4,.3,0,y,F*15.2,gl);box(len-12,1,.15,0,y-1.7,F*18.8,gl);box(len-12,1.3,.4,0,y+2.4,F*15.4,green);}   // floors of green glass, balconies with glass fronts
+  for(let i=0;i<4;i++){const y=10+i*6;box(len-12,.8,5,0,y-2.6,F*16.5,bal);for(let x=-len/2+8;x<=len/2-8;x+=14)box(.5,5,.5,x,y,F*15.3,bal);box(len-12,3.4,.3,0,y,F*15.2,gl);box(len-12,1,.15,0,y-1.7,F*18.8,gl);box(len-12,1.3,.4,0,y+2.4,F*15.4,green);}   // floors of green glass, balconies with glass fronts
   box(len-30,4,.4,0,33,F*15.2,green);                            // the deep green band at the top
   // the roof: deep and flat, dark underneath, a terracotta edge all round, carried on steel struts
   box(len+16,1.4,46,0,39,F*10,soff);box(len+16,1.8,.6,0,39.2,F*33.2,terra);for(const sx of [-1,1])box(.6,1.8,46,sx*(len/2+8),39.2,F*10,terra);
   const steel=LM('#6b6f74');for(let x=-len/2+10;x<=len/2-10;x+=20){const d=new T.Mesh(new T.BoxGeometry(.4,.4,24),steel);d.position.set(x,40.6,F*14);d.rotation.x=F*.16;st.add(d);box(.4,5,.4,x,38,F*-4,steel);}
   // the tower at the near end: its own lower roof on tall slim white columns, a green banner for the big race
-  const tx=-len/2-17;box(30,30,22,tx,15,F*2,cream);box(34,1.2,30,tx,33,F*12,soff);box(34,1.5,.5,tx,33.1,F*27,terra);
+  const tx=-len/2-17;box(30,30,22,tx,15,F*2,white);box(34,1.2,30,tx,33,F*12,soff);box(34,1.5,.5,tx,33.1,F*27,terra);
   for(const cx of [-12,-4,4,12])box(1,33,1,tx+cx,16.5,F*26,white);
   const bn=faceTex(256,512,(c,w,h)=>{c.fillStyle='#0f5a3a';c.fillRect(0,0,w,h);c.strokeStyle='#d8b45a';c.lineWidth=6;c.strokeRect(10,10,w-20,h-20);c.fillStyle='#e7c46a';c.textAlign='center';c.textBaseline='middle';
     c.font='italic 700 54px Georgia,serif';c.fillText('Saudi',w/2,h*.2);c.fillText('Cup',w/2,h*.31);c.font='700 30px "Saira Condensed",Arial,sans-serif';c.fillText('RIYADH',w/2,h*.85);

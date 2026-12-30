@@ -1,29 +1,25 @@
 /* ================= View 25: Nakayama ================= */
 // The long white stand under a deep roof: three floors of glass galleries over a wall of dark teal glass, and below them
 // blocks of green, red, orange and blue seats between concrete stair walls, the taller block with its curved balconies at the
-// end, a green hedge along the rail; at the post a green post and the hoop with its two blue paddles, a red board with the
-// day's race on it, flower beds and white rail banners; the dirt course inside the turf and the steeplechase course inside that.
+// end, a green hedge along the rail; at the post the blue frame with the red horse and jockey on top, the silver horseshoe
+// lettered NAKAYAMA, a red board with the day's race on it, red and yellow flower beds and green rail banners; the dirt course inside the turf and the steeplechase course inside that.
 function nkPost(g){
   const T=THREE,P=rail(POSTU),gm=LM('#3f7a5a','#0c1a12'),serif='Georgia,"Times New Roman",serif',race=(RV.r&&RV.r.nm)||'NAKAYAMA';
   const pg=new T.Group();pAt(pg,P,0,-1.6,0);faceOut(pg,P);g.add(pg);
   const add=(geo,m,x,y,z)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z||0);o.castShadow=true;pg.add(o);return o;};
-  add(new T.BoxGeometry(.5,3.6,.5),gm,0,1.8);add(new T.BoxGeometry(.9,1.4,.12),LM('#2f5a42'),0,1.4,.31);
-  // the hoop and its two blue paddles beside the post
-  add(new T.BoxGeometry(.16,2.6,.16),gm,3.4,1.3,-.4);const hoop=add(new T.TorusGeometry(1.45,.07,8,40),LM('#9aa4ac'),3.4,4,-.4);
-  const pt=texCanvas(64,128,(c,w,h)=>{c.fillStyle='#f4f6f8';c.beginPath();c.ellipse(w/2,h/2,w/2-1,h/2-1,0,0,7);c.fill();c.fillStyle='#3a7ad8';c.beginPath();c.ellipse(w/2,h/2,w/2-7,h/2-7,0,0,7);c.fill();});
-  for(const sx of [-1,1]){const p=add(new T.PlaneGeometry(.62,1.25),new T.MeshLambertMaterial({map:pt,transparent:true,side:T.DoubleSide}),3.4+sx*.52,3.75,-.36);p.rotation.z=-sx*.28;}
+  nakPostParts(g,P);   // the blue frame with the red horse, the silver horseshoe, the light towers (view3d30)
   // the red board with the day's race
   const rb=faceTex(256,512,(c,w,h)=>{c.fillStyle='#c8202f';c.fillRect(0,0,w,h);c.fillStyle='#ffffff';c.fillRect(8,8,w-16,h-16);c.fillStyle='#c8202f';c.fillRect(16,16,w-32,h-32);
     c.save();c.translate(w/2,h*.58);c.rotate(-.55);c.fillStyle='#f6f2e6';c.fillRect(-w,-20,w*2,40);c.fillStyle='#b8902a';c.font=`700 22px ${serif}`;c.textAlign='center';c.textBaseline='middle';c.fillText('NAKAYAMA',0,1);c.restore();
     c.fillStyle='#ffffff';c.textAlign='center';c.textBaseline='middle';c.font=`700 40px ${serif}`;const words=race.split(' ');let y=h*.14;for(const wd of words.slice(0,3)){c.fillText(wd,w/2,y,w*.82);y+=46;}});
-  const bg=new T.Group();pAt(bg,P,-2.6,-2.2,0);faceOut(bg,P);g.add(bg);const rm=LM('#c8202f'),board=new T.Mesh(new T.BoxGeometry(1.7,3.4,.2),[rm,rm,rm,rm,new T.MeshLambertMaterial({map:rb}),new T.MeshLambertMaterial({map:rb})]);board.position.y=2.4;board.castShadow=true;bg.add(board);
+  const bg=new T.Group();pAt(bg,P,-12.5,-2.6,0);faceOut(bg,P);g.add(bg);const rm=LM('#c8202f'),board=new T.Mesh(new T.BoxGeometry(1.7,3.4,.2),[rm,rm,rm,rm,new T.MeshLambertMaterial({map:rb}),new T.MeshLambertMaterial({map:rb})]);board.position.y=2.4;board.castShadow=true;bg.add(board);
   for(const sx of [-.6,.6]){const l=new T.Mesh(new T.BoxGeometry(.12,.8,.12),rm);l.position.set(sx,.4,0);bg.add(l);}
   // flower beds and hedges behind the rail, white banners on the rail, a green camera tower behind
-  const fl=new T.MeshLambertMaterial({map:flowerTex('#3a5a2a',['#d01c38','#e03a5a','#b8186a','#8a3ab8','#f0f0f0','#e86a9a'],41)});fl.map.wrapS=T.RepeatWrapping;fl.map.repeat.set(6,1);
+  const fl=new T.MeshLambertMaterial({map:flowerTex('#3a5a2a',['#d01c38','#f2c21a','#e8a018','#c81a2a','#f6d43a','#e86a1a'],41)});fl.map.wrapS=T.RepeatWrapping;fl.map.repeat.set(6,1);
   const hm=LM('#2f5a26');for(const du of [-26,-13,13,26,39]){const Q=rail(POSTU+du),f=new T.Mesh(new T.BoxGeometry(12,.5,1.6),fl);pAt(f,Q,0,-2.4,.25);faceAlong(f,Q);g.add(f);const h=new T.Mesh(new T.BoxGeometry(12,1.3,1.2),hm);pAt(h,Q,0,-4.6,.65);faceAlong(h,Q);g.add(h);}
-  const bt=faceTex(512,64,(c,w,h)=>{c.fillStyle='#ffffff';c.fillRect(0,0,w,h);c.fillStyle='#c8202f';c.fillRect(0,0,w,6);c.fillRect(0,h-6,w,6);c.textAlign='center';c.textBaseline='middle';c.font=`italic 700 34px ${serif}`;c.fillText('NAKAYAMA',w/2,h/2+2);});
+  const bt=faceTex(512,64,(c,w,h)=>{c.fillStyle='#2f8a5a';c.fillRect(0,0,w,h);c.fillStyle='#f4f4f0';c.fillRect(0,0,w,5);c.fillRect(0,h-5,w,5);c.textAlign='center';c.textBaseline='middle';c.font=`700 34px ${serif}`;c.fillText('NAKAYAMA',w/2,h/2+2);});
   const bm=new T.MeshBasicMaterial({map:bt});for(let du=-60;du<=80;du+=7){if(Math.abs(du)<2)continue;const Q=rail(POSTU+du),b=new T.Mesh(new T.PlaneGeometry(6.4,.6),bm);pAt(b,Q,0,-.12,.78);faceOut(b,Q);g.add(b);}
-  const tw=new T.Group();pAt(tw,P,-14,-12,0);faceOut(tw,P);g.add(tw);const tm=LM('#3f8a6a');for(const [x,z] of [[-1.2,-1.2],[1.2,-1.2],[-1.2,1.2],[1.2,1.2]]){const l=new T.Mesh(new T.BoxGeometry(.18,7,.18),tm);l.position.set(x,3.5,z);tw.add(l);}
+  const tw=new T.Group();pAt(tw,P,-20,-12,0);faceOut(tw,P);g.add(tw);const tm=LM('#3f8a6a');for(const [x,z] of [[-1.2,-1.2],[1.2,-1.2],[-1.2,1.2],[1.2,1.2]]){const l=new T.Mesh(new T.BoxGeometry(.18,7,.18),tm);l.position.set(x,3.5,z);tw.add(l);}
   for(let y=1.5;y<7;y+=1.8){const r=new T.Mesh(new T.BoxGeometry(2.6,.14,2.6),tm);r.position.y=y;tw.add(r);}const cb=new T.Mesh(new T.BoxGeometry(2.8,1.6,2.8),LM('#e8ece8'));cb.position.y=7.6;tw.add(cb);
   postOf(g,POSTS.Nakayama,TW+1.5,4.4,.85);venueScreen(g,-70,-58,'NAKAYAMA');return true;}
 function nkStand(g){
