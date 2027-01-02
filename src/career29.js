@@ -12,6 +12,7 @@ const BREEZE_AT=['Warwick Farm','Taupo','Wangaratta'];
 /* what a lot gets from its sale: NZ-bred yearlings wait in New Zealand; ready-to-run 2YOs come with a breeze-up time, and the market chases the clock */
 function lotExtras(sale,l){const h=l.h;
   if(sale.rg==='NZ'&&sale.type==='yearling'){if(!/\(NZ\)$/.test(h.name))h.name=`${h.name} (NZ)`;h.bredIn='NZ';h.loc='OS:NZ';}
+  if(sale.rg==='IRE'&&sale.type==='yearling')orbyLot(h);   // the Goffs Orby Sale (career43)
   if(sale.type==='rtr'&&h.breeze==null){h.breeze=+clamp(11.15-(h.talent-75)*.022-((h.es??.5)-.5)*.9+gauss()*.2,9.9,12.3).toFixed(2);h.breezeAt=pick(BREEZE_AT);
     const f=Math.exp((10.9-h.breeze)*.55);l.value=Math.round(l.value*f/1000)*1000;l.reserve=Math.round(l.value*.55/1000)*1000;}   // a fast breeze can flatter a horse, a slow one hide a good one
   return l;}

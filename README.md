@@ -41,6 +41,7 @@ Every push to `main` builds, checks and tests the game, then publishes `site/` t
 | `src/career40.js` | Stars abroad race in proper campaigns (six runs a year, two trips, trips that suit); bought stars leave the stars list; local names for horses trained abroad |
 | `src/career41.js` | Real circumference and straight for the last 26 Australian tracks (Mudgee, Dubbo, Tamworth, Goulburn, Bathurst, Taree, Muswellbrook, Echuca, Stawell, Rockhampton, Townsville, Mackay, Cairns, Gatton, Gawler, Port Lincoln, Mount Gambier, Strathalbyn, Naracoorte, Penola, Devonport; estimates for Bordertown, Longford, King Island, Geraldton, Albany) |
 | `src/career42.js` | Open courses: Epsom laid out line by line as the horseshoe it is (start on its own at the 1m4f, the kink at the 1m2f, Tattenham Corner, the hook of the pull-up), closed by an unseen link the 3D view doesn't draw (TGAP) |
+| `src/career43.js` | The Goffs Orby Sale (Irish-bred yearlings in euros, flown to Australia) and the Goffs London Sale (horses in training in pounds on the eve of Royal Ascot; a lot's Royal Ascot entry passes to you and it runs that week before flying home) |
 | `src/career37.js` | A tonne more horse names: bigger lists, compounds, place names, no repeats for race-field horses, bigger lists abroad |
 | `src/career36.js` | Legacy honours abroad and the world top 100 list |
 | `src/career35.js` | The rest of the world's top 100 Group 1s, new US, Japanese and German courses, Germany as a region, tours in Europe, America and Asia |

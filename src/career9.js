@@ -205,7 +205,7 @@ const importWeeks=rg=>{const R=CONFIG.regions[rg];return R.preQ+R.postQ+1;};
 /* one tried-horse lot; a star is a proven Group horse, well above the rest of the catalogue */
 function hitLot(sale,k,star){
     const sk=staffSkill('agent'),bred=sale.rg==='FR'?['FR','FR','FR','GB','IRE']:['GB','GB','IRE','IRE','FR','GER'];
-    const age=pick([3,3,3,4,4,5]),stam=clamp(.45+rnd()*.5),ab=star?Math.max(sale.ab[0]+16,104)+rnd()*8:clamp(sale.ab[0]+gauss()*sale.ab[1],58,112),sire=pick(G.sires);
+    const age=pick([3,3,3,4,4,5]),stam=sale.eve?clamp(.12+rnd()*.85):clamp(.45+rnd()*.5),ab=star?Math.max(sale.ab[0]+16,104)+rnd()*8:clamp(sale.ab[0]+gauss()*sale.ab[1],58,112),sire=pick(G.sires);
     const h=genHorse({sire,age,talent:1,loc:G.home,cond:60,status:'training'});
     h.talent=clamp(ab/ageCurve(age+(G.week-1)/52,h.peak),36,130);h.stam=stam;h.bestDist=Math.round((1000+stam*2000)/100)*100;
     const sfx=pick(bred);h.name=`${h.name} (${sfx})`;h.bredIn=sfx;h.trainer='sale';h.hit=sale.rg;
@@ -218,6 +218,7 @@ function hitLot(sale,k,star){
     h.known.tal=.45+sk*.3;h.known.stam=.55+sk*.25;h.known.es=.35+sk*.2;h.known.going=.35;h.known.dir=.15;h.known.sound=.35+sk*.35;
     h.vet=h.sound<.5?'Joint chips noted':h.sound<.6?'Minor wind issue':'Clean';
     let v=20000*Math.exp((ab-70)*.105)*(1+.45*Math.max(0,stam-.6))*(age===5?.75:age===4?.95:1)*sale.mult*Math.exp(gauss()*(star?.15:.3));
+    if(sale.eve)londonLot(h,sale,star);   // the Goffs London Sale: race-fit, most entered at Royal Ascot (career43)
     eyeLook(h);return {lot:k+1,h,value:Math.round(v/1000)*1000,reserve:Math.round(v*.55/1000)*1000,state:'open',sold:0,buyer:null};
 }
 const hitStars=sale=>sale.mult>=1.2||sale.lots>=25?2:1;
