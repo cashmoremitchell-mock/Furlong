@@ -44,10 +44,15 @@ Object.assign(VENUES,{
   'Keeneland':{c:1710,run:320,on:38,turns:OVAL},                 // a mile and a sixteenth of dirt
   'Baden-Baden':{c:2200,run:480,on:60,turns:[[1.3,0,1],[0,0,1.1]]}});   // Iffezheim: left-handed, a long straight
 /* ---- tours anywhere: Europe, America and Asia each make one, moving between countries in the same part of the world ---- */
-const TOUR_GROUPS={Europe:['UK','IRE','FR','GER'],America:['USA'],Asia:['JP','HK','UAE','KSA']},TOUR_ADJ={Europe:'European',America:'American',Asia:'Asian'};
+const TOUR_GROUPS={Europe:['UK','IRE','FR','GER'],America:['USA'],Asia:['JP','HK','UAE','KSA'],Oceania:['NZ']},TOUR_ADJ={Europe:'European',America:'American',Asia:'Asian',Oceania:'New Zealand'};
 const tourGroup=rg=>Object.keys(TOUR_GROUPS).find(k=>TOUR_GROUPS[k].includes(rg))||null;
-const tourName=h=>`${TOUR_ADJ[tourGroup(h.trip&&h.trip.rg)]||'Overseas'} tour`;
-function tourHop(a,b){if(a===b)return 0;if(tourGroup(a)==='Europe')return TOUR_HOP;return Math.round(Math.min(CONFIG.regions[a].flight,CONFIG.regions[b].flight)*.35/500)*500;}   // a float in Europe, a flight elsewhere
+const tourName=h=>{const t=h.trip;if(!t)return 'Overseas tour';const gs=new Set([...(t.done||[]),{rg:t.rg},...(t.legs||[])].map(x=>tourGroup(x.rg)).filter(Boolean));return gs.size>1?'World tour':`${TOUR_ADJ[[...gs][0]]||'Overseas'} tour`;};
+function tourHop(a,b){if(a===b)return 0;const A=CONFIG.regions[a],B=CONFIG.regions[b];   // a float in Europe, a short flight within Asia or America, a long-haul flight between continents
+  if(tourGroup(a)!==tourGroup(b))return Math.round((A.flight+B.flight)/2*.55/500)*500;
+  if(tourGroup(a)==='Europe')return TOUR_HOP;return Math.round(Math.min(A.flight,B.flight)*.35/500)*500;}
+const tourFar=(a,b)=>!!a&&!!b&&tourGroup(a)!==tourGroup(b);   // flying on to another continent
+const tourGapFor=(a,b)=>tourFar(a,b)?TOUR_GAP_FAR:TOUR_GAP;
+const tourTravel=(a,b)=>tourGroup(a)==='Europe'&&tourGroup(b)==='Europe'?'float':'flight';
 function top35Load(){let ch=false;   // older saves: Germany's riders and stables
   if(G.jockeys&&!G.jockeys['OS:GER']){G.jockeys['OS:GER']=Array.from({length:5},(_,k)=>({id:'jOS:GER'+k,name:personName(),skill:+clamp(.92-k*.05,.35,.95).toFixed(2),st:'OS:GER'}));ch=true;}
   if(G.rivals&&!G.rivals.some(x=>x.st==='OS:GER')){for(let i=0;i<5;i++)G.rivals.push({id:'rGER'+i,name:personName(),st:'OS:GER',str:clamp(.5+rnd()*.5),silks:randSilks()});ch=true;}

@@ -4,7 +4,7 @@ const WORLD_TOP100=new Set(["Pegasus World Cup", "Centenary Sprint Cup", "Stewar
 const osRace=nm=>CONFIG.overseas.find(o=>o.nm===nm);
 const osWins=()=>G.honours.filter(x=>osRace(x.nm));
 const osCountries=()=>[...new Set(osWins().map(x=>osRace(x.nm).rg))];
-const osGroupsWon=()=>[...new Set(osWins().map(x=>tourGroup(osRace(x.nm).rg)).filter(Boolean))];
+const osGroupsWon=()=>[...new Set(osWins().map(x=>tourGroup(osRace(x.nm).rg)).filter(g=>g&&g!=='Oceania'))];   // Europe, America and Asia (New Zealand tours don't count)
 const BIG4=['Prix de l\'Arc de Triomphe','Japan Cup','Dubai World Cup','Breeders’ Cup Classic'],US_TRIPLE=['Kentucky Derby','Preakness Stakes','Belmont Stakes'];
 const top100Won=()=>[...new Set(G.honours.filter(x=>WORLD_TOP100.has(x.nm)).map(x=>x.nm))].length;
 function tourDouble(){const by={};for(const x of osWins())(by[x.s+'|'+x.h+'|'+tourGroup(osRace(x.nm).rg)]=(by[x.s+'|'+x.h+'|'+tourGroup(osRace(x.nm).rg)]||0)+1);return Object.values(by).some(n=>n>=2);}   // two Group 1s abroad for one horse in one part of the world in a season: a tour that came off
