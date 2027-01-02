@@ -12,7 +12,7 @@ function hShoe(o){   // an upright horseshoe, open at the bottom, its legs to th
 function ringArch(o){   // a full ring standing on edge, its bottom sunk into the ground
   const T=THREE,R=o.R||5,t=o.t||1.2,sh=new T.Shape();sh.absarc(0,0,R,0,Math.PI*2,false);const h=new T.Path();h.absarc(0,0,R-t,0,Math.PI*2,true);sh.holes.push(h);
   const d=o.d||.6,geo=new T.ExtrudeGeometry(sh,{depth:d,bevelEnabled:false,curveSegments:48});geo.translate(0,o.y??R-.6,-d/2);const m=new T.Mesh(geo,LM(o.col||'#151515'));m.castShadow=true;return m;}
-function arcText(par,text,o){   // letters round an arc, reading left to right over the top: r radius, yc centre height, from/to angles
+function arcText30(par,text,o){   // letters round an arc, reading left to right over the top: r radius, yc centre height, from/to angles
   const T=THREE,n=text.length,a0=o.from??2.6,a1=o.to??.54;
   for(let i=0;i<n;i++){const ch=text[i];if(ch===' ')continue;const a=n>1?a0+(a1-a0)*i/(n-1):Math.PI/2;
     const tx=texCanvas(64,64,(c,w,h)=>{c.clearRect(0,0,w,h);c.fillStyle=o.col;c.font=`700 56px ${o.font||'"Saira Condensed","Arial Narrow",Arial,sans-serif'}`;c.textAlign='center';c.textBaseline='middle';c.fillText(ch,w/2,h/2+3);});
@@ -33,7 +33,7 @@ function flagTex(kind){return texCanvas(96,64,(c,w,h)=>{
   else{c.fillStyle=kind;c.fillRect(0,0,w,h);}});}
 function flagPole(g,Q,off,h,kind,along){const T=THREE,p=new T.Mesh(new T.CylinderGeometry(.08,.1,h,6),LM('#e8e8e4'));pAt(p,Q,along||0,off,h/2);g.add(p);
   const f=new T.Mesh(new T.PlaneGeometry(2.4,1.6),new T.MeshLambertMaterial({map:flagTex(kind),side:T.DoubleSide}));pAt(f,Q,(along||0)+1.25,off,h-1);faceOut(f,Q);g.add(f);}
-function boardTex(w,h,bg,fg,lines,font){return faceTex(w,h,(c,W,H)=>{c.fillStyle=bg;c.fillRect(0,0,W,H);c.fillStyle=fg;c.textAlign='center';c.textBaseline='middle';const n=lines.length;
+function boardTex30(w,h,bg,fg,lines,font){return faceTex(w,h,(c,W,H)=>{c.fillStyle=bg;c.fillRect(0,0,W,H);c.fillStyle=fg;c.textAlign='center';c.textBaseline='middle';const n=lines.length;
   lines.forEach((ln,i)=>{c.font=`700 ${Math.round(H/(n+.8)*(ln.small?.55:.8))}px ${font||'"Saira Condensed","Arial Narrow",Arial,sans-serif'}`;c.fillText(ln.t||ln,W/2,H*(i+.5+.4/n)/(n+.4),W*.9);});});}
 
 /* ---- Nakayama: the silver horseshoe lettered NAKAYAMA, the blue frame with the red horse and jockey on top ---- */
@@ -58,7 +58,7 @@ function nakPostParts(g,P){
   // the silver horseshoe beside it, NAKAYAMA in red round the top
   const sg=new T.Group();pAt(sg,P,-6.4,-3.4,0);faceOut(sg,P);g.add(sg);
   sg.add(hShoe({R:3.3,t:.95,y:3.6,d:.45,col:'#9ea4aa',metal:.4,rough:.35}));const inner=hShoe({R:3.15,t:.65,y:3.6,d:.2,col:'#dde0e2',metal:.3,rough:.3});inner.position.z=.28;sg.add(inner);
-  arcText(sg,'NAKAYAMA',{r:2.82,yc:3.6,z:.42,size:.62,col:'#d0202c',from:2.75,to:.39});
+  arcText30(sg,'NAKAYAMA',{r:2.82,yc:3.6,z:.42,size:.62,col:'#d0202c',from:2.75,to:.39});
   // floodlight towers behind
   for(const al of [-30,12]){const tw=latTower('#a8acb0',20,1.4);pAt(tw,P,al,-16,0);faceOut(tw,P);g.add(tw);const hd=new T.Mesh(new T.BoxGeometry(3.4,1.6,.8),LM('#dfe4e8','#3a3a3a'));pAt(hd,P,al,-16,21.6);faceOut(hd,P);g.add(hd);}}
 
@@ -137,11 +137,11 @@ VENUE3D['King Abdulaziz'].post=kaPost;VENUE3D['King Abdulaziz (Turf)'].post=kaPo
 /* ---- Trentham: a big black ring standing over the line, the white square post inside it, white boards, a hedge, the screen ---- */
 KIT_POST.ring=(g,pg,p,S,P)=>{
   const T=THREE;const rg=new T.Group();pAt(rg,P,0,-3.6,0);faceOut(rg,P);g.add(rg);rg.add(ringArch({R:5.4,t:1.25,d:.7,col:'#141414',y:4.7}));
-  arcText(rg,p.ringText||'TRENTHAM · WELLINGTON RACING CLUB',{r:4.78,yc:4.7,z:.38,size:.72,col:'#ffffff',from:3.5,to:-.36});
-  for(const x of [-2.6,2.6]){const b=new T.Mesh(new T.BoxGeometry(2.6,2.2,.2),[LM('#f4f4f0'),LM('#f4f4f0'),LM('#f4f4f0'),LM('#f4f4f0'),new T.MeshBasicMaterial({map:boardTex(256,216,'#f4f4f0','#1a1a1a',['TRENTHAM'])}),LM('#f4f4f0')]);b.position.set(x,3.6,-.5);rg.add(b);}
+  arcText30(rg,p.ringText||'TRENTHAM · WELLINGTON RACING CLUB',{r:4.78,yc:4.7,z:.38,size:.72,col:'#ffffff',from:3.5,to:-.36});
+  for(const x of [-2.6,2.6]){const b=new T.Mesh(new T.BoxGeometry(2.6,2.2,.2),[LM('#f4f4f0'),LM('#f4f4f0'),LM('#f4f4f0'),LM('#f4f4f0'),new T.MeshBasicMaterial({map:boardTex30(256,216,'#f4f4f0','#1a1a1a',['TRENTHAM'])}),LM('#f4f4f0')]);b.position.set(x,3.6,-.5);rg.add(b);}
   const add=(geo,m,x,y,z)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=true;pg.add(o);return o;};
   add(new T.BoxGeometry(.9,5.6,.9),LM('#f6f6f2','#202020'),0,2.8,0);add(new T.BoxGeometry(.5,.4,.3),LM('#5a3a8a'),0,5.4,.5);
-  const lb=new T.Group();pAt(lb,P,-6,-2.6,0);faceOut(lb,P);g.add(lb);const lbm=new T.Mesh(new T.BoxGeometry(3,1.5,.2),[LM('#141414'),LM('#141414'),LM('#141414'),LM('#141414'),new T.MeshBasicMaterial({map:boardTex(256,128,'#141414','#ffffff',['WELLINGTON',{t:'RACING CLUB',small:1}])}),LM('#141414')]);lbm.position.y=1.1;lb.add(lbm);
+  const lb=new T.Group();pAt(lb,P,-6,-2.6,0);faceOut(lb,P);g.add(lb);const lbm=new T.Mesh(new T.BoxGeometry(3,1.5,.2),[LM('#141414'),LM('#141414'),LM('#141414'),LM('#141414'),new T.MeshBasicMaterial({map:boardTex30(256,128,'#141414','#ffffff',['WELLINGTON',{t:'RACING CLUB',small:1}])}),LM('#141414')]);lbm.position.y=1.1;lb.add(lbm);
   const hm=LM('#3f6a32');for(const du of [-36,-24,-12,12,24,36]){const Q=rail(POSTU+du),h=new T.Mesh(new T.BoxGeometry(11.6,1.2,1.4),hm);pAt(h,Q,0,-2.2,.6);faceAlong(h,Q);g.add(h);}};
 
 /* ---- Riccarton Park: the green framed board on the inside: club name along the top, two panels, the diamond with EST 1854,
@@ -150,14 +150,14 @@ KIT_POST.ccframe=(g,pg,p,S,P)=>{
   const T=THREE,gr=LM('#1f5a3a'),wh=LM('#f4f4f0'),fg=new T.Group();pAt(fg,P,0,-3.2,0);faceOut(fg,P);g.add(fg);
   const bx=(w,h,d,x,y,z,m)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;fg.add(o);return o;};
   for(const sx of [-1,1]){bx(.6,4.4,.6,sx*8.2,2.2,0,gr);const c=new T.Mesh(new T.ConeGeometry(.5,.6,4),gr);c.position.set(sx*8.2,4.7,0);c.rotation.y=Math.PI/4;fg.add(c);}
-  const top=new T.Mesh(new T.BoxGeometry(16.6,1.2,.35),[gr,gr,gr,gr,new T.MeshBasicMaterial({map:boardTex(1024,80,'#f4f4f0','#1f5a3a',['RICCARTON PARK',{t:'CANTERBURY JOCKEY CLUB',small:1}])}),gr]);top.position.set(0,4.3,0);fg.add(top);
-  const pnl=(x,bg,fgc,txt)=>{const m=new T.Mesh(new T.BoxGeometry(7.6,1.9,.25),[gr,gr,gr,gr,new T.MeshBasicMaterial({map:boardTex(512,128,bg,fgc,[txt])}),gr]);m.position.set(x,2.65,0);fg.add(m);};
+  const top=new T.Mesh(new T.BoxGeometry(16.6,1.2,.35),[gr,gr,gr,gr,new T.MeshBasicMaterial({map:boardTex30(1024,80,'#f4f4f0','#1f5a3a',['RICCARTON PARK',{t:'CANTERBURY JOCKEY CLUB',small:1}])}),gr]);top.position.set(0,4.3,0);fg.add(top);
+  const pnl=(x,bg,fgc,txt)=>{const m=new T.Mesh(new T.BoxGeometry(7.6,1.9,.25),[gr,gr,gr,gr,new T.MeshBasicMaterial({map:boardTex30(512,128,bg,fgc,[txt])}),gr]);m.position.set(x,2.65,0);fg.add(m);};
   pnl(-4.1,'#26306a','#ffffff','RICCARTON PARK');pnl(4.1,'#f4f4f0','#8a1f2a','CANTERBURY JOCKEY CLUB');
   bx(16,.22,.22,0,.9,.2,LM('#9aa0a6'));bx(.9,1.6,.9,0,.8,0,gr);
   // the tall centre post behind, its pointed top lettered with the track's name, the mirror in it
   bx(.7,7.6,.5,-1.05,3.8,-.6,gr);bx(.7,7.6,.5,1.05,3.8,-.6,gr);bx(1.6,3.2,.15,0,5.6,-.6,LM('#2a3a44','#0a1418'));
   const gs=new T.Shape();gs.moveTo(-1.4,0);gs.lineTo(1.4,0);gs.lineTo(1.4,.9);gs.lineTo(0,2);gs.lineTo(-1.4,.9);gs.closePath();const gm=new T.Mesh(new T.ShapeGeometry(gs),new T.MeshLambertMaterial({color:'#1f5a3a',side:T.DoubleSide}));gm.position.set(0,7.6,-.6);fg.add(gm);
-  const nm=new T.Mesh(new T.PlaneGeometry(2.4,.5),new T.MeshBasicMaterial({map:boardTex(256,52,'#1f5a3a','#ffffff',['RICCARTON PARK'])}));nm.position.set(0,8.1,-.5);fg.add(nm);
+  const nm=new T.Mesh(new T.PlaneGeometry(2.4,.5),new T.MeshBasicMaterial({map:boardTex30(256,52,'#1f5a3a','#ffffff',['RICCARTON PARK'])}));nm.position.set(0,8.1,-.5);fg.add(nm);
   // the diamond in front: white with a green edge, EST 1854
   const dm=new T.Mesh(new T.PlaneGeometry(2.6,2.6),new T.MeshBasicMaterial({map:texCanvas(128,128,(c,w,h)=>{c.clearRect(0,0,w,h);c.translate(w/2,h/2);c.rotate(Math.PI/4);c.fillStyle='#1f5a3a';c.fillRect(-44,-44,88,88);c.fillStyle='#f4f4f0';c.fillRect(-38,-38,76,76);c.rotate(-Math.PI/4);c.fillStyle='#1f5a3a';c.font='700 20px "Saira Condensed",Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('EST',0,-10);c.fillText('1854',0,12);}),transparent:true,side:T.DoubleSide}));dm.position.set(0,4.7,.3);fg.add(dm);};
 
@@ -165,10 +165,10 @@ KIT_POST.ccframe=(g,pg,p,S,P)=>{
 KIT_WX.gstote=(g,e)=>{
   const T=THREE,Q=rail(POSTU+(e.at||10)),dg=new T.Group();pAt(dg,Q,0,-(e.in||40),0);faceOut(dg,Q);g.add(dg);const cream=LM('#e8dcc0','#2a2618'),bx=(w,h,d,x,y,z,m)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;dg.add(o);return o;};
   bx(46,6,4,0,3,-2,cream);bx(30,13,4,0,6.5,-2.2,cream);bx(22,2.4,4.2,0,14.2,-2.2,cream);bx(14,1.6,4.2,0,16.2,-2.2,cream);
-  const nm=new T.Mesh(new T.PlaneGeometry(18,1.8),new T.MeshBasicMaterial({map:boardTex(512,52,'#e8dcc0','#2a2a28',['GULFSTREAM PARK'],'Georgia,"Times New Roman",serif')}));nm.position.set(0,14.2,.02);dg.add(nm);
+  const nm=new T.Mesh(new T.PlaneGeometry(18,1.8),new T.MeshBasicMaterial({map:boardTex30(512,52,'#e8dcc0','#2a2a28',['GULFSTREAM PARK'],'Georgia,"Times New Roman",serif')}));nm.position.set(0,14.2,.02);dg.add(nm);
   const scr=texCanvas(256,140,(c,w,h)=>{c.fillStyle='#4f8a3a';c.fillRect(0,0,w,h);c.fillStyle='#86a8c4';c.fillRect(0,0,w,h*.2);c.fillStyle='#3a2a1a';for(let i=0;i<5;i++){c.beginPath();c.ellipse(50+i*36,h*.6,14,7,0,0,7);c.fill();}});
   const s=new T.Mesh(new T.PlaneGeometry(18,9.6),new T.MeshBasicMaterial({map:scr}));s.position.set(0,7.6,.02);dg.add(s);
-  for(const x of [-18,18]){const b=new T.Mesh(new T.PlaneGeometry(7,3.6),new T.MeshBasicMaterial({map:boardTex(256,132,'#f4f4f0','#1c2a4e',['GULFSTREAM',{t:'PARK',small:1}])}));b.position.set(x,4.4,.02);dg.add(b);}
+  for(const x of [-18,18]){const b=new T.Mesh(new T.PlaneGeometry(7,3.6),new T.MeshBasicMaterial({map:boardTex30(256,132,'#f4f4f0','#1c2a4e',['GULFSTREAM',{t:'PARK',small:1}])}));b.position.set(x,4.4,.02);dg.add(b);}
   const tt=texCanvas(512,48,(c,w,h)=>{c.fillStyle='#1f3a2a';c.fillRect(0,0,w,h);c.fillStyle='#e8f0e8';for(let x=10;x<w-10;x+=20)for(let y=8;y<h-10;y+=14)if((x+y)%3)c.fillRect(x,y,11,7);});
   const t=new T.Mesh(new T.PlaneGeometry(30,2.2),new T.MeshBasicMaterial({map:tt}));t.position.set(0,1.3,.04);dg.add(t);
   for(const [x,k,h] of [[-6,'us',10],[-2,'#f4f4f0',8],[2,'#3a2a6a',8],[6,'fl',10]]){const p=new T.Mesh(new T.CylinderGeometry(.08,.1,h,6),LM('#e8e8e4'));p.position.set(x,17+h/2,-2.2);dg.add(p);const f=new T.Mesh(new T.PlaneGeometry(2.6,1.7),new T.MeshLambertMaterial({map:flagTex(k),side:T.DoubleSide}));f.position.set(x+1.35,17+h-1,-2.2);dg.add(f);}};
@@ -189,7 +189,7 @@ KIT_EX.colonnade=(st,F,X,K,e,C)=>{const T=THREE,{box}=K,w=e.w,h=e.h||4,z0=e.z0,z
 /* ---- Chantilly: the dark green horseshoe arch on the inside with the slim white pole in it ---- */
 KIT_POST.fgarch=(g,pg,p,S,P)=>{
   const T=THREE,ag=new T.Group();pAt(ag,P,0,-3,0);faceOut(ag,P);g.add(ag);ag.add(hShoe({R:2.8,t:.62,y:3.1,d:.45,col:'#1f4a3a'}));
-  arcText(ag,p.text||'CHANTILLY',{r:2.49,yc:3.1,z:.26,size:.5,col:'#ffffff',from:2.45,to:.69});
+  arcText30(ag,p.text||'CHANTILLY',{r:2.49,yc:3.1,z:.26,size:.5,col:'#ffffff',from:2.45,to:.69});
   const add=(geo,m,x,y,z)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=true;pg.add(o);return o;};
   add(new T.CylinderGeometry(.07,.09,5.4,8),LM('#f6f6f2'),0,2.7,0);add(new T.BoxGeometry(.6,1.1,.5),LM('#2f5a46'),0,.55,-.5);
   const hm=LM('#3f5a32');for(const du of [-36,-24,-12,0,12,24,36]){const Q=rail(POSTU+du),h=new T.Mesh(new T.BoxGeometry(11.6,1.8,1.6),hm);pAt(h,Q,0,-9,.9);faceAlong(h,Q);g.add(h);}};
@@ -198,7 +198,7 @@ KIT_POST.sctall=(g,pg,p,S,P)=>{
   const T=THREE,add=(geo,m,x,y,z)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=true;pg.add(o);return o;};
   add(new T.BoxGeometry(.9,1.8,.9),LM('#1f5a4a'),0,.9,0);add(new T.CylinderGeometry(.06,.09,7.4,8),LM('#f6f6f2'),0,5.5,0);
   const sg=new T.Group();pAt(sg,P,-8,-5.4,0);faceOut(sg,P);g.add(sg);const sb=new T.Mesh(new T.BoxGeometry(11,4.6,.4),LM('#1a1d20','#050608'));sb.position.y=4.2;sg.add(sb);for(const x of [-3.6,3.6]){const l=new T.Mesh(new T.BoxGeometry(.3,2,.3),LM('#2a2e32'));l.position.set(x,1,0);sg.add(l);}
-  const tg=new T.Group();pAt(tg,P,10,-4.6,0);faceOut(tg,P);g.add(tg);const tl=LM('#1f6a6a'),tb=new T.Mesh(new T.BoxGeometry(14,2.4,.25),[tl,tl,tl,tl,new T.MeshBasicMaterial({map:boardTex(1024,176,'#1f6a6a','#ffffff',['SAINT-CLOUD'])}),tl]);tb.position.y=2.2;tg.add(tb);for(const x of [-5,5]){const l=new T.Mesh(new T.BoxGeometry(.2,1.2,.2),tl);l.position.set(x,.6,0);tg.add(l);}};
+  const tg=new T.Group();pAt(tg,P,10,-4.6,0);faceOut(tg,P);g.add(tg);const tl=LM('#1f6a6a'),tb=new T.Mesh(new T.BoxGeometry(14,2.4,.25),[tl,tl,tl,tl,new T.MeshBasicMaterial({map:boardTex30(1024,176,'#1f6a6a','#ffffff',['SAINT-CLOUD'])}),tl]);tb.position.y=2.2;tg.add(tb);for(const x of [-5,5]){const l=new T.Mesh(new T.BoxGeometry(.2,1.2,.2),tl);l.position.set(x,.6,0);tg.add(l);}};
 KIT_WX.hillhouse=(g,e,c)=>{   // a white pavilion with brown roofs and a glazed lantern, up on a wooded slope
   const T=THREE,[x,z]=au28At(c,e,200),G0=new T.Group();G0.position.set(x,e.y||24,z);G0.rotation.y=c.ang;g.add(G0);const w=LM('#f2efe6','#202020'),r=LM('#7a4a34'),gl=LM('#3a4a54','#0a1014');
   const hill=new T.Mesh(new T.SphereGeometry(1,20,10,0,Math.PI*2,0,Math.PI/2),LM('#5a6a34'));hill.scale.set(160,e.y||24,90);hill.position.set(0,-(e.y||24),0);G0.add(hill);
@@ -206,7 +206,7 @@ KIT_WX.hillhouse=(g,e,c)=>{   // a white pavilion with brown roofs and a glazed 
   bx(30,6,16,0,3,0,w);const rf=pyramid(17,5,r);rf.scale.set(1.9,1,1);rf.position.set(0,8.5,0);G0.add(rf);bx(10,6,10,0,11,0,w);for(let i=0;i<3;i++)bx(2.2,3,.2,-3+i*3,11,5.1,gl);const lr=pyramid(7.6,4,r);lr.position.set(0,16,0);G0.add(lr);};
 
 /* ---- shared: a board on two legs, facing the stands ---- */
-function standBoard(g,P,along,across,w,h,bg,fg,lines,y,font){const T=THREE,b=new T.Group();pAt(b,P,along,across,0);faceOut(b,P);g.add(b);const bm=LM(bg),fm=new T.MeshBasicMaterial({map:boardTex(512,Math.max(32,Math.round(512*h/w)),bg,fg,lines,font)}),m=new T.Mesh(new T.BoxGeometry(w,h,.25),[bm,bm,bm,bm,fm,fm]);m.position.y=(y||1)+h/2;m.castShadow=true;b.add(m);
+function standBoard(g,P,along,across,w,h,bg,fg,lines,y,font){const T=THREE,b=new T.Group();pAt(b,P,along,across,0);faceOut(b,P);g.add(b);const bm=LM(bg),fm=new T.MeshBasicMaterial({map:boardTex30(512,Math.max(32,Math.round(512*h/w)),bg,fg,lines,font)}),m=new T.Mesh(new T.BoxGeometry(w,h,.25),[bm,bm,bm,bm,fm,fm]);m.position.y=(y||1)+h/2;m.castShadow=true;b.add(m);
   for(const sx of [-1,1]){const l=new T.Mesh(new T.BoxGeometry(.16,y||1,.16),bm);l.position.set(sx*w*.38,(y||1)/2,0);b.add(l);}return b;}
 function legBetween(par,a,b,r,m){const T=THREE,d=new T.Vector3().subVectors(b,a),L=d.length(),c=new T.Mesh(new T.CylinderGeometry(r,r,L,6),m);c.position.copy(a).addScaledVector(d,.5);c.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());par.add(c);return c;}
 function auFlagTex(){return texCanvas(96,48,(c,w,h)=>{c.fillStyle='#00247d';c.fillRect(0,0,w,h);const cw=w/2,ch=h/2;c.strokeStyle='#ffffff';c.lineWidth=5;c.beginPath();c.moveTo(0,0);c.lineTo(cw,ch);c.moveTo(cw,0);c.lineTo(0,ch);c.stroke();c.strokeStyle='#cf142b';c.lineWidth=2;c.stroke();
@@ -240,17 +240,17 @@ KIT_POST.epsomarch=(g,pg,p,S,P)=>{
   const race=(RV&&RV.r&&RV.r.tr==='Epsom'&&RV.r.nm)?RV.r.nm.toUpperCase():'EPSOM DOWNS',ag=new T.Group();pAt(ag,P,-6,-3,0);faceOut(ag,P);g.add(ag);
   const bx=(w,h,d,x,y,z,m)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;ag.add(o);return o;};
   const fl=new T.MeshLambertMaterial({map:flowerTex('#3a5a2a',['#f06a9a','#e83a6a','#f6a8c8','#ffffff'],23)});
-  for(const sx of [-1,1]){bx(2.1,5.9,.5,sx*3.3,2.95,-.1,gd);const pm=new T.Mesh(new T.BoxGeometry(1.8,5.6,.6),[nv,nv,nv,nv,new T.MeshBasicMaterial({map:boardTex(128,400,'#1c2a5a','#d8b45a',['THE','EPSOM','DOWNS'],serif)}),nv]);pm.position.set(sx*3.3,2.95,0);ag.add(pm);
+  for(const sx of [-1,1]){bx(2.1,5.9,.5,sx*3.3,2.95,-.1,gd);const pm=new T.Mesh(new T.BoxGeometry(1.8,5.6,.6),[nv,nv,nv,nv,new T.MeshBasicMaterial({map:boardTex30(128,400,'#1c2a5a','#d8b45a',['THE','EPSOM','DOWNS'],serif)}),nv]);pm.position.set(sx*3.3,2.95,0);ag.add(pm);
     for(const y of [1.4,4.1])bx(1.9,.5,.7,sx*3.3,y,.6,fl);}
   const hs=new T.Shape();hs.moveTo(-4.4,4.6);hs.lineTo(4.4,4.6);hs.lineTo(4.4,6.2);hs.quadraticCurveTo(0,8.4,-4.4,6.2);hs.closePath();
   const hg=new T.ExtrudeGeometry(hs,{depth:.5,bevelEnabled:false});hg.translate(0,0,-.25);ag.add(new T.Mesh(hg,nv));const gg=new T.ExtrudeGeometry(hs,{depth:.3,bevelEnabled:false});const gm=new T.Mesh(gg,gd);gm.scale.set(1.05,1.03,1);gm.position.set(0,-.12,-.42);ag.add(gm);
-  const ht=new T.Mesh(new T.PlaneGeometry(7,1.6),new T.MeshBasicMaterial({map:boardTex(512,116,'#1c2a5a','#d8b45a',[race],serif)}));ht.position.set(0,5.7,.27);ag.add(ht);
+  const ht=new T.Mesh(new T.PlaneGeometry(7,1.6),new T.MeshBasicMaterial({map:boardTex30(512,116,'#1c2a5a','#d8b45a',[race],serif)}));ht.position.set(0,5.7,.27);ag.add(ht);
   const pg2=new T.Mesh(new T.PlaneGeometry(2.8,2.2),new T.MeshStandardMaterial({map:redHorseTex('#d0a84a',true,true),transparent:true,alphaTest:.3,side:T.DoubleSide,metalness:.3,roughness:.4}));pg2.position.set(0,8.6,0);ag.add(pg2);};
 
 /* ---- Newbury: the blue arch over the post, NEWBURY round it, two small white frames ---- */
 KIT_POST.newbury=(g,pg,p,S,P)=>{
   const T=THREE,ag=new T.Group();pAt(ag,P,0,-2.8,0);faceOut(ag,P);g.add(ag);ag.add(hShoe({R:3.3,t:.95,a:0,y:3,d:.4,col:'#1f4aa8'}));
-  arcText(ag,'NEWBURY · NEWBURY',{r:2.82,yc:3,z:.23,size:.62,col:'#ffffff',from:3.0,to:.14});
+  arcText30(ag,'NEWBURY · NEWBURY',{r:2.82,yc:3,z:.23,size:.62,col:'#ffffff',from:3.0,to:.14});
   const wm=LM('#f6f6f2'),add=(geo,x,y,z,par)=>{const o=new T.Mesh(geo,wm);o.position.set(x,y,z);(par||pg).add(o);};add(new T.BoxGeometry(.12,5.4,.12),0,2.7,0);
   for(const sx of [-1,1]){add(new T.BoxGeometry(.08,1.4,.08),sx*1.2,.7,.4,ag);add(new T.BoxGeometry(.08,1.4,.08),sx*2.6,.7,.4,ag);add(new T.BoxGeometry(1.5,.08,.08),sx*1.9,1.4,.4,ag);add(new T.BoxGeometry(1.5,.08,.08),sx*1.9,.8,.4,ag);}};
 
@@ -268,7 +268,7 @@ KIT_POST.canberra=(g,pg,p,S,P)=>{
   const cg=new T.Group();pAt(cg,P,p.colAt??14,-(p.colIn??14),0);faceOut(cg,P);g.add(cg);const wh=LM('#f2f2ee','#2a2a28'),dk=LM('#5a6a64','#0a1210');
   const bx=(w,h,d,x,y,z,m)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;cg.add(o);return o;};
   bx(46,8,5,-2,4,-3.4,dk);bx(48,1.2,9,-2,8.6,-1,wh);for(let x=-24;x<=20;x+=3.4)bx(1.3,8,1.3,x,4,1.6,wh);
-  const sg=bx(9,9.4,7,25,4.7,-.4,wh);const nm=new T.Mesh(new T.PlaneGeometry(7,1.1),new T.MeshBasicMaterial({map:boardTex(256,40,'#f2f2ee','#2a2a2a',['CANBERRA'])}));nm.position.set(25,7.9,3.12);cg.add(nm);bx(3,9.4,7,31,4.7,-.4,LM('#7ac84a'));
+  const sg=bx(9,9.4,7,25,4.7,-.4,wh);const nm=new T.Mesh(new T.PlaneGeometry(7,1.1),new T.MeshBasicMaterial({map:boardTex30(256,40,'#f2f2ee','#2a2a2a',['CANBERRA'])}));nm.position.set(25,7.9,3.12);cg.add(nm);bx(3,9.4,7,31,4.7,-.4,LM('#7ac84a'));
   const st=LM('#c8ccd0'),top=new T.Vector3(-10,30,-1);for(const [x,z] of [[-18,-4],[-2,-4],[-18,3],[-2,3]])legBetween(cg,new T.Vector3(x,9.2,z),top,.22,st);
   bx(.16,8,.16,-10,34,-1,st);const fl=new T.Mesh(new T.PlaneGeometry(3.6,1.8),new T.MeshLambertMaterial({map:auFlagTex(),side:T.DoubleSide}));fl.position.set(-8.1,36.8,-1);cg.add(fl);};
 
@@ -297,7 +297,7 @@ KIT_POST.shoe=(g,pg,p,S,P)=>{
   add(new T.BoxGeometry(.9,4.8,.9),LM('#f4f4f0','#1a1a1a'),0,2.4);add(new T.BoxGeometry(.5,1.4,.08),LM('#2a3238'),0,3.6,.47);add(new T.BoxGeometry(1.1,.3,1.1),LM('#e0e0dc'),0,4.95);
   const sg=new T.Group();pAt(sg,P,0,-3.2,0);faceOut(sg,P);g.add(sg);const a=.5,R=3.3,t=1.15,yc=R*Math.sin(a)+.35,sh=hShoe({R,t,a,y:yc,d:.4,col});sh.position.y=2.8;sg.add(sh);
   for(const sx of [-1,1]){const l=new T.Mesh(new T.BoxGeometry(.24,2.9,.24),LM('#2a3238'));l.position.set(sx*(R-t/2)*Math.cos(a),1.45,-.3);sg.add(l);}
-  arcText(sg,(p.text||S.short||TNAME).toUpperCase(),{r:R-t/2,yc:2.8+yc,z:.22,size:.72,col:fg,from:Math.PI+a-.32,to:-a+.32});};
+  arcText30(sg,(p.text||S.short||TNAME).toUpperCase(),{r:R-t/2,yc:2.8+yc,z:.22,size:.72,col:fg,from:Math.PI+a-.32,to:-a+.32});};
 /* ---- NSW country (Goulburn's style): the striped cream A-frame with the framed mirror box at its peak, long boards with the name
         in gold, cream pillars with caps, pink flowers along the rail ---- */
 function shapeFace(sh,W,H,x0,tex){const T=THREE,fg=new T.ShapeGeometry(sh),uv=fg.attributes.uv,ps=fg.attributes.position;for(let i=0;i<uv.count;i++)uv.setXY(i,(ps.getX(i)-x0)/W,ps.getY(i)/H);return new T.Mesh(fg,new T.MeshBasicMaterial({map:tex,side:T.DoubleSide}));}
@@ -308,7 +308,7 @@ KIT_POST.nswc=(g,pg,p,S,P)=>{
   const bx=(par,w,h,d,x,y,z,m)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;par.add(o);return o;};
   bx(ag,2.2,5.4,.6,0,5.3,.2,LM(col));bx(ag,1.5,4.2,.1,0,5.3,.55,LM('#c8d4dc','#1a2228'));
   const cream=LM('#e8dcb8','#2a2618'),cap=LM(col),gold='#e0bc5a';
-  for(const sx of [-1,1]){const b=new T.Group();pAt(b,P,sx*8.3,-3,0);faceOut(b,P);g.add(b);const bm=LM(col),fm=new T.MeshBasicMaterial({map:boardTex(1024,104,col,gold,[name],serif)}),m=new T.Mesh(new T.BoxGeometry(12.4,1.3,.3),[bm,bm,bm,bm,fm,fm]);m.position.y=1.1;b.add(m);
+  for(const sx of [-1,1]){const b=new T.Group();pAt(b,P,sx*8.3,-3,0);faceOut(b,P);g.add(b);const bm=LM(col),fm=new T.MeshBasicMaterial({map:boardTex30(1024,104,col,gold,[name],serif)}),m=new T.Mesh(new T.BoxGeometry(12.4,1.3,.3),[bm,bm,bm,bm,fm,fm]);m.position.y=1.1;b.add(m);
     for(const x of [-6.6,6.6]){bx(b,.9,2.4,.9,x,1.2,0,cream);bx(b,1.1,.3,1.1,x,2.55,0,cap);}}
   const fl=new T.MeshLambertMaterial({map:flowerTex('#3a5a2a',['#e8508a','#f07aa8','#d83a7a','#ffffff'],29)});fl.map.wrapS=T.RepeatWrapping;fl.map.repeat.set(4,1);
   for(const du of [-15,-5,5,15]){const Q=rail(POSTU+du),f=new T.Mesh(new T.BoxGeometry(9.6,.45,1.1),fl);pAt(f,Q,0,-2.1,.22);faceAlong(f,Q);g.add(f);}
@@ -323,7 +323,7 @@ KIT_POST.sa=(g,pg,p,S,P)=>{
   const f=shapeFace(sh,14.8,2.7,-7.4,tx);f.position.set(0,.9,.0);bg.add(f);for(const x of [-5,5]){const l=new T.Mesh(new T.BoxGeometry(.2,.9,.2),LM(col));l.position.set(x,.45,-.2);bg.add(l);}
   const pl=new T.Mesh(new T.BoxGeometry(.38,6.2,.38),LM('#b8bcc0'));pl.position.set(0,3.1,.3);pl.castShadow=true;bg.add(pl);
   const hs=hShoe({R:.95,t:.3,a:.35,y:.9,d:.12,col:'#1f2a7a'});hs.position.set(0,6.1,.3);bg.add(hs);const wr=hShoe({R:1.02,t:.07,a:.35,y:.9,d:.1,col:'#ffffff'});wr.position.set(0,6.1,.28);bg.add(wr);
-  arcText(bg,name.toUpperCase(),{r:.8,yc:7,z:.38,size:.22,col:'#ffffff',from:3.3,to:-.16});};
+  arcText30(bg,name.toUpperCase(),{r:.8,yc:7,z:.38,size:.22,col:'#ffffff',from:3.3,to:-.16});};
 /* ---- WA (Pinjarra's style): the big dark board with cut top corners, the name in gold, panels in the track's colour, the mirror box, a flower mural ---- */
 KIT_POST.wa=(g,pg,p,S,P)=>{
   const T=THREE,col=p.col,name=(S.short||TNAME).toUpperCase(),bg=new T.Group();pAt(bg,P,0,-4.6,0);faceOut(bg,P);g.add(bg);
@@ -340,7 +340,7 @@ KIT_POST.wa=(g,pg,p,S,P)=>{
 /* ---- Queensland (Rockhampton's style): a round-topped arch in the track's colour, the name over the top and down the legs, a slim pole, a stone-edged flower bed ---- */
 KIT_POST.qld=(g,pg,p,S,P)=>{
   const T=THREE,col=p.col,name=S.short||TNAME,ag=new T.Group();pAt(ag,P,0,-3.2,0);faceOut(ag,P);g.add(ag);ag.add(hShoe({R:3.6,t:1.05,a:0,y:3.4,d:.45,col}));
-  arcText(ag,name.toUpperCase(),{r:3.07,yc:3.4,z:.24,size:.56,col:'#ffffff',from:2.45,to:.69});
+  arcText30(ag,name.toUpperCase(),{r:3.07,yc:3.4,z:.24,size:.56,col:'#ffffff',from:2.45,to:.69});
   for(const sx of [-1,1])legText(ag,name.toLowerCase(),sx*3.07,1.75,.24,Math.min(3.2,name.length*.3),'#ffffff');
   const add=(geo,m,x,y)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,0);o.castShadow=true;pg.add(o);};add(new T.BoxGeometry(.16,5.6,.16),LM('#f6f6f2'),0,2.8);add(new T.BoxGeometry(.4,1.4,.3),LM('#c8d4dc'),0,4.4);
   const fl=new T.MeshLambertMaterial({map:flowerTex('#3a5a2a',['#e8508a','#f6d23a','#ffffff','#d83a3a','#f6a040'],37)}),stn=LM('#d2c4a6');
@@ -370,11 +370,11 @@ KIT_POST.belmontwa=(g,pg,p,S,P)=>{
   const bx=(w,h,d,x,y,z,m)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;ag.add(o);return o;};
   const ar=new T.Group();ar.position.set(.6,-2.6,0);ag.add(ar);const sector=(a0,a1)=>{const sh=new T.Shape();sh.absarc(0,0,10.2,a0,a1,false);sh.absarc(0,0,9,a1,a0,true);sh.closePath();const m=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:.22,bevelEnabled:false,curveSegments:24}),nv);m.position.z=-.11;m.castShadow=true;ar.add(m);};
   sector(94*Math.PI/180,150*Math.PI/180);sector(35*Math.PI/180,86*Math.PI/180);
-  arcText(ar,'BELMONT PARK RACECOURSE',{r:9.6,yc:0,z:.14,size:.5,col:'#f2f0e8',from:148*Math.PI/180,to:97*Math.PI/180,font:serif});
-  arcText(ar,'PERTH',{r:9.6,yc:0,z:.14,size:.85,col:'#f2f0e8',from:83*Math.PI/180,to:70*Math.PI/180});arcText(ar,'RACING',{r:9.6,yc:0,z:.14,size:.9,col:'#e0a83a',from:65*Math.PI/180,to:41*Math.PI/180});
+  arcText30(ar,'BELMONT PARK RACECOURSE',{r:9.6,yc:0,z:.14,size:.5,col:'#f2f0e8',from:148*Math.PI/180,to:97*Math.PI/180,font:serif});
+  arcText30(ar,'PERTH',{r:9.6,yc:0,z:.14,size:.85,col:'#f2f0e8',from:83*Math.PI/180,to:70*Math.PI/180});arcText30(ar,'RACING',{r:9.6,yc:0,z:.14,size:.9,col:'#e0a83a',from:65*Math.PI/180,to:41*Math.PI/180});
   bx(.36,7.6,.36,0,3.8,0,wh);const br=bx(.18,3.4,.18,.7,2.2,0,wh);br.rotation.z=-.32;bx(1.3,.7,.8,-.1,7.75,.2,LM('#e8e2cc','#202018'));bx(1.5,.12,1,-.1,8.15,.25,LM('#e8e2cc'));
   for(const x of [-6.2,7.8])bx(.2,4.6,.2,x,2.3,-.2,nv);
-  const brd=(x,w,lines)=>{const m=new T.Mesh(new T.BoxGeometry(w,1.9,.25),[nv,nv,nv,nv,new T.MeshBasicMaterial({map:boardTex(512,Math.round(512*1.9/w),'#26303c','#f2f0e8',lines,serif)}),nv]);m.position.set(x,3.3,-.1);ag.add(m);};
+  const brd=(x,w,lines)=>{const m=new T.Mesh(new T.BoxGeometry(w,1.9,.25),[nv,nv,nv,nv,new T.MeshBasicMaterial({map:boardTex30(512,Math.round(512*1.9/w),'#26303c','#f2f0e8',lines,serif)}),nv]);m.position.set(x,3.3,-.1);ag.add(m);};
   brd(4.6,7.6,['BELMONT PARK']);brd(-3.8,4.4,['PERTH RACING']);
   const hm=LM('#2f4a28');for(const [x,w] of [[-4.2,6.4],[4.8,7.2]]){bx(w,1.9,2,x,1.25,1.6,hm);bx(w+.2,.3,2.2,x,.15,1.6,LM('#c8bc9e'));}};
 kitVenue('Bunbury',{noPines:true,...KIT_AU2.Bunbury,post:{...KIT_AU2.Bunbury.post,type:'bunbury'},world:{...KIT_AU2.Bunbury.world,bands:[[-4.4,-18,'sand']]}});
@@ -384,15 +384,15 @@ kitVenue('Belmont Park',{noPines:true,...KIT_AU2['Belmont Park'],post:{...KIT_AU
 KIT_POST.kalg=(g,pg,p,S,P)=>{
   const T=THREE,ag=new T.Group();pAt(ag,P,0,-3.2,0);faceOut(ag,P);g.add(ag);const R=3.6,t=1,a=.3,yc=3.5,ca=Math.cos(a);ag.add(hShoe({R,t,a,y:yc,d:.45,col:'#ffd84a',rough:.7}));
   const bl=LM('#1f4aa0');for(const sx of [-1,1]){const l=new T.Mesh(new T.BoxGeometry(t*ca+.02,2.7,.1),bl);l.position.set(sx*(R-t/2)*ca,1.35,.25);ag.add(l);}
-  arcText(ag,'KALGOORLIE BOULDER',{r:R-t/2,yc,z:.25,size:.62,col:'#1f4aa0',from:2.95,to:.19});legText(ag,'RACING',-(R-t/2)*ca,1.4,.32,2.2,'#ffffff',true);legText(ag,'CLUB',(R-t/2)*ca,1.4,.32,1.6,'#ffffff');
+  arcText30(ag,'KALGOORLIE BOULDER',{r:R-t/2,yc,z:.25,size:.62,col:'#1f4aa0',from:2.95,to:.19});legText(ag,'RACING',-(R-t/2)*ca,1.4,.32,2.2,'#ffffff',true);legText(ag,'CLUB',(R-t/2)*ca,1.4,.32,1.6,'#ffffff');
   const add=(geo,m,x,y,z)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z||0);o.castShadow=true;pg.add(o);};add(new T.BoxGeometry(1.1,6,.8),LM('#f4f4f0','#202020'),0,3);add(new T.BoxGeometry(.5,4,.06),LM('#9aa8b0','#1a2024'),0,3.4,.42);
-  for(const x of [-1.6,1.6]){const pn=new T.Mesh(new T.PlaneGeometry(1.9,2.2),new T.MeshBasicMaterial({map:boardTex(256,296,'#f8f8f6','#1f4aa0',[{t:'KALGOORLIE',small:1}])}));pn.position.set(x,4.3,-.3);ag.add(pn);}
+  for(const x of [-1.6,1.6]){const pn=new T.Mesh(new T.PlaneGeometry(1.9,2.2),new T.MeshBasicMaterial({map:boardTex30(256,296,'#f8f8f6','#1f4aa0',[{t:'KALGOORLIE',small:1}])}));pn.position.set(x,4.3,-.3);ag.add(pn);}
   for(const al of [-9,9])standBoard(g,P,al,-3,5.2,1.3,'#1c2a5a','#f2c230',['KALGOORLIE-BOULDER',{t:'WESTERN AUSTRALIA',small:1}],1);
   for(const al of [-7,7,13])flagPole(g,P,-8,9,'#f2c230',al);};
 /* ---- Northam: the maroon ring lettered NORTHAM RACE CLUB, the tall glass mirror column, the sandstone brick wall behind ---- */
 KIT_POST.northam=(g,pg,p,S,P)=>{
   const T=THREE,ag=new T.Group();pAt(ag,P,0,-3,0);faceOut(ag,P);g.add(ag);const mr='#7a2a3a';ag.add(ringArch({R:4.5,t:.85,d:.4,col:mr,y:4.5}));
-  arcText(ag,'NORTHAM RACE CLUB',{r:4.07,yc:4.5,z:.22,size:.7,col:'#f2e8d4',from:3.55,to:-.41});
+  arcText30(ag,'NORTHAM RACE CLUB',{r:4.07,yc:4.5,z:.22,size:.7,col:'#f2e8d4',from:3.55,to:-.41});
   const bx=(w,h,d,x,y,z,m)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;ag.add(o);return o;};
   bx(1.5,7.2,.6,0,3.6,-.2,LM(mr));bx(1,6.2,.1,0,3.8,.12,LM('#c8d4dc','#1a2228'));
   const bt=texCanvas(256,128,(c,w,h)=>{c.fillStyle='#b8a078';c.fillRect(0,0,w,h);c.fillStyle='#d8c49a';for(let r=0;r<16;r++)for(let k=-1;k<9;k++)c.fillRect(k*32+(r%2)*16+1,r*8+1,30,6);c.fillStyle='#9a4a32';c.fillRect(0,h-10,w,6);});bt.wrapS=bt.wrapT=T.RepeatWrapping;bt.repeat.set(.12,.12);
@@ -402,7 +402,7 @@ KIT_POST.northam=(g,pg,p,S,P)=>{
 /* ---- Albany: the tall navy arch lettered ALBANY RACING CLUB, the limestone tower behind it ---- */
 KIT_POST.albany=(g,pg,p,S,P)=>{
   const T=THREE,ag=new T.Group();pAt(ag,P,0,-3,0);faceOut(ag,P);g.add(ag);const wr=hShoe({R:2.72,t:.92,a:0,y:5.2,d:.3,col:'#f4f4f0'});wr.position.z=-.08;ag.add(wr);ag.add(hShoe({R:2.62,t:.72,a:0,y:5.2,d:.4,col:'#1f2a7a'}));
-  arcText(ag,'RACING',{r:2.26,yc:5.2,z:.23,size:.6,col:'#ffffff',from:2.5,to:.64});legText(ag,'ALBANY',-2.26,3.2,.23,3.2,'#ffffff',true);legText(ag,'CLUB',2.26,3.6,.23,2.2,'#ffffff');
+  arcText30(ag,'RACING',{r:2.26,yc:5.2,z:.23,size:.6,col:'#ffffff',from:2.5,to:.64});legText(ag,'ALBANY',-2.26,3.2,.23,3.2,'#ffffff',true);legText(ag,'CLUB',2.26,3.6,.23,2.2,'#ffffff');
   const st=texCanvas(128,256,(c,w,h)=>{c.fillStyle='#d8c89a';c.fillRect(0,0,w,h);c.strokeStyle='#b8a878';c.lineWidth=2;for(let y=0;y<h;y+=20){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke();for(let x=(y/20%2)*32;x<w;x+=64){c.beginPath();c.moveTo(x,y);c.lineTo(x,y+20);c.stroke();}}});
   const tw=new T.Mesh(new T.BoxGeometry(1.9,6.6,1.9),new T.MeshLambertMaterial({map:st}));tw.position.set(.3,3.3,-1.4);tw.castShadow=true;ag.add(tw);const sl=new T.Mesh(new T.BoxGeometry(.5,3.4,.05),LM('#3a3e40'));sl.position.set(-.2,4.2,-.43);ag.add(sl);
   const o=new T.Mesh(new T.BoxGeometry(.14,4.6,.14),LM('#f6f6f2'));o.position.y=2.3;pg.add(o);};

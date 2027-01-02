@@ -65,7 +65,8 @@ function init3D(){
 function wetness(){const g=RV&&RV.r&&RV.r.going;return g==='Heavy'?2:g==='Soft'?1:0;}
 function buildWorld(){ // turf, rails, trees and weather for this venue, direction and going
   const T=THREE,g=R3.world;clearGroup(g);const wet=wetness();R3.worldKey=worldKey();
-  const U0=STRAIGHT?POSTU-1500:0,U1=STRAIGHT?POSTU+260:CIRC,span=U1-U0;
+  const GAP=!STRAIGHT&&TGAP;   // an open course (Epsom): only its real running line is drawn, from behind the start to the end of the pull-up
+  const U0=STRAIGHT?POSTU-1500:GAP?TGAP[1]:0,U1=STRAIGHT?POSTU+260:GAP?TGAP[0]+CIRC:CIRC,span=U1-U0;
   const sky=['#a8c9e0','#9eb0bd','#8b979f'][wet],fogc=['#c4d7e3','#b2bec6','#9da7ad'][wet];
   const night=!!(RV.r&&RV.r.night);
   R3.scene.background=new T.Color(night?'#0a1530':sky);R3.scene.fog=new T.Fog(night?'#0a1530':fogc,night?240:wet?220:320,night?1250:wet===2?1100:1700);
@@ -82,7 +83,7 @@ function buildWorld(){ // turf, rails, trees and weather for this venue, directi
   const white=new T.MeshLambertMaterial({color:'#ffffff'});
   const chv=!STRAIGHT&&CH0;   // a course with a starting chute: the outside rail stops where the chute comes in
   for(const o of [-.7,TW+.2]){
-    const gap=chv&&o>0?CH0.gap:0,open=STRAIGHT||gap>0,a0=gap?CH0.uJ:U0,sp=gap?CIRC-gap:span;
+    const gap=chv&&o>0?CH0.gap:0,open=STRAIGHT||gap>0||!!GAP,a0=gap?CH0.uJ:U0,sp=gap?CIRC-gap:span;
     const n=STRAIGHT?80:240,pts=[];for(let i=0;i<n;i++){const P=rail(a0+i/(open?n-1:n)*sp);pts.push(new T.Vector3(P.x+P.nx*o,1.05,P.z+P.nz*o));}
     g.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts,!open),STRAIGHT?200:720,.08,5,!open),white));
     const cnt=Math.floor(sp/7),im=new T.InstancedMesh(new T.BoxGeometry(.1,1.05,.1),white,cnt),m=new T.Matrix4();
@@ -97,6 +98,9 @@ function buildWorld(){ // turf, rails, trees and weather for this venue, directi
     const line=(A,B)=>{A.y=B.y=1.05;g.add(new T.Mesh(new T.TubeGeometry(new T.LineCurve3(A,B),8,.08,5,false),white));const n=Math.max(1,Math.floor(A.distanceTo(B)/7)),im=new T.InstancedMesh(new T.BoxGeometry(.1,1.05,.1),white,n+1),mm=new T.Matrix4();
       for(let i=0;i<=n;i++){const q=A.clone().lerp(B,i/n);mm.makeTranslation(q.x,.52,q.z);im.setMatrixAt(i,mm);}g.add(im);};
     line(at(0,TW+.2),at(L,TW+.2));line(at(CH0.gap+6,-.7),at(L,-.7));line(at(L,-.7),at(L,TW+.2));}
+  if(GAP)for(const u of [U0,U1]){const P=rail(u),A=new T.Vector3(P.x-P.nx*.7,1.05,P.z-P.nz*.7),B=new T.Vector3(P.x+P.nx*(TW+.2),1.05,P.z+P.nz*(TW+.2));   // rail across each end
+    g.add(new T.Mesh(new T.TubeGeometry(new T.LineCurve3(A,B),8,.08,5,false),white));const n=Math.floor(A.distanceTo(B)/7),im=new T.InstancedMesh(new T.BoxGeometry(.1,1.05,.1),white,n+1),mm=new T.Matrix4();
+    for(let i=0;i<=n;i++){const q=A.clone().lerp(B,i/n);mm.makeTranslation(q.x,.52,q.z);im.setMatrixAt(i,mm);}g.add(im);}
   {const V=VENUE3D[TNAME];if(V&&V.world)V.world(g,U0,span);}
   const OPENIN=()=>!!(VENUE3D[TNAME]&&VENUE3D[TNAME].openInfield);   // venues whose infield is a lake or open ground: no pines in it
   const rr=mulberry(42),tc=VENUE3D[TNAME]&&VENUE3D[TNAME].noPines?0:160,trees=new T.InstancedMesh(new T.ConeGeometry(5,13,7),new T.MeshLambertMaterial({color:wet?'#1f3d1a':'#24451d'}),tc),m=new T.Matrix4();

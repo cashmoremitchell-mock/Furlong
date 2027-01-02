@@ -63,7 +63,7 @@ function analyse(input,W,opt={}){
    tracks are mirrored for display). The home straight runs from the last circle (the home turn) to the first (the turn
    out of the straight). Each shape is fitted to the real circumference and the home straight (run to the post, plus
    the run-on past it). u=0 is the top of the home straight; the post is `run` metres down it. */
-let STRAIGHT=false,CIRC=2000,POSTU=400,TKEY='oval:2000:400',TNAME='',TPATH=null,CH0=null,CHUTE=null;const TW=27;   // CH0: the course's starting chute, if it has one; CHUTE: this race starts in it
+let STRAIGHT=false,CIRC=2000,POSTU=400,TKEY='oval:2000:400',TNAME='',TPATH=null,CH0=null,CHUTE=null,TGAP=null;const TW=27;   // TGAP: the unseen stretch that closes an open course (Epsom), see openPath   // CH0: the course's starting chute, if it has one; CHUTE: this race starts in it
 const OVAL=[[1,0,1],[0,0,1]];
 const VENUES={
   'Flemington':{c:2312,run:450,on:110,straight:1200,turns:[[1,0,1],[0,0,1.45]]},              // pear: a long sweeping home turn from the 1200m
@@ -109,6 +109,7 @@ function beltPath(cs){ // segments around the circles: line into each circle, th
 const PATHS={};
 function trackPath(t){ // stretch the template along the straight and scale it so the circumference and home straight match
   const key=`${t.name}:${t.c}:${t.run}`;if(PATHS[key])return PATHS[key];
+  if(t.path)return PATHS[key]=openPath(t);   // a course that isn't a loop, laid out line by line (career42)
   const tpl=t.turns||OVAL,want=(t.run+(t.on??t.run*.18))/t.c,ratio=sx=>{const p=beltPath(tpl.map(([x,z,r])=>[x*sx,z,r]));return p.S/p.C;};
   let lo=Math.log(.02),hi=Math.log(40);for(let k=0;k<50;k++){const m=(lo+hi)/2;if(ratio(Math.exp(m))<want)lo=m;else hi=m;}
   const sx=Math.exp((lo+hi)/2),p0=beltPath(tpl.map(([x,z,r])=>[x*sx,z,r])),k=t.c/p0.C,cs=tpl.map(([x,z,r])=>[x*sx*k,z*k,r*k]);
@@ -116,7 +117,7 @@ function trackPath(t){ // stretch the template along the straight and scale it s
   return PATHS[key]=beltPath(cs.map(([x,z,r])=>[x-mx,z-mz,r]));
 }
 function setTrackShape(t){STRAIGHT=!!t.straight;TNAME=t.name||'';TKEY=STRAIGHT?`straight:${TNAME}`:`${TNAME||'oval'}:${t.c}:${t.run}`;
-  CH0=CHUTE=null;if(STRAIGHT){TPATH=null;CIRC=1900;POSTU=1650;return;}TPATH=trackPath(t);CIRC=TPATH.C;POSTU=t.run;
+  CH0=CHUTE=TGAP=null;if(STRAIGHT){TPATH=null;CIRC=1900;POSTU=1650;return;}TPATH=trackPath(t);CIRC=TPATH.C;POSTU=t.run;TGAP=TPATH.gap||null;
   if(t.chute){   // a chute runs straight back off the start of a straight (the back straight by default): races longer than the run from there start out in it
     const k=t.chute.seg??2,sg=TPATH.segs[k],pr=TPATH.segs[k-1],uJ=sg.u0,Dj=((POSTU-uJ)%CIRC+CIRC)%CIRC,a=pr&&pr.r?pr.r:120;
     CH0={uJ,len:t.chute.len,P:railRaw(uJ),gap:Math.acos(1-TW/(a+TW))*a+8};
@@ -126,7 +127,8 @@ function railRaw(u){
   if(STRAIGHT)return {x:u-POSTU,z:0,tx:1,tz:0,nx:0,nz:1,bend:false};
   u=((u%CIRC)+CIRC)%CIRC;const S=TPATH.segs;let i=S.length-1;while(i>0&&S[i].u0>u)i--;const g=S[i],s=u-g.u0;
   if(g.k==='l')return {x:g.x+g.tx*s,z:g.z+g.tz*s,tx:g.tx,tz:g.tz,nx:g.nx,nz:g.nz,bend:false};
-  const a=g.a0-s/g.r,ca=Math.cos(a),sa=Math.sin(a);return {x:g.cx+g.r*ca,z:g.cz+g.r*sa,tx:sa,tz:-ca,nx:ca,nz:sa,bend:true,r:g.r};
+  if(g.rev){const a=g.a0+s/g.r,ca=Math.cos(a),sa=Math.sin(a);return {x:g.cx+g.r*ca,z:g.cz+g.r*sa,tx:-sa,tz:ca,nx:-ca,nz:-sa,bend:false,r:g.r};}   // a bend away from the infield (Epsom's kink up the hill)
+  const a=g.a0-s/g.r,ca=Math.cos(a),sa=Math.sin(a);return {x:g.cx+g.r*ca,z:g.cz+g.r*sa,tx:sa,tz:-ca,nx:ca,nz:sa,bend:!g.soft,r:g.r};
 }
 function railRun(u){   // where a runner is: out in the chute before it joins the course, on the course after
   if(CHUTE&&u<CHUTE.uJ&&u>=CHUTE.uS-80){const P=CHUTE.P,s=CHUTE.uJ-u;return {x:P.x-P.tx*s,z:P.z-P.tz*s,tx:P.tx,tz:P.tz,nx:P.nx,nz:P.nz,bend:false};}

@@ -6,7 +6,7 @@ function layoutOf(r){
   const t=trackFor(r),key=`${t.name||r.tier}:${t.c}:${t.run}:${r.d}:${t.straight}`;if(LAYOUT[key])return LAYOUT[key];
   let startRun=9999;
   if(!t.straight){const p=trackPath(t),S=p.segs;let u=(((t.run-r.d)%p.C)+p.C)%p.C,acc=0;
-    for(let k=0;k<30&&acc<2500;k++){let i=S.length-1;while(i>0&&S[i].u0>u)i--;const g=S[i];if(g.k==='a'){startRun=k===0?120:acc;break;}const rem=g.u0+g.len-u;acc+=rem;u=(u+rem+.01)%p.C;}}
+    for(let k=0;k<30&&acc<2500;k++){let i=S.length-1;while(i>0&&S[i].u0>u)i--;const g=S[i];if(g.k==='a'&&!g.soft){startRun=k===0?120:acc;break;}const rem=g.u0+g.len-u;acc+=rem;u=(u+rem+.01)%p.C;}}
   const run=t.run;
   return LAYOUT[key]={run,startRun:Math.round(startRun),C:t.c,straight:!!t.straight,name:t.name||'',
     pace:t.straight?-.3:run<400?clamp((400-run)/230,0,1):-clamp((run-400)/120,0,1),                                   // + suits leaders, - suits backmarkers
