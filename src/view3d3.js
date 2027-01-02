@@ -89,4 +89,4 @@ function flemingtonPost(g){
   for(const sd of [1,-1]){const pl=new T.Mesh(new T.PlaneGeometry(14.6,4.56),am),dg=new T.Group();pAt(dg,P,0,off+sd*.02,7.3);dg.rotation.y=Math.atan2(P.nx,P.nz)+(sd<0?Math.PI:0);dg.add(pl);g.add(dg);}
 }
 // the winning post stands on the inside rail, where the horses run past it and the photo finish sees it; a smaller marker matches it on the outside
-function buildPosts(g){const V=VENUE3D[TNAME];if(V&&V.post){V.post(g);return true;}const S=POSTS[TNAME]||CLASSIC_POST;postOf(g,S,-1.9,6.8,1.3);postOf(g,S,TW+1.5,4.4,.85);return false;}
+function buildPosts(g){const V=VENUE3D[TNAME];if(V&&V.post&&venueTry(g,'Post',tg=>{V.post(tg);return true;}))return true;const S=POSTS[TNAME]||CLASSIC_POST;postOf(g,S,-1.9,6.8,1.3);postOf(g,S,TW+1.5,4.4,.85);return false;}

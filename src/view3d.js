@@ -62,6 +62,9 @@ function init3D(){
   R3={renderer,scene,cam,dyn,hg,world,sun,hemi,camPos:new T.Vector3(),camLook:new T.Vector3(),worldKey:null};
   return true;
 }
+/* a course's own post, stand or scenery is built apart and only added if it builds: a fault in one never stops the race
+   opening (it falls back to the plain post and stand) */
+function venueTry(g,what,f){const tg=new THREE.Group();try{const r=f(tg);g.add(tg);return r;}catch(e){console.error(`${what} for ${TNAME} failed`,e);clearGroup(tg);return false;}}
 function wetness(){const g=RV&&RV.r&&RV.r.going;return g==='Heavy'?2:g==='Soft'?1:0;}
 function buildWorld(){ // turf, rails, trees and weather for this venue, direction and going
   const T=THREE,g=R3.world;clearGroup(g);const wet=wetness();R3.worldKey=worldKey();
@@ -101,7 +104,7 @@ function buildWorld(){ // turf, rails, trees and weather for this venue, directi
   if(GAP)for(const u of [U0,U1]){const P=rail(u),A=new T.Vector3(P.x-P.nx*.7,1.05,P.z-P.nz*.7),B=new T.Vector3(P.x+P.nx*(TW+.2),1.05,P.z+P.nz*(TW+.2));   // rail across each end
     g.add(new T.Mesh(new T.TubeGeometry(new T.LineCurve3(A,B),8,.08,5,false),white));const n=Math.floor(A.distanceTo(B)/7),im=new T.InstancedMesh(new T.BoxGeometry(.1,1.05,.1),white,n+1),mm=new T.Matrix4();
     for(let i=0;i<=n;i++){const q=A.clone().lerp(B,i/n);mm.makeTranslation(q.x,.52,q.z);im.setMatrixAt(i,mm);}g.add(im);}
-  {const V=VENUE3D[TNAME];if(V&&V.world)V.world(g,U0,span);}
+  {const V=VENUE3D[TNAME];if(V&&V.world)venueTry(g,'Scenery',tg=>V.world(tg,U0,span));}
   const OPENIN=()=>!!(VENUE3D[TNAME]&&VENUE3D[TNAME].openInfield);   // venues whose infield is a lake or open ground: no pines in it
   const rr=mulberry(42),tc=VENUE3D[TNAME]&&VENUE3D[TNAME].noPines?0:160,trees=new T.InstancedMesh(new T.ConeGeometry(5,13,7),new T.MeshLambertMaterial({color:wet?'#1f3d1a':'#24451d'}),tc),m=new T.Matrix4();
   const ring=[];for(let u=U0;u<U1;u+=15){const P=rail(u);ring.push([P.x+P.nx*TW/2,P.z+P.nz*TW/2]);}
@@ -164,7 +167,7 @@ function buildDyn(){
   const sl=label('START','#1f7a3a','#ffffff',5);placeR(sl,POSTU-D,TW+1,4);g.add(sl);
   R3.scr=null;
   const V3=VENUE3D[TNAME];
-  if(!(V3&&V3.stand&&V3.stand(g))){
+  if(!(V3&&V3.stand&&venueTry(g,'Stand',tg=>V3.stand(tg)))){
   const Ps=rail(POSTU-70),stand=new T.Group(),dark=new T.MeshLambertMaterial({color:'#12352a'}),gold=new T.MeshLambertMaterial({color:'#efe6cf'});
   const body=new T.Mesh(new T.BoxGeometry(220,14,22),dark);body.position.y=7;stand.add(body);
   const roof=new T.Mesh(new T.BoxGeometry(226,1.2,30),gold);roof.position.y=16;stand.add(roof);
